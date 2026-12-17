@@ -150,6 +150,11 @@ function findCard(subsetKey, spec, rng) {
     const matched = pool.filter((card) => card.subjects.some((subject) => normName(subject.name).includes(needle)))
     if (matched.length) pool = matched
   }
+  if (spec?.club) {
+    const needle = normName(spec.club)
+    const matched = pool.filter((card) => card.subjects.some((subject) => normName(subject.club) === needle))
+    if (matched.length) pool = matched
+  }
   return pool[Math.floor(rng() * pool.length)]
 }
 
@@ -222,30 +227,58 @@ function orderCards(cards) {
   return cards.sort((a, b) => drama(a) - drama(b))
 }
 
-function rollParallels(rng, persona, wager) {
+function rollOneParallel(rng, persona, wager) {
   const entries = entriesFor('parallel', 'hobby').map((entry) => ({
     ...entry,
     weight: entry.weight * luck(persona, entry.version, wager),
   }))
-  const hits = []
-  for (const entry of entries) {
-    const chance = Math.min(0.92, entry.weight)
-    if (rng() < chance) hits.push(entry.version)
-  }
-  if (!hits.length) hits.push(pickWeighted(entries, rng).version)
-  hits.sort((a, b) => a.serial - b.serial)
-  return hits.slice(0, 2)
+  return pickWeighted(entries, rng).version
 }
 
-function rollInsert(rng, persona, wager) {
-  const entries = entriesFor('insert', 'hobby').map((entry) => ({
+// Published insert odds only. Persona and wager luck do not raise how often Roll of Honor or The Grail appears.
+const INSERT_CAP = 0.1
+
+function insertEntries() {
+  return entriesFor('insert', 'hobby').map((entry) => ({
     ...entry,
-    weight: entry.weight * luck(persona, entry.version, wager),
+    weight: Math.min(0.85, entry.weight),
   }))
-  const hits = entries.filter((entry) => rng() < Math.min(0.85, entry.weight))
-  if (!hits.length) return null
-  hits.sort((a, b) => (a.version.serial ?? 5000) - (b.version.serial ?? 5000))
-  return hits[0]
+}
+
+function rollInsert(rng, opts = {}) {
+  const entries = insertEntries()
+  if (!entries.length) return null
+  if (opts.forceInsert) return pickWeighted(entries, rng)
+  let miss = 1
+  for (const entry of entries) miss *= (1 - entry.weight)
+  const chance = Math.min(INSERT_CAP, 1 - miss)
+  if (rng() >= chance) return null
+  return pickWeighted(entries, rng)
+}
+
+function pickSubsetVersion(keys, rng) {
+  const key = keys[Math.floor(rng() * keys.length)]
+  const entries = []
+  for (const version of SETS[key].versions) {
+    const odds = version.odds.hobby ?? version.odds.hattrick
+    if (odds == null) continue
+    entries.push({ subset: key, version, weight: 1 / odds })
+  }
+  if (!entries.length) throw new Error(`No versions for ${key}`)
+  return pickWeighted(entries, rng)
+}
+
+function pickSerialPool(rng, allowed, weightOf) {
+  const entries = []
+  for (const [key, subset] of Object.entries(SETS)) {
+    if (subset.slot === 'insert') continue
+    for (const version of subset.versions) {
+      if (version.serial == null || !allowed(version.serial)) continue
+      entries.push({ subset: key, version, weight: weightOf(version.serial) })
+    }
+  }
+  if (!entries.length) throw new Error('Empty serial pool')
+  return pickWeighted(entries, rng)
 }
 
 function rollSlot(slot, format, rng, persona, wager) {
@@ -256,20 +289,103 @@ function rollSlot(slot, format, rng, persona, wager) {
   return pickWeighted(entries, rng)
 }
 
+const AUTO_MANIA = ['archival', 'rookie-auto', 'framed-auto', 'dual-auto', 'triple-auto']
+const FRAMED_KEYS = ['framed-auto', 'legendary-ink', 'framed-patch']
+const DUAL_KEYS = ['dual-auto', 'triple-auto', 'dual-relic', 'triple-relic', 'home-away-relic', 'home-away-auto', 'swatch-dual-auto']
+const BOOK_KEYS = ['supreme-script', 'supreme-materials', 'kit-book', 'supreme-script-relic']
+
 function buildHobby(rng, persona, opts) {
   const jackpotChance = opts.forceJackpot ? 1 : ((opts.wager ? 1 / 40 : 1 / 400) * (persona === 'casebreaker' ? 2.5 : 1))
   if (!opts.noJackpot && rng() < jackpotChance) return { cards: buildJackpot(rng, opts), jackpot: true }
+  const insert = opts.noInsert ? null : rollInsert(rng, opts)
   const cards = []
-  for (const version of rollParallels(rng, persona, opts.wager)) cards.push(makeCard('base', version, rng, opts))
-  const insert = rollInsert(rng, persona, opts.wager)
+  const baseCount = insert ? 3 : 4
+  for (let i = 0; i < baseCount; i += 1) cards.push(makeCard('base', RAW_BASE, rng, opts))
+  cards.push(makeCard('base', rollOneParallel(rng, persona, opts.wager), rng, opts))
   if (insert) cards.push(makeCard(insert.subset, insert.version, rng, opts))
   for (const slot of ['auto', 'relic', 'auto-relic']) {
     const hit = rollSlot(slot, 'hobby', rng, persona, opts.wager)
     cards.push(makeCard(hit.subset, hit.version, rng, opts))
   }
-  const baseCount = Math.max(0, 8 - cards.length)
-  for (let i = 0; i < baseCount; i++) cards.push(makeCard('base', RAW_BASE, rng, opts))
   return { cards, jackpot: false }
+}
+
+function buildStarter(rng, persona, opts) {
+  const cards = [makeCard('base', RAW_BASE, rng, opts), makeCard('base', RAW_BASE, rng, opts)]
+  if (rng() < 0.18) {
+    const insert = pickWeighted(insertEntries(), rng)
+    cards.push(makeCard(insert.subset, insert.version, rng, opts))
+  } else {
+    cards.push(makeCard('base', rollOneParallel(rng, persona, false), rng, opts))
+  }
+  return cards
+}
+
+function buildFromKeys(keys, count, rng, opts) {
+  return Array.from({ length: count }, () => {
+    const hit = pickSubsetVersion(keys, rng)
+    return makeCard(hit.subset, hit.version, rng, opts)
+  })
+}
+
+function buildFramed(rng, persona, opts) {
+  const cards = []
+  const first = pickSubsetVersion(FRAMED_KEYS, rng)
+  cards.push(makeCard(first.subset, first.version, rng, opts))
+  for (let i = 0; i < 4; i += 1) {
+    if (rng() < 0.55) {
+      const hit = pickSubsetVersion(FRAMED_KEYS, rng)
+      cards.push(makeCard(hit.subset, hit.version, rng, opts))
+    } else {
+      const slot = ['auto', 'relic', 'auto-relic'][i % 3]
+      const hit = rollSlot(slot, 'hobby', rng, persona, false)
+      cards.push(makeCard(hit.subset, hit.version, rng, opts))
+    }
+  }
+  return cards
+}
+
+function buildNameplate(rng, persona, opts) {
+  const relic = rollSlot('relic', 'hobby', rng, persona, false)
+  return [
+    makeCard('nameplate', SETS.nameplate.versions[0], rng, opts),
+    makeCard('base', RAW_BASE, rng, opts),
+    makeCard('base', rollOneParallel(rng, persona, false), rng, opts),
+    makeCard(relic.subset, relic.version, rng, opts),
+  ]
+}
+
+function buildEmerald(rng, opts) {
+  return Array.from({ length: 5 }, () => {
+    const hit = pickSerialPool(
+      rng,
+      (serial) => serial === 1 || serial === 5 || serial === 10 || serial === 25,
+      (serial) => (serial === 1 ? 8 : serial === 5 ? 5 : serial === 10 ? 3 : 2),
+    )
+    return makeCard(hit.subset, hit.version, rng, opts)
+  })
+}
+
+function buildBooklet(rng, persona, opts) {
+  const cards = []
+  for (let i = 0; i < 6; i += 1) {
+    if (rng() < 0.45) {
+      const hit = pickSubsetVersion(BOOK_KEYS, rng)
+      cards.push(makeCard(hit.subset, hit.version, rng, opts))
+    } else {
+      const slot = ['auto', 'relic', 'auto-relic'][i % 3]
+      const hit = rollSlot(slot, 'hobby', rng, persona, false)
+      cards.push(makeCard(hit.subset, hit.version, rng, opts))
+    }
+  }
+  return cards
+}
+
+function buildGod(rng, opts) {
+  return Array.from({ length: 10 }, () => {
+    const hit = pickSerialPool(rng, (serial) => serial <= 10, (serial) => (serial === 1 ? 4 : serial <= 5 ? 3 : 2))
+    return makeCard(hit.subset, hit.version, rng, opts)
+  })
 }
 
 function buildHatTrick(rng, persona, opts) {
@@ -356,11 +472,20 @@ function buildJackpot(rng, opts) {
   return cards
 }
 
+function orderPack(cards, format) {
+  if (format === 'hattrick' || format === 'hattrick-box') {
+    const rank = { relic: 0, auto: 1, 'auto-relic': 2 }
+    cards.sort((a, b) => (rank[a.slot] ?? 9) - (rank[b.slot] ?? 9))
+    return cards
+  }
+  return orderCards(cards)
+}
+
 function finalize(format, packs, weights, modifiers, extra = {}) {
   const flat = []
   for (const pack of packs) {
     scoreAll(pack, weights, modifiers)
-    orderCards(pack)
+    orderPack(pack, format)
     flat.push(...pack)
   }
   return {
@@ -379,29 +504,39 @@ export function openOpening(format, opts = {}) {
   const persona = opts.persona || 'gallery'
   const weights = opts.weights
   const modifiers = opts.modifiers || {}
-  const spec = { player: opts.player, code: opts.code, ownedLetters: opts.ownedLetters, ownedByPlayer: opts.ownedByPlayer }
+  const spec = { player: opts.player, code: opts.code, club: opts.club, ownedLetters: opts.ownedLetters, ownedByPlayer: opts.ownedByPlayer }
+  const shared = { ...opts, ...spec, wager: format === 'wager' || opts.wager, forceJackpot: format === 'jackpot' || opts.forceJackpot }
   if (format === 'hattrick-box') {
-    const packs = [0, 1, 2].map(() => buildHatTrick(rng, persona, { ...opts, ...spec }))
+    const packs = [0, 1, 2].map(() => buildHatTrick(rng, persona, shared))
     return finalize('hattrick-box', packs, weights, modifiers)
   }
-  if (format === 'bo3') {
-    const packs = [0, 1, 2].map(() => buildHobby(rng, persona, { ...opts, ...spec }).cards)
-    const jackpot = packs.some((pack) => pack.some((card) => card.slot === 'jackpot'))
-    return finalize('bo3', packs, weights, modifiers, { jackpot })
-  }
   if (format === 'hattrick') {
-    return finalize('hattrick', [buildHatTrick(rng, persona, { ...opts, ...spec })], weights, modifiers)
+    return finalize('hattrick', [buildHatTrick(rng, persona, shared)], weights, modifiers)
   }
   if (format === 'jackpot') {
     const cards = buildJackpot(rng, spec)
     return finalize('jackpot', [cards], weights, modifiers, { jackpot: true, theme: cards[0]?.theme })
   }
-  const hobbyOpts = { ...opts, ...spec, wager: format === 'wager' || opts.wager, forceJackpot: format === 'jackpot' }
-  const built = buildHobby(rng, persona, hobbyOpts)
-  return finalize(format === 'wager' ? 'wager' : 'hobby', [built.cards], weights, modifiers, {
-    jackpot: built.jackpot,
-    theme: built.cards.find((card) => card.theme)?.theme,
-  })
+  if (format === 'starter') return finalize('starter', [buildStarter(rng, persona, shared)], weights, modifiers)
+  if (format === 'autos') return finalize('autos', [buildFromKeys(AUTO_MANIA, 4, rng, shared)], weights, modifiers)
+  if (format === 'framed') return finalize('framed', [buildFramed(rng, persona, shared)], weights, modifiers)
+  if (format === 'nameplate') return finalize('nameplate', [buildNameplate(rng, persona, shared)], weights, modifiers)
+  if (format === 'duals') return finalize('duals', [buildFromKeys(DUAL_KEYS, 5, rng, shared)], weights, modifiers)
+  if (format === 'emerald') return finalize('emerald', [buildEmerald(rng, shared)], weights, modifiers)
+  if (format === 'booklet') return finalize('booklet', [buildBooklet(rng, persona, shared)], weights, modifiers)
+  if (format === 'god') return finalize('god', [buildGod(rng, shared)], weights, modifiers)
+  const count = format === 'full' ? 8 : format === 'mini' ? 4 : format === 'bo3' ? 3 : 1
+  if (!['hobby', 'wager', 'bo3', 'mini', 'full', 'club'].includes(format)) throw new Error(`Unknown format ${format}`)
+  const packs = []
+  let jackpot = false
+  let theme = null
+  for (let i = 0; i < count; i += 1) {
+    const built = buildHobby(rng, persona, shared)
+    if (built.jackpot) jackpot = true
+    theme = theme || built.cards.find((card) => card.theme)?.theme || null
+    packs.push(built.cards)
+  }
+  return finalize(format, packs, weights, modifiers, { jackpot, theme })
 }
 
 export function spawnOpening(spec, opts = {}) {
@@ -458,7 +593,26 @@ export const SPAWN_PRESETS = [
   { id: 'hattrick', label: 'Hat-Trick Pack', pack: 'hattrick' },
   { id: 'hattrick-box', label: 'Hat-Trick Box', pack: 'hattrick-box' },
   { id: 'jackpot', label: 'Museum Gold Jackpot', pack: 'jackpot' },
+  { id: 'starter', label: 'Starter Rip Pack', pack: 'starter' },
+  { id: 'autos', label: 'Autograph Mania Pack', pack: 'autos' },
+  { id: 'framed', label: 'Framed Masters Box', pack: 'framed' },
+  { id: 'nameplate-pack', label: 'Nameplate Letter Pack', pack: 'nameplate' },
+  { id: 'duals', label: 'Dual & Triple Threat Pack', pack: 'duals' },
+  { id: 'emerald', label: 'Emerald Chase Pack', pack: 'emerald' },
+  { id: 'booklet', label: 'Booklet Hunt Box', pack: 'booklet' },
+  { id: 'god', label: 'Super VIP God Box', pack: 'god' },
+  { id: 'mini', label: 'Mini-Case', pack: 'mini' },
+  { id: 'full', label: 'Full Case', pack: 'full' },
+  { id: 'club', label: 'Pick-Your-Club', pack: 'club' },
 ]
+
+export function clubList() {
+  const clubs = new Set()
+  for (const card of checklist.subsets.base || []) {
+    for (const subject of card.subjects) if (subject.club) clubs.add(subject.club)
+  }
+  return [...clubs].sort((a, b) => a.localeCompare(b))
+}
 
 export function subsetCatalog() {
   return Object.entries(SETS).map(([key, subset]) => ({

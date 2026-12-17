@@ -60,7 +60,7 @@ export const staticApi = {
     const mission = claimMission(user, id)
     return { mission, user: stateFor(user).user }
   }),
-  rip: (format) => run((user) => rip(user, format)),
+  rip: (format, opts) => run((user) => rip(user, format, opts || {})),
   buy: (id) => run((user) => buy(user, id)),
   fuse: (mode) => run((user) => fuse(user, mode)),
   vault: () => ({ cards: vault(ensureUser()) }),

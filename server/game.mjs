@@ -1,8 +1,9 @@
 import { randomId } from './id.mjs'
 import { RAW_BASE, oddsReport } from './odds.mjs'
+import { applyHighs, presentHighs } from './highs.mjs'
 import { DEFAULT_WEIGHTS, guideSections, sanitizeWeights, scoreCard, streakBonus } from './scoring.mjs'
 import {
-  SPAWN_PRESETS, fusionParallel, makeCard, makeForPlayer, nameplatePlayers, openOpening, spawnOpening, subsetCatalog, suddenCard,
+  SPAWN_PRESETS, clubList, fusionParallel, makeCard, makeForPlayer, nameplatePlayers, openOpening, spawnOpening, subsetCatalog, suddenCard,
 } from './engine.mjs'
 import { normName, spellName } from './players.mjs'
 import {
@@ -19,12 +20,27 @@ export const PERSONAS = {
 }
 
 export const COSTS = {
-  hobby: { energy: 1, coinAlt: 400, label: 'Hobby Box' },
-  hattrick: { energy: 2, coinAlt: 750, label: 'Hat-Trick Pack' },
-  'hattrick-box': { energy: 4, coinAlt: 2000, label: 'Hat-Trick Box' },
-  bo3: { energy: 3, coinAlt: 1100, label: 'Best of 3 Hobby' },
-  wager: { gems: 30, energy: 1, coinAlt: 400, label: 'High-Roller Wager' },
-  jackpot: { gems: 100, label: 'Museum Gold Chase' },
+  hobby: { energy: 1, coinAlt: 400, label: 'Hobby Box', recipe: '4 Base · 1 #d · 3 Hits', category: 'official', battle: true, hobbyPacks: 1 },
+  hattrick: { energy: 2, coinAlt: 750, label: 'Hat-Trick Pack', recipe: 'Relic · Auto · Auto Relic', category: 'official', battle: true, hobbyPacks: 0 },
+  'hattrick-box': { energy: 4, coinAlt: 2000, label: 'Hat-Trick Box', recipe: '3 Packs · Relic → Auto → Auto Relic', category: 'official', battle: false, hobbyPacks: 0 },
+  bo3: { energy: 3, coinAlt: 1100, label: 'Best of 3 Hobby', recipe: '3 Hobby Boxes', category: 'official', battle: true, hobbyPacks: 3 },
+  starter: { coins: 150, label: 'Starter Rip Pack', recipe: '2 Base · 1 Chase', category: 'specialty', battle: true, hobbyPacks: 0 },
+  autos: { energy: 2, coinAlt: 900, label: 'Autograph Mania Pack', recipe: 'All Autos', category: 'specialty', battle: true, hobbyPacks: 0 },
+  framed: { energy: 2, coinAlt: 1100, label: 'Framed Masters Box', recipe: 'Guaranteed Framed', category: 'specialty', battle: true, hobbyPacks: 0 },
+  nameplate: { energy: 1, coinAlt: 650, label: 'Nameplate Letter Pack', recipe: 'Guaranteed Nameplate', category: 'specialty', battle: true, hobbyPacks: 0 },
+  duals: { energy: 2, coinAlt: 1000, label: 'Dual & Triple Threat Pack', recipe: 'Duals & Triples', category: 'specialty', battle: true, hobbyPacks: 0 },
+  emerald: { gems: 35, energy: 1, coinAlt: 1400, label: 'Emerald Chase Pack', recipe: 'Boosted /25 · /10 · /5 · 1/1', category: 'specialty', battle: true, hobbyPacks: 0 },
+  wager: { gems: 30, energy: 1, coinAlt: 400, label: 'High-Roller Wager', recipe: 'Hobby Box · Hot Odds', category: 'cases', battle: true, hobbyPacks: 1 },
+  jackpot: { gems: 100, label: 'Museum Gold Chase', recipe: '8 Autos · /7 + 1/1', category: 'cases', battle: false, hobbyPacks: 0 },
+  booklet: { gems: 75, label: 'Booklet Hunt Box', recipe: 'Booklet Hunt', category: 'cases', battle: true, hobbyPacks: 0 },
+  god: { gems: 150, label: 'Super VIP God Box', recipe: 'Guaranteed /10 or Better', category: 'cases', battle: true, hobbyPacks: 0 },
+  mini: { energy: 4, coinAlt: 1500, label: 'Mini-Case', recipe: '4 Hobby Boxes', category: 'cases', battle: false, hobbyPacks: 4 },
+  full: { gems: 70, label: 'Full Case', recipe: '8 Hobby Boxes', category: 'cases', battle: false, hobbyPacks: 8 },
+  club: { energy: 1, coinAlt: 500, label: 'Pick-Your-Club', recipe: 'Your Club · Hobby Box', category: 'cases', battle: true, hobbyPacks: 1 },
+}
+
+export function battleFormats() {
+  return Object.entries(COSTS).filter(([, cost]) => cost.battle).map(([id]) => id)
 }
 
 const MISSIONS = [
@@ -57,10 +73,20 @@ const ACHIEVEMENTS = [
 export const STORE = [
   { id: 'coins-pouch', name: 'Coin Pouch', detail: '2,500 Museum Coins', gems: 15, grant: { coins: 2500 } },
   { id: 'coins-case', name: 'Case of Coins', detail: '12,000 Museum Coins', gems: 60, grant: { coins: 12000 } },
-  { id: 'hobby', name: 'Hobby Box', detail: 'Eight-card hobby rip', coins: 400, open: 'hobby' },
-  { id: 'hattrick', name: 'Hat-Trick Pack', detail: 'Three hits, including Hat-Trick exclusives', coins: 750, open: 'hattrick' },
-  { id: 'hattrick-box', name: 'Hat-Trick Box', detail: 'Three packs, nine hits', gems: 55, open: 'hattrick-box' },
-  { id: 'jackpot', name: 'Museum Gold Chase', detail: 'Eight autographs: seven numbered /7 and one 1/1', gems: 100, open: 'jackpot' },
+  { id: 'hobby', name: 'Hobby Box', detail: '4 Base · 1 #d · 3 Hits', coins: 400, open: 'hobby' },
+  { id: 'hattrick', name: 'Hat-Trick Pack', detail: 'Relic · Auto · Auto Relic', coins: 750, open: 'hattrick' },
+  { id: 'hattrick-box', name: 'Hat-Trick Box', detail: '3 Packs · Relic → Auto → Auto Relic', gems: 55, open: 'hattrick-box' },
+  { id: 'starter', name: 'Starter Rip Pack', detail: '2 Base · 1 Chase', coins: 150, open: 'starter' },
+  { id: 'autos', name: 'Autograph Mania Pack', detail: 'All Autos', coins: 900, open: 'autos' },
+  { id: 'framed', name: 'Framed Masters Box', detail: 'Guaranteed Framed', coins: 1100, open: 'framed' },
+  { id: 'nameplate', name: 'Nameplate Letter Pack', detail: 'Guaranteed Nameplate', coins: 650, open: 'nameplate' },
+  { id: 'duals', name: 'Dual & Triple Threat Pack', detail: 'Duals & Triples', coins: 1000, open: 'duals' },
+  { id: 'emerald', name: 'Emerald Chase Pack', detail: 'Boosted /25 · /10 · /5 · 1/1', gems: 35, open: 'emerald' },
+  { id: 'booklet', name: 'Booklet Hunt Box', detail: 'Booklet Hunt', gems: 75, open: 'booklet' },
+  { id: 'god', name: 'Super VIP God Box', detail: 'Guaranteed /10 or Better', gems: 150, open: 'god' },
+  { id: 'mini', name: 'Mini-Case', detail: '4 Hobby Boxes', coins: 1500, open: 'mini' },
+  { id: 'full', name: 'Full Case', detail: '8 Hobby Boxes', gems: 70, open: 'full' },
+  { id: 'jackpot', name: 'Museum Gold Chase', detail: '8 Autos · /7 + 1/1', gems: 100, open: 'jackpot' },
   { id: 'energy', name: 'Night at the Museum', detail: 'Refill daily energy', gems: 8, grant: { energy: 8 } },
   { id: 'vip', name: 'Museum VIP Pass', detail: 'Unlimited energy, gold sleeves, a daily Hat-Trick token', gems: 180, grant: { vip: true } },
   { id: 'gems-stack', name: 'Prestige Stack', detail: 'Sandbox gem bundle. No real money is charged.', sandbox: true, price: 'Preview $4.99', grant: { gems: 80 } },
@@ -110,6 +136,7 @@ export function publicUser(user, rows = listCards(user.id)) {
     htTokens: user.ht_tokens,
     bestPack: user.best_pack,
     bestCard: user.best_card,
+    highs: presentHighs(user),
     dailyReady: user.daily_claim !== today(),
     missions: user.stats.missions || [],
     achievements: user.stats.achievements || [],
@@ -128,6 +155,7 @@ export function stateFor(user) {
     store: STORE,
     personas: Object.values(PERSONAS),
     costs: COSTS,
+    clubs: clubList(),
     product: '2025-26 Topps Museum Collection UEFA Club Competitions',
   }
 }
@@ -169,6 +197,10 @@ function charge(user, format, { double = false, useToken = true } = {}) {
   if (format === 'hattrick' && useToken && user.ht_tokens > 0) {
     user.ht_tokens -= 1
     spent.token = 1
+  } else if (cost.coins && !cost.gems && !cost.energy) {
+    if (user.coins < cost.coins) fail('Not enough Museum Coins')
+    user.coins -= cost.coins
+    spent.coins = cost.coins
   } else {
     if (cost.gems) {
       if (user.gems < cost.gems) fail('Not enough Prestige Gems')
@@ -203,16 +235,49 @@ function refund(user, spent = {}) {
   user.ht_tokens += spent.token || 0
 }
 
-export function rip(user, format) {
+function labelRecords(records) {
+  return records.map((record) => {
+    if (record.kind === 'format') {
+      return { ...record, label: `Best ${COSTS[record.format]?.label || record.format}` }
+    }
+    return record
+  })
+}
+
+function rememberOpening(user, format, cards, score, previousPack, previousCard) {
+  return labelRecords(applyHighs(user, {
+    kind: 'opening',
+    format,
+    cards,
+    score,
+    previousPack,
+    previousCard,
+  }))
+}
+
+function cleanClub(club) {
+  const value = String(club || '').slice(0, 80)
+  if (!value) return null
+  return clubList().includes(value) ? value : null
+}
+
+function openOpts(user, extra = {}) {
+  return pullOpts(user, { ...extra, club: cleanClub(extra.club) })
+}
+
+export function rip(user, format, opts = {}) {
   if (!COSTS[format]) fail('Unknown pack')
   charge(user, format)
-  const opening = openOpening(format, pullOpts(user))
+  const previousPack = user.best_pack || 0
+  const previousCard = user.best_card || 0
+  const opening = openOpening(format, openOpts(user, { club: opts.club }))
   const payout = soloPayout(opening)
   user.coins += payout.coins
-  const absorbed = absorb(user, opening.cards, format, { packs: opening.packs.length, hobby: format === 'hobby' || format === 'bo3' ? opening.packs.length : 0 })
-  if (opening.score > user.best_pack) user.best_pack = opening.score
+  const absorbed = absorb(user, opening.cards, format, { packs: opening.packs.length, hobby: COSTS[format].hobbyPacks || 0 })
+  const bonus = (absorbed.jackpots || []).flatMap((jackpot) => (jackpot.bonus ? [jackpot.bonus] : []))
+  const records = rememberOpening(user, format, [...opening.cards, ...bonus], opening.score, previousPack, previousCard)
   saveUser(user)
-  return { opening, payout, ...absorbed, user: publicUser(user) }
+  return { opening, payout, records, ...absorbed, user: publicUser(user) }
 }
 
 export function buy(user, id) {
@@ -239,15 +304,19 @@ export function buy(user, id) {
   let opening = null
   let absorbed = { jackpots: [], unlocked: [] }
   let payout = { coins: 0, gems: 0 }
+  let records = []
   if (item.open) {
-    opening = openOpening(item.open, pullOpts(user))
+    const previousPack = user.best_pack || 0
+    const previousCard = user.best_card || 0
+    opening = openOpening(item.open, openOpts(user))
     payout = soloPayout(opening)
     user.coins += payout.coins
-    absorbed = absorb(user, opening.cards, item.open, { packs: opening.packs.length, hobby: item.open === 'hobby' ? 1 : 0 })
-    if (opening.score > user.best_pack) user.best_pack = opening.score
-  } else saveUser(user)
-  if (item.open) saveUser(user)
-  return { item: { id: item.id, sandbox: Boolean(item.sandbox) }, opening, payout, ...absorbed, user: publicUser(user) }
+    absorbed = absorb(user, opening.cards, item.open, { packs: opening.packs.length, hobby: COSTS[item.open]?.hobbyPacks || 0 })
+    const bonus = (absorbed.jackpots || []).flatMap((jackpot) => (jackpot.bonus ? [jackpot.bonus] : []))
+    records = rememberOpening(user, item.open, [...opening.cards, ...bonus], opening.score, previousPack, previousCard)
+  }
+  saveUser(user)
+  return { item: { id: item.id, sandbox: Boolean(item.sandbox) }, opening, payout, records, ...absorbed, user: publicUser(user) }
 }
 
 function soloPayout(opening) {
@@ -310,6 +379,8 @@ export function fuse(user, mode) {
   deleteCards(burn.map((row) => row.id))
   bump(user, 'fuse', 1)
   const table = weights()
+  const previousPack = user.best_pack || 0
+  const previousCard = user.best_card || 0
   const result = mode === 'pack'
     ? openOpening('hobby', pullOpts(user, { weights: table }))
     : (() => {
@@ -317,18 +388,19 @@ export function fuse(user, mode) {
       return { id: card.uid, format: 'fusion', packs: [[card]], cards: [card], score: card.score.total, jackpot: false, theme: null }
     })()
   const absorbed = absorb(user, result.cards, 'fusion', { packs: mode === 'pack' ? 1 : 0, hobby: mode === 'pack' ? 1 : 0 })
-  if (result.score > user.best_pack) user.best_pack = result.score
+  const records = rememberOpening(user, result.format || 'fusion', result.cards, result.score, previousPack, previousCard)
   saveUser(user)
-  return { burned: burn.length, opening: result, ...absorbed, user: publicUser(user) }
+  return { burned: burn.length, opening: result, records, ...absorbed, user: publicUser(user) }
 }
 
-export function createAiBattle(user, { persona = 'gallery', format = 'hobby', surge = false, double = false } = {}) {
+export function createAiBattle(user, { persona = 'gallery', format = 'hobby', surge = false, double = false, club = null } = {}) {
   if (!PERSONAS[persona]) fail('Unknown rival')
-  if (!['hobby', 'bo3', 'hattrick', 'wager'].includes(format)) fail('That battle format is not on the floor')
+  if (!COSTS[format]?.battle) fail('That battle format is not on the floor')
   const spent = charge(user, format, { double })
   const table = weights()
   const modifiers = { surge: Boolean(surge) }
-  const you = openOpening(format, pullOpts(user, { weights: table, modifiers, persona: 'gallery' }))
+  const picked = cleanClub(club)
+  const you = openOpening(format, pullOpts(user, { weights: table, modifiers, persona: 'gallery', club: picked }))
   const opp = openOpening(format, { weights: table, modifiers, persona })
   const id = randomId()
   const payload = {
@@ -412,9 +484,15 @@ export function closeBattle(user, id) {
     return { sudden: true, battle: battleView(battle, row.id), user: publicUser(user) }
   }
   const result = your === opp ? 'draw' : your > opp ? 'win' : 'loss'
-  finishUser(user, result, battle, your)
-  const absorbed = absorb(user, battle.you, 'battle', { packs: battle.format === 'bo3' ? 3 : 1, hobby: battle.format === 'hobby' || battle.format === 'bo3' ? (battle.format === 'bo3' ? 3 : 1) : 0 })
-  if (sum(battle.you.slice(0, battle.mainLength)) > user.best_pack) user.best_pack = sum(battle.you.slice(0, battle.mainLength))
+  const previousPack = user.best_pack || 0
+  const previousCard = user.best_card || 0
+  const packScore = sum(battle.you.slice(0, battle.mainLength))
+  const records = labelRecords([
+    ...rememberOpening(user, battle.format, battle.you, packScore, previousPack, previousCard),
+    ...finishUser(user, result),
+    ...applyHighs(user, { kind: 'battle', score: your, opp, format: battle.format, oppName: battle.oppName, result }),
+  ])
+  const absorbed = absorb(user, battle.you, 'battle', { packs: battle.format === 'bo3' ? 3 : 1, hobby: COSTS[battle.format]?.hobbyPacks || 0 })
   const payout = battlePayout(user, result, battle, your)
   user.coins += payout.coins
   user.gems += payout.gems
@@ -426,14 +504,17 @@ export function closeBattle(user, id) {
   row.opp_score = opp
   saveBattle(row)
   saveUser(user)
-  return { sudden: false, result, payout, ...absorbed, battle: battleView(battle, row.id), user: publicUser(user) }
+  return { sudden: false, result, payout, records, ...absorbed, battle: battleView(battle, row.id), user: publicUser(user) }
 }
 
 function finishUser(user, result) {
+  const records = []
   if (result === 'win') {
+    const previous = Math.max(user.best_streak || 0, Number(user.stats?.highs?.streak) || 0)
     user.wins += 1
     user.streak += 1
     if (user.streak > user.best_streak) user.best_streak = user.streak
+    records.push(...applyHighs(user, { kind: 'streak', score: user.streak, previous }))
     bump(user, 'win', 1)
   } else if (result === 'loss') {
     user.losses += 1
@@ -442,6 +523,7 @@ function finishUser(user, result) {
   bump(user, 'streak', 0)
   const mission = (user.stats.missions || []).find((item) => item.event === 'streak')
   if (mission) mission.progress = Math.max(mission.progress, user.streak)
+  return records
 }
 
 function battlePayout(user, result, battle, score) {
@@ -542,8 +624,8 @@ export function leaderboard() {
   return { packs: take('bestPack'), cards: take('bestCard'), streaks: take('streak'), wins: take('wins') }
 }
 
-export function createRoom(user, { format = 'hobby', surge = false, double = false, listed = true } = {}) {
-  if (!['hobby', 'hattrick', 'bo3', 'wager'].includes(format)) fail('That format is not on the floor')
+export function createRoom(user, { format = 'hobby', surge = false, double = false, listed = true, club = null } = {}) {
+  if (!COSTS[format]?.battle) fail('That format is not on the floor')
   const room = {
     id: randomId(),
     code: roomCode(),
@@ -552,6 +634,7 @@ export function createRoom(user, { format = 'hobby', surge = false, double = fal
     createdAt: new Date().toISOString(),
     phase: 'lobby',
     format,
+    club: cleanClub(club),
     modifier: { surge: Boolean(surge), double: Boolean(double) },
     hostId: user.id,
     suddenRound: 0,
@@ -614,14 +697,16 @@ export function advanceRoom(user, id) {
     let payout = null
     let jackpots = []
     let unlocked = []
+    let records = []
     if (resolution?.done) {
       const paid = payRoom(room)
       payout = paid[user.id]?.payout || null
       jackpots = paid[user.id]?.jackpots || []
       unlocked = paid[user.id]?.unlocked || []
+      records = paid[user.id]?.records || []
     }
     saveRoom(room)
-    return { card, resolution, payout, jackpots, unlocked, room: projectRoom(room, user.id), user: publicUser(getUser(user.id)) }
+    return { card, resolution, payout, records, jackpots, unlocked, room: projectRoom(room, user.id), user: publicUser(getUser(user.id)) }
   })
 }
 
@@ -690,7 +775,7 @@ function startRoom(room) {
   const table = weights()
   const modifiers = { surge: room.modifier.surge }
   for (const player of Object.values(room.players)) {
-    const opening = openOpening(room.format, pullOpts(getUser(player.id), { weights: table, modifiers, persona: 'gallery' }))
+    const opening = openOpening(room.format, pullOpts(getUser(player.id), { weights: table, modifiers, persona: 'gallery', club: room.club }))
     player.cards = opening.cards
     player.reveal = 0
     player.mainLength = opening.cards.length
@@ -746,19 +831,25 @@ function payRoom(room) {
     if (!fresh || player.forfeit) continue
     const won = !draw && room.winnerIds[0] === player.id
     const result = draw ? 'draw' : won ? 'win' : 'loss'
-    finishUser(fresh, result)
+    const previousPack = fresh.best_pack || 0
+    const previousCard = fresh.best_card || 0
     const score = sum((player.cards || []).slice(0, player.reveal)) + (player.bonus || 0)
+    const packScore = sum((player.cards || []).slice(0, player.mainLength || 0))
+    const opp = Math.max(0, ...Object.values(room.players).filter((other) => other.id !== player.id && !other.forfeit).map((other) => sum((other.cards || []).slice(0, other.reveal)) + (other.bonus || 0)))
+    const records = labelRecords([
+      ...rememberOpening(fresh, room.format, player.cards || [], packScore, previousPack, previousCard),
+      ...finishUser(fresh, result),
+      ...applyHighs(fresh, { kind: 'battle', score, opp, format: room.format, oppName: 'Room', result }),
+    ])
     const payout = battlePayout(fresh, result, { format: room.format, modifier: room.modifier }, score)
     fresh.coins += payout.coins
     fresh.gems += payout.gems
-    const packScore = sum((player.cards || []).slice(0, player.mainLength || 0))
-    if (packScore > fresh.best_pack) fresh.best_pack = packScore
     const absorbed = absorb(fresh, player.cards || [], 'room', {
       packs: room.format === 'bo3' ? 3 : 1,
-      hobby: room.format === 'hobby' || room.format === 'bo3' ? (room.format === 'bo3' ? 3 : 1) : 0,
+      hobby: COSTS[room.format]?.hobbyPacks || 0,
     })
     saveUser(fresh)
-    payouts[player.id] = { result, payout, score, jackpots: absorbed.jackpots, unlocked: absorbed.unlocked }
+    payouts[player.id] = { result, payout, score, records, jackpots: absorbed.jackpots, unlocked: absorbed.unlocked }
   }
   return payouts
 }
@@ -848,7 +939,7 @@ export function odds() {
 }
 
 export function labCatalog() {
-  return { presets: SPAWN_PRESETS, subsets: subsetCatalog(), spawnFormats: ['hobby', 'hattrick', 'hattrick-box', 'jackpot', 'wager', 'bo3'] }
+  return { presets: SPAWN_PRESETS, subsets: subsetCatalog(), spawnFormats: Object.keys(COSTS) }
 }
 
 export function updateScoring(input) {
@@ -908,11 +999,13 @@ export function grant(user, body) {
 }
 
 export function spawn(user, spec) {
-  const opening = spawnOpening(spec, pullOpts(user, { noJackpot: spec.pack !== 'jackpot' && spec.pack !== 'wager' }))
-  const absorbed = absorb(user, opening.cards, 'lab', { packs: opening.packs.length, hobby: opening.format === 'hobby' ? opening.packs.length : 0 })
-  if (opening.score > user.best_pack) user.best_pack = opening.score
+  const previousPack = user.best_pack || 0
+  const previousCard = user.best_card || 0
+  const opening = spawnOpening(spec, pullOpts(user, { noJackpot: spec.pack !== 'jackpot' && spec.pack !== 'wager', club: cleanClub(spec.club) }))
+  const absorbed = absorb(user, opening.cards, 'lab', { packs: opening.packs.length, hobby: COSTS[opening.format]?.hobbyPacks || 0 })
+  const records = rememberOpening(user, opening.format, opening.cards, opening.score, previousPack, previousCard)
   saveUser(user)
-  return { opening, ...absorbed, user: publicUser(user) }
+  return { opening, records, ...absorbed, user: publicUser(user) }
 }
 
 export function reset(user) {
@@ -1075,17 +1168,18 @@ function roomCode() {
   return code
 }
 
-export function freshOpening(user, format, { surge = false, persona = 'gallery', neutral = false } = {}) {
+export function freshOpening(user, format, { surge = false, persona = 'gallery', neutral = false, club = null } = {}) {
   if (!COSTS[format]) fail('Unknown pack')
   const modifiers = { surge: Boolean(surge) }
+  const picked = cleanClub(club)
   const opts = neutral
-    ? { weights: weights(), modifiers, persona }
-    : pullOpts(user, { modifiers, persona })
+    ? { weights: weights(), modifiers, persona, club: picked }
+    : pullOpts(user, { modifiers, persona, club: picked })
   return openOpening(format, opts)
 }
 
 export function enterDuel(user, format, { double = false } = {}) {
-  if (!['hobby', 'bo3', 'hattrick', 'wager'].includes(format)) fail('That battle format is not on the floor')
+  if (!COSTS[format]?.battle) fail('That battle format is not on the floor')
   charge(user, format, { double: Boolean(double) })
   saveUser(user)
   return { user: publicUser(user) }
@@ -1093,20 +1187,27 @@ export function enterDuel(user, format, { double = false } = {}) {
 
 export function bankOpening(user, cards, format) {
   if (!Array.isArray(cards) || !cards.length) fail('That pack is empty')
+  const previousPack = user.best_pack || 0
+  const previousCard = user.best_card || 0
   const absorbed = absorb(user, cards, 'challenge', packCounts(format))
   const score = sum(cards)
-  if (score > user.best_pack) user.best_pack = score
+  const records = rememberOpening(user, format, cards, score, previousPack, previousCard)
   saveUser(user)
-  return { score, ...absorbed, user: publicUser(user) }
+  return { score, records, ...absorbed, user: publicUser(user) }
 }
 
 export function awardDuel(user, { cards, result, format, modifier, score, oppScore = 0, oppName = 'Rival', persona = 'challenge' }) {
   if (!['win', 'loss', 'draw'].includes(result)) fail('Unknown result')
   if (!Array.isArray(cards) || !cards.length) fail('That pack is empty')
-  finishUser(user, result)
-  const absorbed = absorb(user, cards, 'duel', packCounts(format))
+  const previousPack = user.best_pack || 0
+  const previousCard = user.best_card || 0
   const mainScore = sum(cards.filter((card) => !card.sudden))
-  if (mainScore > user.best_pack) user.best_pack = mainScore
+  const records = labelRecords([
+    ...rememberOpening(user, format, cards, mainScore, previousPack, previousCard),
+    ...finishUser(user, result),
+    ...applyHighs(user, { kind: 'battle', score: Number(score) || 0, opp: Number(oppScore) || 0, format, oppName, result }),
+  ])
+  const absorbed = absorb(user, cards, 'duel', packCounts(format))
   const payout = battlePayout(user, result, { format, modifier: modifier || {} }, score)
   user.coins += payout.coins
   user.gems += payout.gems
@@ -1118,7 +1219,7 @@ export function awardDuel(user, { cards, result, format, modifier, score, oppSco
     payload: { format, oppName: String(oppName || 'Rival').slice(0, 18), persona, phase: 'done', result },
   })
   saveUser(user)
-  return { result, payout, battle: { id, result }, ...absorbed, user: publicUser(user) }
+  return { result, payout, records, battle: { id, result }, ...absorbed, user: publicUser(user) }
 }
 
 export function stockFusion(user) {
@@ -1142,8 +1243,8 @@ export function suddenPull(user, { surge = false } = {}) {
 }
 
 function packCounts(format) {
-  const hobby = format === 'hobby' || format === 'bo3' ? (format === 'bo3' ? 3 : 1) : 0
-  return { packs: format === 'bo3' ? 3 : 1, hobby }
+  const cost = COSTS[format]
+  return { packs: format === 'bo3' ? 3 : format === 'mini' ? 4 : format === 'full' ? 8 : format === 'hattrick-box' ? 3 : 1, hobby: cost?.hobbyPacks || 0 }
 }
 
 export function requireLab(user) {

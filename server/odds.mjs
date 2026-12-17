@@ -354,7 +354,7 @@ export function oddsReport() {
   return {
     product: '2025-26 Topps Museum Collection UEFA Club Competitions',
     structure: {
-      hobby: '8 cards: base cards, 1 guaranteed numbered parallel (a second parallel often replaces a base), 1 autograph, 1 relic, 1 autograph relic, and a Roll of Honor or The Grail about 1 box in 10.',
+      hobby: '8 cards: 4 unnumbered base, 1 numbered parallel, 1 autograph, 1 relic, and 1 autograph relic. About 1 box in 10, a Roll of Honor or The Grail replaces one base card. A second numbered base parallel does not.',
       hattrick: '3 cards: 1 autograph, 1 relic, 1 autograph relic. Marbleized Autographs, Triple Autographs, and Hat-Trick Autograph Relics are exclusive to this format.',
       jackpot: 'Museum Gold is a surprise upgrade inspired by the 2024-25 chase boxes: 7 autographs numbered /7 and one Emerald 1/1. Natural hobby odds are 1:400. High-Roller wagers are 1:40. The store can force one in sandbox mode.',
     },

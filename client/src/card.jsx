@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { play } from './audio.js'
 
 export function bannerFor(card) {
@@ -67,42 +67,22 @@ export function shake(strong) {
   setTimeout(() => document.body.classList.remove('shake', 'shake-hard'), 560)
 }
 
-export function Walkout({ card, fast, onDone }) {
+export function Walkout({ card, onDone }) {
   const [phase, setPhase] = useState('glow')
-  const done = useRef(false)
-  function finish() {
-    if (done.current) return
-    done.current = true
-    onDone()
+  function touch() {
+    if (phase === 'glow') {
+      play('heartbeat')
+      setPhase('stamp')
+    } else if (phase === 'stamp') setPhase('clue')
+    else if (phase === 'clue') setPhase('slam')
+    else onDone?.()
   }
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      finish()
-      return undefined
-    }
-    const mythic = card.walkout === 'mythic'
-    const epic = card.walkout === 'epic'
-    const steps = fast ? [100, 120, 120, 140] : mythic ? [620, 700, 860, 460] : epic ? [360, 400, 460, 300] : [200, 220, 240, 200]
-    play(mythic && card.isGrail ? 'grail' : 'charge')
-    let elapsed = 0
-    const timers = steps.map((ms, index) => {
-      elapsed += ms
-      return setTimeout(() => {
-        if (index === 0) setPhase('stamp')
-        else if (index === 1) setPhase('clue')
-        else if (index === 2) setPhase('slam')
-        else finish()
-      }, elapsed)
-    })
-    return () => timers.forEach(clearTimeout)
-  }, [card.uid])
   return (
-    <button type="button" className={`walkout tier-${card.walkout} foil-${card.parallelId} phase-${phase}`} onClick={finish}>
+    <button type="button" className={`walkout tier-${card.walkout} foil-${card.parallelId} phase-${phase}`} onClick={touch}>
       <span>{card.parallel}</span>
       <strong>{card.serial || card.subsetName}</strong>
       <em>{phase === 'glow' ? 'A hit is in the pack' : card.clue}</em>
-      <small>Click to slam it</small>
+      <small>{phase === 'slam' ? 'Slam to reveal' : 'Touch to keep going'}</small>
     </button>
   )
 }
