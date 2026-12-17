@@ -2,14 +2,20 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, isLive } from './api.js'
 import { Challenge, PassAndPlay } from './duel.jsx'
 import { isMuted, play, setMuted } from './audio.js'
-import { CardFace, burst } from './card.jsx'
+import { CardFace, TableContext, burst } from './card.jsx'
+import { Gallery } from './gallery.jsx'
+import { Inspect } from './inspect.jsx'
+import { ClubPicker } from './options.jsx'
 import { FastToggle, PackPicker } from './packs.jsx'
 import { ManualCard, OpeningTheater, PackSeal } from './reveal.jsx'
 import { HallOfFame, LeaderTables } from './scores.jsx'
+import { Tournament } from './tournament.jsx'
 
 const NAV = [
   ['studio', 'Studio'],
+  ['gallery', 'Card Gallery'],
   ['battle', 'Battle'],
+  ['knockout', 'Knockouts'],
   ['scores', 'High Scores'],
   ['rooms', 'Real People'],
   ['vault', 'Vault'],
@@ -27,6 +33,7 @@ export default function App() {
   const [draftName, setDraftName] = useState('')
   const [banner, setBanner] = useState(null)
   const [frozenUser, setFrozenUser] = useState(null)
+  const [inspect, setInspect] = useState(null)
   const userRef = useRef(null)
   const pendingOpening = useRef(null)
   const scoresReleased = useRef(false)
@@ -100,6 +107,7 @@ export default function App() {
   userRef.current = user
   const shownUser = frozenUser || user
   return (
+    <TableContext.Provider value={{ speed: 'dramatic', sleeve: shownUser.sleeve || 'obsidian', vip: shownUser.vip, inspect: setInspect }}>
     <main className="app">
       <header className="topbar">
         <div className="brand">
@@ -152,7 +160,9 @@ export default function App() {
       {error && <div className="view"><div className="error-bar">{error}</div></div>}
       <section className="view">
         {view === 'studio' && <Studio state={{ ...state, user: shownUser }} setError={setError} celebrate={celebrate} refresh={refresh} opening={opening} onSummary={revealScores} onExit={finishOpening} />}
+        {view === 'gallery' && <Gallery />}
         {view === 'battle' && <Battle state={state} setError={setError} celebrate={celebrate} refresh={refresh} />}
+        {view === 'knockout' && <Tournament state={state} celebrate={celebrate} refresh={refresh} setError={setError} />}
         {view === 'scores' && <Scores state={{ ...state, user: shownUser }} setError={setError} />}
         {view === 'rooms' && <Rooms state={state} live={isLive()} setError={setError} celebrate={celebrate} refresh={refresh} />}
         {view === 'vault' && <Vault user={user} celebrate={celebrate} refresh={refresh} />}
@@ -162,21 +172,29 @@ export default function App() {
       </section>
       <footer className="footer">Unofficial fan game. Not affiliated with Topps, Fanatics, UEFA, or the players. Purchases are a sandbox preview. No real money is charged. On GitHub Pages the gallery is saved in this browser.</footer>
       <div className="toast-stack">{toasts.map((toast) => <div className="toast" key={toast.id}>{toast.text}</div>)}</div>
+      {inspect && <Inspect card={inspect} onClose={() => setInspect(null)} />}
     </main>
+    </TableContext.Provider>
   )
 }
 
 function Studio({ state, setError, celebrate, refresh, opening, onSummary, onExit }) {
   const [format, setFormat] = useState('hobby')
   const [club, setClub] = useState(state.clubs?.[0] || '')
+  const [clubs, setClubs] = useState([])
   const [busy, setBusy] = useState(false)
   const [fast, setFast] = useState(localStorage.getItem('museum-fast') === '1')
+  const studioIds = Object.keys(state.costs).filter((id) => id !== 'ko4' && id !== 'ko8')
   const closest = [...(state.nameplates || [])].sort((a, b) => (b.have.length / b.letters.length) - (a.have.length / a.letters.length))[0]
   async function rip() {
     setBusy(true)
     setError('')
     try {
-      celebrate(await api.rip(format, { club: format === 'club' ? club : undefined }))
+      if (format === 'pyt' && clubs.length < 1) throw new Error('Pick 1–3 clubs before the break')
+      celebrate(await api.rip(format, {
+        club: format === 'club' ? club : undefined,
+        clubs: format === 'pyt' ? clubs : undefined,
+      }))
       await refresh()
     } catch (error) {
       setError(error.message)
@@ -191,7 +209,8 @@ function Studio({ state, setError, celebrate, refresh, opening, onSummary, onExi
           <h2>Break a case</h2>
           <FastToggle fast={fast} setFast={setFast} />
         </div>
-        <PackPicker costs={state.costs} ids={Object.keys(state.costs)} format={format} setFormat={setFormat} vip={state.user.vip} tokens={state.user.htTokens} clubs={state.clubs} club={club} setClub={setClub} />
+        <PackPicker costs={state.costs} ids={studioIds} format={format} setFormat={setFormat} vip={state.user.vip} tokens={state.user.htTokens} clubs={state.clubs} club={club} setClub={setClub} />
+        {format === 'pyt' && <ClubPicker clubs={state.clubs || []} selected={clubs} onChange={setClubs} />}
         {!opening && <button className="btn btn-gold" type="button" disabled={busy} onClick={rip}>{busy ? 'Cutting the seal…' : 'Buy the pack'}</button>}
         {opening && <OpeningTheater key={opening.id} opening={opening} fast={fast} vip={state.user.vip} onSummary={onSummary} onExit={onExit} />}
       </div>
@@ -218,6 +237,7 @@ function Battle({ state, setError, celebrate, refresh }) {
   const [persona, setPersona] = useState('gallery')
   const [format, setFormat] = useState('hobby')
   const [club, setClub] = useState(state.clubs?.[0] || '')
+  const [clubs, setClubs] = useState([])
   const [surge, setSurge] = useState(false)
   const [double, setDouble] = useState(false)
   const [battle, setBattle] = useState(null)
@@ -238,7 +258,8 @@ function Battle({ state, setError, celebrate, refresh }) {
     setError('')
     setBusy(true)
     try {
-      const data = await api.ai({ persona, format, surge, double, club: format === 'club' ? club : undefined })
+      if (format === 'pyt' && clubs.length < 1) throw new Error('Pick 1–3 clubs before the break')
+      const data = await api.ai({ persona, format, surge, double, club: format === 'club' ? club : undefined, clubs: format === 'pyt' ? clubs : [] })
       setBattle(data.battle)
       setYourCard(null)
       setOppCard(null)
@@ -322,6 +343,7 @@ function Battle({ state, setError, celebrate, refresh }) {
             ))}
           </div>
           <PackPicker costs={state.costs} ids={battleIds} format={format} setFormat={setFormat} vip={state.user.vip} clubs={state.clubs} club={club} setClub={setClub} />
+          {format === 'pyt' && <ClubPicker clubs={state.clubs || []} selected={clubs} onChange={setClubs} />}
           <label><input type="checkbox" checked={surge} onChange={(event) => setSurge(event.target.checked)} /> Rookie Surge · rookies score ×1.5</label>
           <label><input type="checkbox" checked={double} onChange={(event) => setDouble(event.target.checked)} /> Double-or-Nothing · stake 800 coins</label>
           <button className="btn btn-gold" type="button" disabled={busy} onClick={start}>Open the battle</button>

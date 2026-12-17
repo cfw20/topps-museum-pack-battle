@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { checklistNames, clubList, openOpening, spawnOpening, suddenCard } from '../server/engine.mjs'
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import portraits from '../client/src/data/portraits.json' with { type: 'json' }
+import { checklistNames, clubList, galleryDeck, openOpening, spawnOpening, suddenCard } from '../server/engine.mjs'
 import { applyHighs, presentHighs } from '../server/highs.mjs'
-import { known, uniqueLetters, spellName } from '../server/players.mjs'
-import { DEFAULT_WEIGHTS, scoreCard, streakBonus } from '../server/scoring.mjs'
+import { known, normName, uniqueLetters, spellName } from '../server/players.mjs'
+import { DEFAULT_WEIGHTS, presetWeights, scoreCard, streakBonus } from '../server/scoring.mjs'
 import { oddsReport } from '../server/odds.mjs'
 
 const names = checklistNames()
@@ -24,9 +26,9 @@ assert.ok(inserts / samples > 0.05 && inserts / samples < 0.13, `insert rate ${i
 assert.ok(chaseInserts / samples > 0.05 && chaseInserts / samples < 0.13, `wager insert rate ${chaseInserts / samples}`)
 
 const club = clubList().find((name) => name === 'FC Barcelona') || clubList()[0]
-for (const format of ['bo3', 'mini', 'full', 'club']) {
+for (const format of ['bo3', 'mini', 'full', 'club', 'mini-case', 'case', 'pyt', 'mini-war']) {
   const opening = openOpening(format, { rng, noJackpot: true, club, weights: DEFAULT_WEIGHTS })
-  const expected = format === 'bo3' ? 3 : format === 'mini' ? 4 : format === 'full' ? 8 : 1
+  const expected = format === 'bo3' ? 3 : format === 'full' || format === 'case' ? 8 : format === 'club' ? 1 : 4
   assert.equal(opening.packs.length, expected, format)
   for (const pack of opening.packs) assertHobbyPack(pack)
   if (format === 'club') {
@@ -175,6 +177,75 @@ assert.equal(streakBonus(1000, 3, DEFAULT_WEIGHTS), 360)
 const sudden = suddenCard(rng, 'casebreaker', DEFAULT_WEIGHTS, {})
 assert.ok(sudden.score.total > 0)
 
+const vault = openOpening('vault', { rng, weights: DEFAULT_WEIGHTS })
+assert.equal(vault.cards.length, 4)
+assert.equal(vault.cards.filter((card) => card.slot === 'auto').length, 1)
+assert.equal(vault.cards.filter((card) => card.slot === 'relic').length, 1)
+assert.ok(vault.cards.filter((card) => card.subsetKey === 'base' && card.printRun).length <= 1)
+
+const rookie = openOpening('rookie', { rng, weights: DEFAULT_WEIGHTS })
+assert.equal(rookie.cards.length, 6)
+assert.ok(rookie.cards.filter((card) => card.rookie || String(card.subsetKey).includes('rookie')).length >= 3)
+
+const relicPack = openOpening('relic', { rng, weights: DEFAULT_WEIGHTS })
+assert.equal(relicPack.cards.length, 6)
+assert.ok(relicPack.cards.some((card) => ['nameplate', 'boot', 'collar', 'laces', 'patch'].includes(card.presentation)))
+
+const legends = openOpening('legends', { rng, weights: DEFAULT_WEIGHTS })
+assert.equal(legends.cards.length, 5)
+assert.ok(legends.cards.some((card) => card.subsetKey === 'roll'))
+assert.ok(legends.cards.some((card) => card.subsetKey === 'legendary-ink'))
+
+const mini = openOpening('mini-case', { rng, noJackpot: true, weights: DEFAULT_WEIGHTS })
+assert.equal(mini.packs.length, 4)
+assert.equal(mini.cards.length, 32)
+assert.equal(mini.tracker.boxes, 4)
+assert.equal(mini.tracker.numberedBase, 4)
+for (const pack of mini.packs) assertHobby(pack)
+
+const full = openOpening('case', { rng, noJackpot: true, weights: DEFAULT_WEIGHTS })
+assert.equal(full.packs.length, 8)
+assert.equal(full.cards.length, 64)
+assert.equal(full.tracker.numberedBase, 8)
+assert.ok(full.tracker.oneOfOnes)
+
+const series = openOpening('bo3', { rng, noJackpot: true, weights: DEFAULT_WEIGHTS })
+assert.equal(series.packs.length, 3)
+for (const pack of series.packs) assertHobby(pack)
+const wager = openOpening('wager', { rng, noJackpot: true, weights: DEFAULT_WEIGHTS })
+assertHobby(wager.cards)
+const pyt = openOpening('pyt', { rng, noJackpot: true, weights: DEFAULT_WEIGHTS })
+assert.equal(pyt.packs.length, 4)
+for (const pack of pyt.packs) assertHobby(pack)
+
+const showdown = openOpening('showdown', { rng, weights: DEFAULT_WEIGHTS })
+assert.equal(showdown.packs.length, 3)
+assert.equal(showdown.cards.length, 9)
+showdown.packs.forEach((pack, index) => {
+  assert.deepEqual(pack.map((card) => card.slot), ['relic', 'auto', 'auto-relic'], `showdown pack ${index + 1}`)
+})
+
+const deck = galleryDeck()
+const foils = new Set(deck.filter((card) => card.subsetKey === 'base' && card.printRun).map((card) => card.parallelId))
+for (const id of ['gold', 'sapphire', 'amethyst', 'ruby', 'turquoise', 'topaz', 'black', 'diamond', 'emerald']) {
+  assert.ok(foils.has(id), `gallery missing ${id}`)
+}
+assert.ok(deck.some((card) => card.subjects.some((subject) => subject.name === 'Diego Maradona')))
+assert.ok(deck.some((card) => card.isGrail && card.title.includes('Zlatan')))
+assert.ok(deck.some((card) => card.isBook && card.printRun === 1))
+assert.ok(deck.some((card) => card.presentation === 'collar'))
+assert.ok(deck.some((card) => card.presentation === 'laces'))
+assert.ok(deck.some((card) => card.flags?.framed && card.flags?.patch))
+assert.ok(clubList().length >= 20)
+
+const boosted = scoreCard(laces.cards[0], DEFAULT_WEIGHTS, { relicRampage: true, lowNumber: true, legendBoost: true, clubs: ['Paris Saint-Germain'] })
+assert.ok(boosted.lines.some((line) => line.label === 'Relic Rampage'))
+assert.ok(boosted.lines.some((line) => line.label === 'Low-Numbered Bounty'))
+assert.ok(boosted.lines.some((line) => line.label === 'Legend Boost'))
+assert.ok(presetWeights('highroller').bonus.grail > DEFAULT_WEIGHTS.bonus.grail)
+assert.ok(presetWeights('rookie').player.rookie > DEFAULT_WEIGHTS.player.rookie)
+assert.equal(presetWeights('standard').type.base, DEFAULT_WEIGHTS.type.base)
+
 const report = oddsReport()
 const hobbyAuto = report.groups.find((group) => group.format === 'hobby' && group.slot === 'auto')
 assert.ok(hobbyAuto.rows.some((row) => row.name.includes('Archival') && row.published === 6))
@@ -183,14 +254,26 @@ const htAuto = report.groups.find((group) => group.format === 'hattrick' && grou
 assert.ok(htAuto.rows.some((row) => row.name.includes('Marbleized')))
 assert.ok(!hobbyAuto.rows.some((row) => row.name.includes('Marbleized')))
 
-console.log(`self-check ok · inserts ${(inserts / samples * 100).toFixed(1)}% · wager inserts ${(chaseInserts / samples * 100).toFixed(1)}% · names ${names.length}`)
+const photoStars = ['Lionel Messi', 'Zinédine Zidane', 'Diego Maradona', 'Ronaldinho', 'Ronaldo', 'Zlatan Ibrahimović', 'Erling Haaland', 'Kylian Mbappé', 'Lamine Yamal', 'Jude Bellingham', 'Ousmane Dembélé', 'William Saliba', 'David Beckham', 'Andrés Iniesta', 'Pedri']
+let photos = 0
+for (const name of names) {
+  const row = portraits.players[normName(name)]
+  assert.ok(row, `missing portrait ${name}`)
+  assert.equal(existsSync(fileURLToPath(new URL(`../client/public/players/${row.file}`, import.meta.url))), true, row.file)
+  if (!row.illustrated) photos += 1
+}
+for (const name of photoStars) assert.equal(portraits.players[normName(name)].illustrated, false, `${name} should be a photo`)
+for (const row of Object.values(portraits.players)) assert.doesNotMatch(row.source || '', /Shildt|Cardinals|baseball/i)
+
+console.log(`self-check ok · inserts ${(inserts / samples * 100).toFixed(1)}% · wager inserts ${(chaseInserts / samples * 100).toFixed(1)}% · names ${names.length} · photos ${photos} · gallery ${deck.length}`)
 
 function assertHobbyPack(cards, { forceInsert = false } = {}) {
   assert.equal(cards.length, 8)
   if (cards.some((card) => card.slot === 'jackpot' || card.flags?.museumGold)) return 'jackpot'
   const bases = cards.filter((card) => card.subsetKey === 'base' && card.slot === 'base' && !card.printRun).length
   const parallels = cards.filter((card) => card.slot === 'parallel').length
-  const insertCount = cards.filter((card) => card.slot === 'insert').length
+  const insertCards = cards.filter((card) => card.slot === 'insert')
+  const insertCount = insertCards.length
   const slots = count(cards, (card) => card.slot)
   assert.equal(parallels, 1)
   assert.equal(slots.auto, 1)
@@ -199,6 +282,7 @@ function assertHobbyPack(cards, { forceInsert = false } = {}) {
   if (forceInsert || insertCount) {
     assert.equal(insertCount, 1)
     assert.equal(bases, 3)
+    assert.ok(insertCards.every((card) => card.isRoll || card.isGrail))
   } else {
     assert.equal(bases, 4)
   }
@@ -209,6 +293,10 @@ function assertHobbyPack(cards, { forceInsert = false } = {}) {
     if (card.serial) assert.match(card.serial, /^\d+\/\d+$/)
   }
   return insertCount ? 'insert' : 'standard'
+}
+
+function assertHobby(cards) {
+  return assertHobbyPack(cards)
 }
 
 function assertHatTrick(opening) {

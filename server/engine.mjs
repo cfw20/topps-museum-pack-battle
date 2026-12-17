@@ -61,6 +61,8 @@ function personaMult(persona, version) {
   const rare = serial != null && serial <= 10
   const epic = serial != null && serial <= 25
   const mid = serial != null && serial <= 75
+  if (persona === 'prodigy') return personaMult('rookie', version)
+  if (persona === 'auctioneer') return personaMult('highroller', version)
   if (persona === 'rookie') {
     if (chase) return 0.2
     if (rare) return 0.4
@@ -81,6 +83,18 @@ function personaMult(persona, version) {
     if (epic) return 1.65
     if (mid) return 1.15
     return 0.9
+  }
+  if (persona === 'archivist') {
+    if (chase) return 1.45
+    if (rare) return 1.3
+    if (epic) return 1.15
+    return 1
+  }
+  if (persona === 'vaultkeeper') {
+    if (epic && !chase) return 1.85
+    if (chase) return 1.35
+    if (rare) return 1.2
+    return 0.95
   }
   return 1
 }
@@ -140,14 +154,41 @@ function decorateSubjects(subjects, rookieSet) {
   })
 }
 
+export function cardSpec(opts = {}) {
+  return {
+    player: opts.player,
+    code: opts.code,
+    ownedLetters: opts.ownedLetters,
+    ownedByPlayer: opts.ownedByPlayer,
+    theme: opts.theme,
+    rookie: opts.rookie,
+    tier: opts.tier,
+    club: opts.club,
+  }
+}
+
 function findCard(subsetKey, spec, rng) {
   const cards = checklist.subsets[subsetKey]
   if (!cards?.length) throw new Error(`Missing subset ${subsetKey}`)
   let pool = cards
-  if (spec?.code) pool = cards.filter((card) => card.code === spec.code)
+  if (spec?.code) {
+    const coded = pool.filter((card) => card.code === spec.code)
+    if (coded.length) pool = coded
+  }
   if (spec?.player) {
     const needle = normName(spec.player)
-    const matched = pool.filter((card) => card.subjects.some((subject) => normName(subject.name).includes(needle)))
+    const exact = pool.filter((card) => card.subjects.some((subject) => normName(subject.name) === needle))
+    const matched = exact.length
+      ? exact
+      : pool.filter((card) => card.subjects.some((subject) => normName(subject.name).includes(needle)))
+    if (matched.length) pool = matched
+  }
+  if (spec?.rookie) {
+    const matched = pool.filter((card) => card.subjects.some((subject) => subject.rookie || profile(subject.name).tier === 'rookie'))
+    if (matched.length) pool = matched
+  }
+  if (spec?.tier) {
+    const matched = pool.filter((card) => card.subjects.some((subject) => profile(subject.name).tier === spec.tier))
     if (matched.length) pool = matched
   }
   if (spec?.club) {
@@ -201,6 +242,10 @@ export function makeCard(subsetKey, version, rng, spec = {}) {
   card.clue = clueFor(card)
   card.walkout = walkoutTier(card)
   card.rarity = rarityOf(card)
+  card.odds = {
+    hobby: version?.odds?.hobby ?? null,
+    hattrick: version?.odds?.hattrick ?? null,
+  }
   return card
 }
 
@@ -227,7 +272,7 @@ function orderCards(cards) {
   return cards.sort((a, b) => drama(a) - drama(b))
 }
 
-function rollOneParallel(rng, persona, wager) {
+function rollParallel(rng, persona, wager) {
   const entries = entriesFor('parallel', 'hobby').map((entry) => ({
     ...entry,
     weight: entry.weight * luck(persona, entry.version, wager),
@@ -297,15 +342,16 @@ const BOOK_KEYS = ['supreme-script', 'supreme-materials', 'kit-book', 'supreme-s
 function buildHobby(rng, persona, opts) {
   const jackpotChance = opts.forceJackpot ? 1 : ((opts.wager ? 1 / 40 : 1 / 400) * (persona === 'casebreaker' ? 2.5 : 1))
   if (!opts.noJackpot && rng() < jackpotChance) return { cards: buildJackpot(rng, opts), jackpot: true }
+  const spec = cardSpec(opts)
   const insert = opts.noInsert ? null : rollInsert(rng, opts)
   const cards = []
   const baseCount = insert ? 3 : 4
-  for (let i = 0; i < baseCount; i += 1) cards.push(makeCard('base', RAW_BASE, rng, opts))
-  cards.push(makeCard('base', rollOneParallel(rng, persona, opts.wager), rng, opts))
-  if (insert) cards.push(makeCard(insert.subset, insert.version, rng, opts))
+  for (let i = 0; i < baseCount; i += 1) cards.push(makeCard('base', RAW_BASE, rng, spec))
+  cards.push(makeCard('base', rollParallel(rng, persona, opts.wager), rng, spec))
+  if (insert) cards.push(makeCard(insert.subset, insert.version, rng, spec))
   for (const slot of ['auto', 'relic', 'auto-relic']) {
     const hit = rollSlot(slot, 'hobby', rng, persona, opts.wager)
-    cards.push(makeCard(hit.subset, hit.version, rng, opts))
+    cards.push(makeCard(hit.subset, hit.version, rng, spec))
   }
   return { cards, jackpot: false }
 }
@@ -316,7 +362,7 @@ function buildStarter(rng, persona, opts) {
     const insert = pickWeighted(insertEntries(), rng)
     cards.push(makeCard(insert.subset, insert.version, rng, opts))
   } else {
-    cards.push(makeCard('base', rollOneParallel(rng, persona, false), rng, opts))
+    cards.push(makeCard('base', rollParallel(rng, persona, false), rng, opts))
   }
   return cards
 }
@@ -350,7 +396,7 @@ function buildNameplate(rng, persona, opts) {
   return [
     makeCard('nameplate', SETS.nameplate.versions[0], rng, opts),
     makeCard('base', RAW_BASE, rng, opts),
-    makeCard('base', rollOneParallel(rng, persona, false), rng, opts),
+    makeCard('base', rollParallel(rng, persona, false), rng, opts),
     makeCard(relic.subset, relic.version, rng, opts),
   ]
 }
@@ -389,11 +435,104 @@ function buildGod(rng, opts) {
 }
 
 function buildHatTrick(rng, persona, opts) {
+  const spec = cardSpec(opts)
   const cards = ['auto', 'relic', 'auto-relic'].map((slot) => {
     const hit = rollSlot(slot, 'hattrick', rng, persona, opts.wager)
-    return makeCard(hit.subset, hit.version, rng, opts)
+    return makeCard(hit.subset, hit.version, rng, spec)
   })
   return cards
+}
+
+function buildVault(rng, opts) {
+  const spec = cardSpec(opts)
+  const cards = [makeCard('base', RAW_BASE, rng, spec)]
+  if (rng() < 0.45) {
+    const version = rollParallel(rng, 'rookie', false)
+    cards.push(makeCard('base', version, rng, spec))
+  } else cards.push(makeCard('base', RAW_BASE, rng, spec))
+  const auto = rollSlot('auto', 'hobby', rng, 'rookie', false)
+  const relic = rollSlot('relic', 'hobby', rng, 'rookie', false)
+  cards.push(makeCard(auto.subset, auto.version, rng, spec))
+  cards.push(makeCard(relic.subset, relic.version, rng, spec))
+  return cards
+}
+
+function versionPick(subsetKey, format, rng) {
+  const versions = SETS[subsetKey].versions.filter((version) => version.odds[format] != null)
+  const entries = versions.map((version) => ({ version, weight: 1 / version.odds[format] }))
+  return pickWeighted(entries, rng).version
+}
+
+function buildRookie(rng, opts) {
+  const spec = cardSpec({ ...opts, rookie: true })
+  const cards = [
+    makeCard('base', RAW_BASE, rng, spec),
+    makeCard('base', RAW_BASE, rng, spec),
+    makeCard('base', rollParallel(rng, 'prodigy', false), rng, spec),
+  ]
+  for (const key of ['rookie-auto', 'rookie-relic', 'rookie-auto-relic']) {
+    cards.push(makeCard(key, versionPick(key, 'hobby', rng), rng, spec))
+  }
+  return cards
+}
+
+function buildRelic(rng, opts) {
+  const spec = cardSpec(opts)
+  const cards = [
+    makeCard('base', RAW_BASE, rng, spec),
+    makeCard('base', rollParallel(rng, 'gallery', false), rng, spec),
+  ]
+  for (let i = 0; i < 2; i += 1) {
+    const hit = rollSlot('relic', 'hobby', rng, 'archivist', false)
+    cards.push(makeCard(hit.subset, hit.version, rng, spec))
+  }
+  const specials = [
+    ['nameplate', 42],
+    ['legacy-boot', 30],
+    ['curated-collar', 9],
+    ['legacy-laces', 7],
+    ['foundation', 7],
+    ['framed-patch', 5],
+  ].map(([subset, weight]) => ({ subset, version: SETS[subset].versions[0], weight }))
+  const special = pickWeighted(specials, rng)
+  cards.push(makeCard(special.subset, special.version, rng, spec))
+  const autoRelic = rollSlot('auto-relic', 'hobby', rng, 'archivist', false)
+  cards.push(makeCard(autoRelic.subset, autoRelic.version, rng, spec))
+  return cards
+}
+
+function buildLegends(rng, opts) {
+  const spec = cardSpec({ ...opts, tier: 'legend' })
+  const rollEntries = entriesFor('insert', 'hobby')
+    .filter((entry) => entry.subset === 'roll')
+    .map((entry) => ({ ...entry, weight: entry.weight * (entry.version.serial && entry.version.serial <= 25 ? 2.4 : 1) }))
+  const roll = pickWeighted(rollEntries, rng)
+  const ink = versionPick('legendary-ink', 'hobby', rng)
+  const relic = rollSlot('relic', 'hobby', rng, 'archivist', false)
+  const parallel = rollParallel(rng, 'gallery', false)
+  const auto = rollSlot('auto', 'hobby', rng, 'highroller', true)
+  return [
+    makeCard('roll', roll.version, rng, spec),
+    makeCard('legendary-ink', ink, rng, spec),
+    makeCard(relic.subset, relic.version, rng, spec),
+    makeCard('base', parallel, rng, spec),
+    makeCard(auto.subset, auto.version, rng, spec),
+  ]
+}
+
+function repeatHobby(count, rng, persona, opts) {
+  const packs = []
+  let jackpot = false
+  let theme = null
+  for (let i = 0; i < count; i += 1) {
+    const built = buildHobby(rng, persona, opts)
+    packs.push(built.cards)
+    if (built.jackpot) {
+      jackpot = true
+      theme = built.cards.find((card) => card.theme)?.theme || theme
+    }
+  }
+  return { packs, jackpot, theme }
 }
 
 function knownName(name) {
@@ -473,12 +612,34 @@ function buildJackpot(rng, opts) {
 }
 
 function orderPack(cards, format) {
-  if (format === 'hattrick' || format === 'hattrick-box') {
+  if (format === 'hattrick' || format === 'hattrick-box' || format === 'showdown') {
     const rank = { relic: 0, auto: 1, 'auto-relic': 2 }
     cards.sort((a, b) => (rank[a.slot] ?? 9) - (rank[b.slot] ?? 9))
     return cards
   }
   return orderCards(cards)
+}
+
+function hitTracker(packs) {
+  const flat = packs.flat()
+  const best = [...flat].sort((a, b) => (b.score?.total || 0) - (a.score?.total || 0))[0]
+  return {
+    boxes: packs.length,
+    plainBase: flat.filter((card) => card.subsetKey === 'base' && !card.printRun).length,
+    numberedBase: flat.filter((card) => card.subsetKey === 'base' && card.printRun).length,
+    inserts: flat.filter((card) => card.slot === 'insert').map((card) => card.title || card.subsetName),
+    autos: flat.filter((card) => card.signatureCount > 0).length,
+    relics: flat.filter((card) => card.swatchCount > 0 || card.category === 'relic').length,
+    oneOfOnes: flat.filter((card) => card.printRun === 1).map((card) => ({
+      title: card.title,
+      subset: card.subsetName,
+      serial: card.serial,
+      uid: card.uid,
+    })),
+    books: flat.filter((card) => card.isBook).length,
+    grails: flat.filter((card) => card.isGrail).length,
+    best: best?.title || '',
+  }
 }
 
 function finalize(format, packs, weights, modifiers, extra = {}) {
@@ -496,19 +657,30 @@ function finalize(format, packs, weights, modifiers, extra = {}) {
     score: flat.reduce((sum, card) => sum + card.score.total, 0),
     jackpot: Boolean(extra.jackpot),
     theme: extra.theme || packs.flat().find((card) => card.theme)?.theme || null,
+    tracker: hitTracker(packs),
   }
+}
+
+export function rescoreCards(cards, weights, modifiers = {}) {
+  return scoreAll(cards, weights, modifiers)
 }
 
 export function openOpening(format, opts = {}) {
   const rng = opts.rng || Math.random
   const persona = opts.persona || 'gallery'
   const weights = opts.weights
-  const modifiers = opts.modifiers || {}
-  const spec = { player: opts.player, code: opts.code, club: opts.club, ownedLetters: opts.ownedLetters, ownedByPlayer: opts.ownedByPlayer }
-  const shared = { ...opts, ...spec, wager: format === 'wager' || opts.wager, forceJackpot: format === 'jackpot' || opts.forceJackpot }
-  if (format === 'hattrick-box') {
+  const modifiers = { ...(opts.modifiers || {}) }
+  if (Array.isArray(opts.clubs)) modifiers.clubs = opts.clubs.slice(0, 3)
+  const spec = cardSpec(opts)
+  const shared = {
+    ...opts,
+    ...spec,
+    wager: format === 'wager' || opts.wager,
+    forceJackpot: format === 'jackpot' || opts.forceJackpot,
+  }
+  if (format === 'hattrick-box' || format === 'showdown') {
     const packs = [0, 1, 2].map(() => buildHatTrick(rng, persona, shared))
-    return finalize('hattrick-box', packs, weights, modifiers)
+    return finalize(format, packs, weights, modifiers)
   }
   if (format === 'hattrick') {
     return finalize('hattrick', [buildHatTrick(rng, persona, shared)], weights, modifiers)
@@ -525,8 +697,16 @@ export function openOpening(format, opts = {}) {
   if (format === 'emerald') return finalize('emerald', [buildEmerald(rng, shared)], weights, modifiers)
   if (format === 'booklet') return finalize('booklet', [buildBooklet(rng, persona, shared)], weights, modifiers)
   if (format === 'god') return finalize('god', [buildGod(rng, shared)], weights, modifiers)
-  const count = format === 'full' ? 8 : format === 'mini' ? 4 : format === 'bo3' ? 3 : 1
-  if (!['hobby', 'wager', 'bo3', 'mini', 'full', 'club'].includes(format)) throw new Error(`Unknown format ${format}`)
+  if (format === 'vault') return finalize('vault', [buildVault(rng, shared)], weights, modifiers)
+  if (format === 'rookie') return finalize('rookie', [buildRookie(rng, shared)], weights, modifiers)
+  if (format === 'relic') return finalize('relic', [buildRelic(rng, shared)], weights, modifiers)
+  if (format === 'legends') return finalize('legends', [buildLegends(rng, shared)], weights, modifiers)
+  const count = format === 'full' || format === 'case' ? 8
+    : format === 'mini' || format === 'mini-case' || format === 'mini-war' || format === 'pyt' ? 4
+      : format === 'bo3' ? 3
+        : 1
+  const hobbyLike = ['hobby', 'wager', 'bo3', 'mini', 'full', 'club', 'mini-case', 'case', 'pyt', 'mini-war']
+  if (!hobbyLike.includes(format)) throw new Error(`Unknown format ${format}`)
   const packs = []
   let jackpot = false
   let theme = null
@@ -590,8 +770,13 @@ export const SPAWN_PRESETS = [
   { id: 'triple', label: 'Hat-Trick Triple Auto', subset: 'triple-auto', version: 'base' },
   { id: 'nameplate', label: 'Nameplate letter', subset: 'nameplate', version: 'base' },
   { id: 'hobby', label: 'Hobby Box', pack: 'hobby' },
+  { id: 'vault', label: 'Single Vault Pack', pack: 'vault' },
   { id: 'hattrick', label: 'Hat-Trick Pack', pack: 'hattrick' },
   { id: 'hattrick-box', label: 'Hat-Trick Box', pack: 'hattrick-box' },
+  { id: 'rookie', label: 'Rookie Spotlight', pack: 'rookie' },
+  { id: 'relic', label: 'Relic Hunter', pack: 'relic' },
+  { id: 'legends', label: 'Legends Vault', pack: 'legends' },
+  { id: 'mini-case', label: 'Mini-Case', pack: 'mini-case' },
   { id: 'jackpot', label: 'Museum Gold Jackpot', pack: 'jackpot' },
   { id: 'starter', label: 'Starter Rip Pack', pack: 'starter' },
   { id: 'autos', label: 'Autograph Mania Pack', pack: 'autos' },
@@ -606,12 +791,88 @@ export const SPAWN_PRESETS = [
   { id: 'club', label: 'Pick-Your-Club', pack: 'club' },
 ]
 
-export function clubList() {
-  const clubs = new Set()
-  for (const card of checklist.subsets.base || []) {
-    for (const subject of card.subjects) if (subject.club) clubs.add(subject.club)
+const SPOTLIGHT = [
+  'Lionel Messi', 'Kylian Mbappé', 'Erling Haaland', 'Lamine Yamal', 'Jude Bellingham', 'Ousmane Dembélé',
+  'William Saliba', 'Harry Kane', 'Mohamed Salah', 'Bukayo Saka', 'Cole Palmer', 'Pedri', 'Phil Foden',
+  'Zinédine Zidane', 'Diego Maradona', 'Ronaldinho', 'Ronaldo', 'Zlatan Ibrahimović', 'Thierry Henry',
+  'Paolo Maldini', 'Andrés Iniesta', 'David Beckham', 'Francesco Totti', 'Andrea Pirlo',
+]
+
+function hashRng(key) {
+  let h = 2166136261
+  for (const ch of String(key)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+  let a = h >>> 0
+  return function rng() {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
-  return [...clubs].sort((a, b) => a.localeCompare(b))
+}
+
+function spotlightName(subsetKey, index) {
+  const cards = checklist.subsets[subsetKey] || []
+  const names = []
+  for (const card of cards) for (const subject of card.subjects) names.push(subject.name)
+  if (!names.length) return null
+  const wanted = SPOTLIGHT[index % SPOTLIGHT.length]
+  return names.find((name) => normName(name) === normName(wanted)) || names[index % names.length]
+}
+
+export function galleryDeck() {
+  const cards = []
+  const seen = new Set()
+  function push(subsetKey, version, spec, odds) {
+    const id = `${subsetKey}:${version?.id || 'base'}:${spec.player || ''}:${spec.code || ''}`
+    if (seen.has(id)) return
+    seen.add(id)
+    const card = makeCard(subsetKey, version, hashRng(id), spec)
+    card.score = scoreCard(card)
+    card.preview = true
+    card.odds = { hobby: odds?.hobby ?? null, hattrick: odds?.hattrick ?? null }
+    cards.push(card)
+  }
+  const baseFoil = ['gold', 'sapphire', 'amethyst', 'ruby', 'turquoise', 'topaz', 'black', 'diamond', 'emerald']
+  baseFoil.forEach((id, index) => {
+    const version = SETS.base.versions.find((item) => item.id === id)
+    push('base', version, { player: spotlightName('base', index) }, version.odds)
+  })
+  push('base', RAW_BASE, { player: spotlightName('base', 3) }, {})
+  for (const [key, subset] of Object.entries(SETS)) {
+    if (key === 'base') continue
+    const versions = subset.versions
+    const picks = [versions[0]]
+    const emerald = versions.find((version) => version.serial === 1 || version.id === 'emerald')
+    const mid = versions.find((version) => version.serial && version.serial <= 50 && version.serial > 1)
+    if (mid && !picks.includes(mid)) picks.push(mid)
+    if (emerald && !picks.includes(emerald)) picks.push(emerald)
+    picks.forEach((version, index) => {
+      push(key, version, { player: key === 'grail' ? 'Zlatan Ibrahimović' : spotlightName(key, index) }, version.odds)
+    })
+  }
+  for (const name of SPOTLIGHT) {
+    const key = subsetForPlayer(name)
+    if (!key) continue
+    const version = key === 'base' ? RAW_BASE : SETS[key].versions[0]
+    push(key, version, { player: name }, version.odds || {})
+  }
+  return cards
+}
+
+function subsetForPlayer(name) {
+  const needle = normName(name)
+  const hits = []
+  for (const [key, group] of Object.entries(checklist.subsets)) {
+    if (!SETS[key]) continue
+    if (group.some((card) => card.subjects.some((subject) => normName(subject.name) === needle))) hits.push(key)
+  }
+  if (hits.includes('base')) return 'base'
+  return hits[0] || null
+}
+
+export function clubList() {
+  return [...new Set(clubIndex.values())].filter(Boolean).sort((a, b) => a.localeCompare(b))
 }
 
 export function subsetCatalog() {

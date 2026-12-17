@@ -1,7 +1,7 @@
 import {
-  awardDuel, bankOpening, buy, claimDaily, claimMission, closeBattle, createAiBattle, emoteBattle, enterDuel, freshOpening,
+  awardDuel, awardTournament, bankOpening, buy, claimDaily, claimMission, closeBattle, createAiBattle, emoteBattle, enterDuel, freshOpening,
   fuse, grant, guide, history, labCatalog, leaderboard, nameplateView, nextBattle, odds, presets, readBattle, rename,
-  rescore, reset, rip, savePreset, applyPreset, seedBoard, spawn, stateFor, stockFusion, suddenPull, updateScoring, vault,
+  rescore, reset, rip, savePreset, applyPreset, seedBoard, simPair, spawn, stateFor, stockFusion, suddenPull, updateScoring, vault,
 } from '../../server/game.mjs'
 import { getUser, insertUser, saveUser, sessionId, setSession } from './localdb.js'
 
@@ -78,7 +78,9 @@ export const staticApi = {
   freshOpening: (format, opts) => ({ opening: freshOpening(ensureUser(), format, opts || {}) }),
   bankOpening: (cards, format) => bankOpening(ensureUser(), cards, format),
   awardDuel: (body) => awardDuel(ensureUser(), body || {}),
-  sudden: (surge) => ({ card: suddenPull(ensureUser(), { surge }) }),
+  sudden: (surge) => ({ card: suddenPull(ensureUser(), typeof surge === 'object' && surge ? surge : { surge }) }),
+  simPair: (body) => simPair(ensureUser(), body || {}),
+  awardTournament: (body) => awardTournament(ensureUser(), body || {}),
   labCatalog: () => labCatalog(),
   labPresets: () => ({ presets: presets(), weights: guide().weights }),
   saveScoring: (weights) => {

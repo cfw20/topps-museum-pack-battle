@@ -52,5 +52,11 @@ export async function decodeChallenge(text) {
 
 export function seededSudden(code, round) {
   const rng = mulberry32((Number(code.seed) || 1) + round * 9973)
-  return suddenCard(rng, 'gallery', code.weights, { surge: Boolean(code.surge) })
+  return suddenCard(rng, 'gallery', code.weights, {
+    surge: Boolean(code.surge),
+    relicRampage: Boolean(code.relicRampage),
+    lowNumber: Boolean(code.lowNumber),
+    legendBoost: Boolean(code.legendBoost),
+    clubs: code.clubs || [],
+  })
 }
