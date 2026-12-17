@@ -1,4 +1,7 @@
 node_modules/
+data/cache/
+__pycache__/
+*.pyc
 client/dist/
 dist/
 data/*.db

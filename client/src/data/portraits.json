@@ -1,428 +1,1817 @@
 {
+  "counts": {
+    "players": 230,
+    "thesportsdb": 195,
+    "wikimedia": 32,
+    "thesportsdbRembg": 0,
+    "illustrated": 3
+  },
   "players": {
     "ousmane dembele": {
       "file": "ousmane-dembele.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/nmbaae1797105756.png"
     },
     "konstantinos karetsas": {
-      "file": "konstantinos-karetsas.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
+      "file": "konstantinos-karetsas.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/kttsl71767641854.png"
     },
     "desire doue": {
       "file": "desire-doue.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Desire_Doue_France_v_Norway_26_June_26-032.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/e9pfq01797105790.png"
     },
     "virgil van dijk": {
       "file": "virgil-van-dijk.webp",
       "illustrated": false,
-      "credit": "Ailura",
-      "license": "CC BY-SA 3.0 at",
-      "source": "https://commons.wikimedia.org/wiki/File:20160604_AUT_NED_8876_(cropped).jpg"
-    },
-    "zinedine zidane": {
-      "file": "zinedine-zidane.webp",
-      "illustrated": false,
-      "credit": "Hadi Abyar",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/0yunf31788550981.png"
     },
     "quentin ndjantou": {
-      "file": "quentin-ndjantou.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
+      "file": "quentin-ndjantou.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/omvqka1797106038.png"
     },
     "bukayo saka": {
       "file": "bukayo-saka.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Ghana_23_June_2026-057_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/7np7651788606735.png"
     },
     "martin odegaard": {
       "file": "martin-odegaard.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Martin_Odegaard_France_v_Norway_26_June_26-014.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/0dp1xj1788606745.png"
     },
     "erling haaland": {
       "file": "erling-haaland.webp",
       "illustrated": false,
-      "credit": "Jahrenvisuals",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/e8cart1789115621.png"
     },
     "lionel messi": {
       "file": "lionel-messi.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/e0i2051750317027.png"
     },
     "neymar jr": {
       "file": "neymar-jr.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/av4ar01767782947.png"
     },
     "karim adeyemi": {
       "file": "karim-adeyemi.webp",
       "illustrated": false,
-      "credit": "Werner100359",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_FC_Bayern_M%C3%BCnchen_(Championsleague_Achtelfinale_Hinspiel_16._Februar_2022)_63.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/fadhtz1787516097.png"
     },
     "joaquin panichelli": {
       "file": "joaquin-panichelli.webp",
       "illustrated": false,
-      "credit": "Alberto Cabello Mayero",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Panichelli_2023.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/chu7tr1797023192.png"
     },
     "thierry henry": {
       "file": "thierry-henry.webp",
       "illustrated": false,
-      "credit": "Web Summit",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Thierry_Henry_(51649035951)_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/omd0kz1698248921.png"
     },
     "enzo fernandez": {
       "file": "enzo-fernandez.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Argentina_v_Spain_19_July_2026-050_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/d49y2d1789054180.png"
     },
     "axel tape": {
-      "file": "axel-tape.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
+      "file": "axel-tape.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/cyuz431794571898.png"
     },
     "kevin de bruyne": {
       "file": "kevin-de-bruyne.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_(cropped).jpg"
-    },
-    "ronaldo": {
-      "file": "ronaldo.webp",
-      "illustrated": false,
-      "credit": "Lula Oficial",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_(cropped2).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/o4flia1764089447.png"
     },
     "lamine yamal": {
       "file": "lamine-yamal.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-142.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/m9n4ja1761512633.png"
     },
     "cole palmer": {
       "file": "cole-palmer.webp",
       "illustrated": false,
-      "credit": "The White House",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Cole_Palmer_2025_FIFA_Club_World_Cup_Final.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/q6nnho1787689956.png"
     },
     "mathis amougou": {
       "file": "mathis-amougou.webp",
       "illustrated": false,
-      "credit": "Paté kroute",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mathis_Amougou_asse_losc_2425.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/xb21zc1796996013.png"
     },
     "kylian mbappe": {
       "file": "kylian-mbappe.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/cxrmkm1788114306.png"
     },
     "diego maradona": {
       "file": "diego-maradona.webp",
       "illustrated": false,
-      "credit": "Unknown author Unknown author",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Argentina_celebrando_copa_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/v298851606327825.png"
     },
     "lautaro martinez": {
       "file": "lautaro-martinez.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/73467l1795432698.png"
     },
     "victor froholdt": {
       "file": "victor-froholdt.webp",
       "illustrated": false,
-      "credit": "Werner100359",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_FC_Porto_(2025-09-25_UEFA_Euro_League_)_87_(Victor_Froholdt).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ab8hqb1792009609.png"
     },
     "marcus thuram": {
       "file": "marcus-thuram.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Marcus_Thuram_France_v_Senegal_16_June_2026-261_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/9oy50n1795434457.png"
     },
     "alessandro del piero": {
       "file": "alessandro-del-piero.webp",
       "illustrated": false,
-      "credit": "Barcex",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Alessandro_Del_Piero_-_240421_155220_(cropped)_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/8074.png"
     },
     "rio ngumoha": {
       "file": "rio-ngumoha.webp",
       "illustrated": false,
-      "credit": "Timmy96",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rio_Ngumoha_04012026_(6).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/b8ffm51788591716.png"
     },
     "jonathan david": {
       "file": "jonathan-david.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jonathan_David_Canada_v_Qatar_18_June_2026-242_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/821wys1794920333.png"
     },
     "franco mastantuono": {
       "file": "franco-mastantuono.webp",
       "illustrated": false,
-      "credit": "Crispybeatle",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Franco_Mastantuono_in_2025_(cropped).jpg"
-    },
-    "kenan yildiz": {
-      "file": "kenan-yildiz.webp",
-      "illustrated": false,
-      "credit": "Original: mlsz.hu – the official website of the Hungarian Football Federation / Derivative work: Danyele",
-      "license": "Attribution",
-      "source": "https://commons.wikimedia.org/wiki/File:Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_(March_2025)_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/rxp47m1795555220.png"
     },
     "gareth bale": {
       "file": "gareth-bale.webp",
       "illustrated": false,
-      "credit": "حسین ظهروند",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_United_States_1%E2%80%931_Wales_-_(32)_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/j8hjmr1629105139.png"
     },
     "malik tillman": {
       "file": "malik-tillman.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Malik_Tillman_Australia_v_USA_19_June_2026-143_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/8d8h2y1756316767.png"
     },
     "khvicha kvaratskhelia": {
       "file": "khvicha-kvaratskhelia.webp",
       "illustrated": false,
-      "credit": "Paté kroute",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kvaratskhelia_asse_psg_2425.png"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/97co9i1797105862.png"
     },
     "lennart karl": {
-      "file": "lennart-karl.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "fernando torres": {
-      "file": "fernando-torres.webp",
+      "file": "lennart-karl.webp",
       "illustrated": false,
-      "credit": "cristina cifuentes",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Fernando_Torres_2017.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/3w7etc1756408662.png"
     },
     "luis diaz": {
       "file": "luis-diaz.webp",
       "illustrated": false,
-      "credit": "Werner100359",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_FC_Bayern_München_(2026-01-06_Testspiel)_40_(Luiz_Díaz).jpg"
-    },
-    "abdoul ouattara": {
-      "file": "abdoul-ouattara.webp",
-      "illustrated": false,
-      "credit": "COYB123",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Abdoul_Ouattara_190926.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/emmcyf1756408968.png"
     },
     "joao pedro": {
       "file": "joao-pedro.webp",
       "illustrated": false,
-      "credit": "DHSgov",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Pedro%2C_2025_FIFA_Club_World_Cup_final_(54654843615).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/lqt5qe1787690084.png"
     },
     "alexander isak": {
       "file": "alexander-isak.webp",
       "illustrated": false,
-      "credit": "Mikael Hervestad",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Alexander_Isak_-_Sweden_-_Greece21_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/x5czue1788551058.png"
     },
     "declan rice": {
       "file": "declan-rice.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_23_June_2026-150.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/v1ijg61788607059.png"
     },
     "jamal musiala": {
       "file": "jamal-musiala.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/vbkv611756416067.png"
     },
     "hugo ekitike": {
       "file": "hugo-ekitike.webp",
       "illustrated": false,
-      "credit": "Liondartois",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Hugo_Ekitike_(PSG_2023)_(cropped2).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/m1pc981788592154.png"
     },
     "roberto baggio": {
       "file": "roberto-baggio.webp",
       "illustrated": false,
-      "credit": "AbolfaZl0990",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:%D8%B1%D9%88%D8%A8%D8%B1%D8%AA%D9%88_%D8%A8%D8%A7%D8%AC%D9%88_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/2acc4q1667224774.png"
     },
     "maghnes akliouche": {
       "file": "maghnes-akliouche.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Maghnes_Akliouche_France_v_Senegal_16_June_2026-512.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/64z71g1797105598.png"
     },
     "harry kane": {
       "file": "harry-kane.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Harry_Kane_England_v_Ghana_23_June_2026-219_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/j4ouvd1756408895.png"
     },
     "phil foden": {
       "file": "phil-foden.webp",
       "illustrated": false,
-      "credit": "Steffen Prößdorf",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2613%2C_Phil_Foden.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/acp1s31789117935.png"
     },
     "zlatan ibrahimovic": {
       "file": "zlatan-ibrahimovic.webp",
       "illustrated": false,
-      "credit": "Colleen Sturtevant",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Zlatan_Ibrahimovi%C4%87_nyc.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/j1g9au1632386587.png"
     },
     "robert lewandowski": {
       "file": "robert-lewandowski.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/vtrddu1785612817.png"
     },
     "ronaldinho": {
       "file": "ronaldinho.webp",
       "illustrated": false,
-      "credit": "Web Summit",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:2019_-_Press_conferences_-_Day_1_ENX_6950_(49019873887)_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/u91au61586868506.png"
     },
     "takumi minamino": {
       "file": "takumi-minamino.webp",
       "illustrated": false,
-      "credit": "Paté kroute",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Minamino_asse_asm_2425.png"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/abfnsc1797441110.png"
     },
     "michael olise": {
       "file": "michael-olise.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Michael_Olise_France_v_Senegal_16_June_2026-307_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/r4vx6b1756408807.png"
     },
     "julian alvarez": {
       "file": "julian-alvarez.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Julian_Alvarez_Argentina_v_Spain_19_July_2026-052_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/91pla41762288186.png"
     },
     "shumaira mheuka": {
-      "file": "shumaira-mheuka.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
+      "file": "shumaira-mheuka.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/tc8s1z1766827673.png"
     },
     "eberechi eze": {
       "file": "eberechi-eze.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Eberechi_Eze_England_v_Ghana_23_June_2026-039.jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/15phjf1788606753.png"
     },
     "max dowman": {
       "file": "max-dowman.webp",
       "illustrated": false,
-      "credit": "Chensiyuan",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:1_max_dowman_2026b_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/jzgrge1766827300.png"
     },
     "serhou guirassy": {
       "file": "serhou-guirassy.webp",
       "illustrated": false,
-      "credit": "feguifoot",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Serhou_Guirassy_2024_(cropped).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ljqkhh1756326306.png"
     },
     "aaron bouwman": {
       "file": "aaron-bouwman.webp",
       "illustrated": false,
-      "credit": "Hans Reefman",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Aaron_Bouwman.JPG"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/18lmb41759841686.png"
     },
     "xavi simons": {
       "file": "xavi-simons.webp",
       "illustrated": false,
-      "credit": "Original: Steffen Prößdorf ; Derivative work: SonoGrazy",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2672_(Xavi_Simons).jpg"
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/rux5hi1789397105.png"
     },
     "micky van de ven": {
       "file": "micky-van-de-ven.webp",
       "illustrated": false,
-      "credit": "KrispyKrumpets",
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/l2p45j1789397537.png"
+    },
+    "antoine semenyo": {
+      "file": "antoine-semenyo.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/cx612n1789117038.png"
+    },
+    "trent alexander arnold": {
+      "file": "trent-alexander-arnold.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/n056fr1788112698.png"
+    },
+    "antoine griezmann": {
+      "file": "antoine-griezmann.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/tiqhh41762288400.png"
+    },
+    "joshua kimmich": {
+      "file": "joshua-kimmich.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/oqb7rg1756408859.png"
+    },
+    "jarne steuckers": {
+      "file": "jarne-steuckers.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/6fj9061767642093.png"
+    },
+    "tijjani reijnders": {
+      "file": "tijjani-reijnders.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/edgl5b1769182353.png"
+    },
+    "noah adedeji sternberg": {
+      "file": "noah-adedeji-sternberg.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/nlw2y61796154373.png"
+    },
+    "vini jr": {
+      "file": "vini-jr.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/z5o9zt1788114155.png"
+    },
+    "jobe bellingham": {
+      "file": "jobe-bellingham.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/f9hado1756325855.png"
+    },
+    "vitinha": {
+      "file": "vitinha.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/y35v6i1797106324.png"
+    },
+    "jude bellingham": {
+      "file": "jude-bellingham.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/7idg7x1788113677.png"
+    },
+    "estevao willian": {
+      "file": "estevao-willian.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/gfgv301787727867.png"
+    },
+    "sean steur": {
+      "file": "sean-steur.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/onrbhh1789128474.png"
+    },
+    "christian kofane": {
+      "file": "christian-kofane.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/2eqfyx1756316089.png"
+    },
+    "don angelo konadu": {
+      "file": "don-angelo-konadu.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/wlknhg1796390772.png"
+    },
+    "bradley barcola": {
+      "file": "bradley-barcola.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/bvm4vi1788550565.png"
+    },
+    "guille fernandez": {
+      "file": "guille-fernandez.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/wi5jmr1763640546.png"
+    },
+    "franck ribery": {
+      "file": "franck-ribery.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/xvf7ap1638266312.png"
+    },
+    "viktor gyokeres": {
+      "file": "viktor-gyokeres.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/teyanm1788606898.png"
+    },
+    "omar marmoush": {
+      "file": "omar-marmoush.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/bwle6i1789396924.png"
+    },
+    "florian wirtz": {
+      "file": "florian-wirtz.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/njg95e1788551216.png"
+    },
+    "joao neves": {
+      "file": "joao-neves.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/drkdt91797106141.png"
+    },
+    "lucas michal": {
+      "file": "lucas-michal.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/7akt3d1796069249.png"
+    },
+    "scott mctominay": {
+      "file": "scott-mctominay.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/b7truo1762288079.png"
+    },
+    "raphinha": {
+      "file": "raphinha.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/w94spe1726510018.png"
+    },
+    "mohammed kudus": {
+      "file": "mohammed-kudus.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ctfe0m1789397551.png"
+    },
+    "pio esposito": {
+      "file": "pio-esposito.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ewis271795431989.png"
+    },
+    "robin mirisola": {
+      "file": "robin-mirisola.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/c8ggr11796395622.png"
+    },
+    "wisdom mike": {
+      "file": "wisdom-mike.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/wy4ir01796127174.png"
+    },
+    "nicolo barella": {
+      "file": "nicolo-barella.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/zgpndt1795431889.png"
+    },
+    "alejandro garnacho": {
+      "file": "alejandro-garnacho.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/diaokn1788605013.png"
+    },
+    "william saliba": {
+      "file": "william-saliba.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/pnctap1788606629.png"
+    },
+    "arda guler": {
+      "file": "arda-guler.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ye6tv41788113953.png"
+    },
+    "adam wharton": {
+      "file": "adam-wharton.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ru1w3u1788796862.png"
+    },
+    "bruno guimaraes": {
+      "file": "bruno-guimaraes.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/kd16421793611636.png"
+    },
+    "brennan johnson": {
+      "file": "brennan-johnson.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/u9bi5v1788879132.png"
+    },
+    "bernardo silva": {
+      "file": "bernardo-silva.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/zfv07e1788114024.png"
+    },
+    "dusan vlahovic": {
+      "file": "dusan-vlahovic.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/rl2w191759225532.png"
+    },
+    "eduardo camavinga": {
+      "file": "eduardo-camavinga.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/vt1f141788113742.png"
+    },
+    "emiliano martinez": {
+      "file": "emiliano-martinez.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/8434nm1793651449.png"
+    },
+    "ferran torres": {
+      "file": "ferran-torres.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/zk8mws1797106303.png"
+    },
+    "federico valverde": {
+      "file": "federico-valverde.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/6rcajb1788113814.png"
+    },
+    "gavi": {
+      "file": "gavi.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/amm91q1726510077.png"
+    },
+    "gabriel martinelli": {
+      "file": "gabriel-martinelli.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/pnwfls1769331152.png"
+    },
+    "anthony gordon": {
+      "file": "anthony-gordon.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/3brugk1787516172.png"
+    },
+    "jeremy doku": {
+      "file": "jeremy-doku.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/90zxt31789118332.png"
+    },
+    "jeremie frimpong": {
+      "file": "jeremie-frimpong.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/hrqx0f1788591926.png"
+    },
+    "morgan rogers": {
+      "file": "morgan-rogers.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/rlyedx1787689763.png"
+    },
+    "nico williams": {
+      "file": "nico-williams.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/bztz961793387738.png"
+    },
+    "ollie watkins": {
+      "file": "ollie-watkins.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/w6dir11756987347.png"
+    },
+    "rasmus hojlund": {
+      "file": "rasmus-hojlund.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/jop7ho1762288170.png"
+    },
+    "rodrygo": {
+      "file": "rodrygo.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/0l7szu1788114374.png"
+    },
+    "reggie walsh": {
+      "file": "reggie-walsh.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/q4w0oq1791918232.png"
+    },
+    "sandro tonali": {
+      "file": "sandro-tonali.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/v6r6dh1789397617.png"
+    },
+    "savinho": {
+      "file": "savinho.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/oithl71789397602.png"
+    },
+    "nick woltemade": {
+      "file": "nick-woltemade.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/v8igd21795364513.png"
+    },
+    "sergio aguero": {
+      "file": "sergio-aguero.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/154cn11557827597.png"
+    },
+    "giorgio chiellini": {
+      "file": "giorgio-chiellini.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/hu0vqv1681985151.png"
+    },
+    "gianluigi buffon": {
+      "file": "gianluigi-buffon.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/khpcg01586360050.png"
+    },
+    "paolo maldini": {
+      "file": "paolo-maldini.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/9ccmbp1665653152.png"
+    },
+    "kaka": {
+      "file": "kaka.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/6uj1nl1665653279.png"
+    },
+    "franco baresi": {
+      "file": "franco-baresi.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/pqnjic1793955433.png"
+    },
+    "romario": {
+      "file": "romario.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/j53jt41615744273.png"
+    },
+    "philipp lahm": {
+      "file": "philipp-lahm.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/p860lg1615114273.png"
+    },
+    "bastian schweinsteiger": {
+      "file": "bastian-schweinsteiger.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/890618.png"
+    },
+    "steven gerrard": {
+      "file": "steven-gerrard.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/5fpodm1591461090.png"
+    },
+    "jamie carragher": {
+      "file": "jamie-carragher.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/qhnps11665733297.png"
+    },
+    "marco van basten": {
+      "file": "marco-van-basten.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/y4mua11615720110.png"
+    },
+    "toni kroos": {
+      "file": "toni-kroos.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/15aner1662548423.png"
+    },
+    "luis suarez": {
+      "file": "luis-suarez.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/vfjd0w1750315193.png"
+    },
+    "ryan giggs": {
+      "file": "ryan-giggs.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/uyuonc1612097704.png"
+    },
+    "paul scholes": {
+      "file": "paul-scholes.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/7rvj091600027086.png"
+    },
+    "luis figo": {
+      "file": "luis-figo.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/pmkdmp1586760855.png"
+    },
+    "didier drogba": {
+      "file": "didier-drogba.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/50zx2g1654178973.png"
+    },
+    "kenny dalglish": {
+      "file": "kenny-dalglish.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/hcj0n41612093040.png"
+    },
+    "ruud gullit": {
+      "file": "ruud-gullit.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/m75j3g1488485310.png"
+    },
+    "cafu": {
+      "file": "cafu.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/9t0i4f1665653369.png"
+    },
+    "andriy shevchenko": {
+      "file": "andriy-shevchenko.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/3pudt21664012298.png"
+    },
+    "kang in lee": {
+      "file": "kang-in-lee.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/nokh2f1792179096.png"
+    },
+    "marco reus": {
+      "file": "marco-reus.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/sepwdj1776413084.png"
+    },
+    "samuel eto o": {
+      "file": "samuel-eto-o.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/qrxxvv1430384756.png"
+    },
+    "dennis bergkamp": {
+      "file": "dennis-bergkamp.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/45obbq1495135195.png"
+    },
+    "karim benzema": {
+      "file": "karim-benzema.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/7jdxvc1771665502.png"
+    },
+    "harrison murray campbell": {
+      "file": "harrison-murray-campbell.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/q8htgk1796247930.png"
+    },
+    "michael owen": {
+      "file": "michael-owen.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/i63i9p1591954277.png"
+    },
+    "roy keane": {
+      "file": "roy-keane.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/y4b5zm1711379163.png"
+    },
+    "shinji kagawa": {
+      "file": "shinji-kagawa.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/jez2k81564935910.png"
+    },
+    "thomas muller": {
+      "file": "thomas-muller.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/6iqfos1770542275.png"
+    },
+    "robin van persie": {
+      "file": "robin-van-persie.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ajekls1640192349.png"
+    },
+    "pierre emerick aubameyang": {
+      "file": "pierre-emerick-aubameyang.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/xxb0e11794688848.png"
+    },
+    "reece james": {
+      "file": "reece-james.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/mviteh1791989512.png"
+    },
+    "cody gakpo": {
+      "file": "cody-gakpo.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/lnikpg1788551025.png"
+    },
+    "clarence seedorf": {
+      "file": "clarence-seedorf.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/r59y5l1665596413.png"
+    },
+    "emile heskey": {
+      "file": "emile-heskey.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/56bf6q1662473067.png"
+    },
+    "hakan calhanoglu": {
+      "file": "hakan-calhanoglu.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/hfqai91795431955.png"
+    },
+    "paul gascoigne": {
+      "file": "paul-gascoigne.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/xmystw1590235274.png"
+    },
+    "david raya": {
+      "file": "david-raya.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/esy9341788606559.png"
+    },
+    "dominic solanke": {
+      "file": "dominic-solanke.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/0rhuef1789397465.png"
+    },
+    "fabian ruiz": {
+      "file": "fabian-ruiz.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/lij2kp1797106176.png"
+    },
+    "eden hazard": {
+      "file": "eden-hazard.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/dyclc01632218884.png"
+    },
+    "kyle walker": {
+      "file": "kyle-walker.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/mnod0k1757174815.png"
+    },
+    "lewis miley": {
+      "file": "lewis-miley.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/pxd09d1789128831.png"
+    },
+    "marquinhos": {
+      "file": "marquinhos.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/jd618b1797105964.png"
+    },
+    "michael ballack": {
+      "file": "michael-ballack.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/wrqypx1484349229.png"
+    },
+    "nick pope": {
+      "file": "nick-pope.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/tf13g91789128149.png"
+    },
+    "tosin adarabioyo": {
+      "file": "tosin-adarabioyo.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/lvjopj1789547963.png"
+    },
+    "willian pacho": {
+      "file": "willian-pacho.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/1d7mzt1797106160.png"
+    },
+    "alessandro bastoni": {
+      "file": "alessandro-bastoni.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/sl0jw01795431904.png"
+    },
+    "conor bradley": {
+      "file": "conor-bradley.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/rpjvit1788591636.png"
+    },
+    "callum mcgregor": {
+      "file": "callum-mcgregor.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/0yvnli1777019774.png"
+    },
+    "fabio miretti": {
+      "file": "fabio-miretti.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/cjhsf71759225300.png"
+    },
+    "heung min son": {
+      "file": "heung-min-son.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/a5cqf81766425262.png"
+    },
+    "john stones": {
+      "file": "john-stones.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/u9j8ug1795432286.png"
+    },
+    "kingsley coman": {
+      "file": "kingsley-coman.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/bfe40s1770542910.png"
+    },
+    "lucas hernandez": {
+      "file": "lucas-hernandez.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/c1zsd51797105849.png"
+    },
+    "mateo kovacic": {
+      "file": "mateo-kovacic.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/7qa3481789117964.png"
+    },
+    "moussa yeo": {
+      "file": "moussa-yeo.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/wyp36c1789045789.png"
+    },
+    "paulo dybala": {
+      "file": "paulo-dybala.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/t7ugo21795182330.png"
+    },
+    "reo hatate": {
+      "file": "reo-hatate.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ekv0mg1701948944.png"
+    },
+    "sven botman": {
+      "file": "sven-botman.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/bss1so1789128236.png"
+    },
+    "thiago alcantara": {
+      "file": "thiago-alcantara.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/1l4cb21693941100.png"
+    },
+    "warren zaire emery": {
+      "file": "warren-zaire-emery.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/ciy6591797106353.png"
+    },
+    "rodri": {
+      "file": "rodri.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/mpklz71794916538.png"
+    },
+    "senny mayulu": {
+      "file": "senny-mayulu.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/c6i4nd1797106004.png"
+    },
+    "pedri": {
+      "file": "pedri.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/82xtuu1726509836.png"
+    },
+    "alejandro balde": {
+      "file": "alejandro-balde.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/t5jg971788528301.png"
+    },
+    "fermin lopez": {
+      "file": "fermin-lopez.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/4skahz1761512602.png"
+    },
+    "jordan henderson": {
+      "file": "jordan-henderson.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/pdbjvt1787690440.png"
+    },
+    "kasper schmeichel": {
+      "file": "kasper-schmeichel.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/yu112l1777020363.png"
+    },
+    "john mcginn": {
+      "file": "john-mcginn.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/gu319m1788604952.png"
+    },
+    "malo gusto": {
+      "file": "malo-gusto.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/xa2unw1787690252.png"
+    },
+    "marcel sabitzer": {
+      "file": "marcel-sabitzer.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/m0if0e1756326525.png"
+    },
+    "ruben dias": {
+      "file": "ruben-dias.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/tmtas31789117560.png"
+    },
+    "dani olmo": {
+      "file": "dani-olmo.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/s9hzoh1725611346.png"
+    },
+    "goncalo ramos": {
+      "file": "goncalo-ramos.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/wxr6d31795643292.png"
+    },
+    "leonardo bonucci": {
+      "file": "leonardo-bonucci.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/5a8jv01679484861.png"
+    },
+    "matheus nunes": {
+      "file": "matheus-nunes.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/bgg2ph1789117682.png"
+    },
+    "federico dimarco": {
+      "file": "federico-dimarco.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/e09k1y1795431972.png"
+    },
+    "roberto firmino": {
+      "file": "roberto-firmino.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/scrpln1632777072.png"
+    },
+    "cristian romero": {
+      "file": "cristian-romero.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "thesportsdb",
+      "credit": "TheSportsDB",
+      "license": "TheSportsDB player cutout",
+      "source": "https://r2.thesportsdb.com/images/media/player/cutout/l731ix1792179437.png"
+    },
+    "zinedine zidane": {
+      "file": "zinedine-zidane.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "David Ruddell modified by SuperManu",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zinedine_zidane_wcf_2006-edit.jpg"
+    },
+    "ronaldo": {
+      "file": "ronaldo.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "Milly barzellai",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ronaldo_2002_cropped.jpg"
+    },
+    "kenan yildiz": {
+      "file": "kenan-yildiz.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "Original: mlsz.hu – the official website of the Hungarian Football Federation / Derivative work: Danyele",
+      "license": "Attribution",
+      "source": "https://commons.wikimedia.org/wiki/File:Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_(March_2025)_(cropped).jpg"
+    },
+    "fernando torres": {
+      "file": "fernando-torres.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "cristina cifuentes",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fernando_Torres_2017.jpg"
+    },
+    "abdoul ouattara": {
+      "file": "abdoul-ouattara.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "COYB123",
       "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Micky_Van_De_Ven_pre-match_training_(cropped).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Abdoul_Ouattara_190926.jpg"
     },
     "frank lampard": {
       "file": "frank-lampard.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Egghead06",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:The_Frank_Lampard.jpg"
@@ -430,615 +1819,116 @@
     "david beckham": {
       "file": "david-beckham.webp",
       "illustrated": false,
-      "credit": "Soccer Aid for Unicef",
-      "license": "CC BY 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:David_Beckham_UNICEF_(cropped2).jpg"
-    },
-    "antoine semenyo": {
-      "file": "antoine-semenyo.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Antoine_Semenyo_England_v_Ghana_23_June_2026-209_(cropped2).jpg"
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "ger1axg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Beckham.jpg"
     },
     "deco": {
       "file": "deco.webp",
       "illustrated": false,
-      "credit": "Wikimedia Commons",
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "Fotos Flu",
       "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Deco_com_o_Fluminense_em_2013_(cropped).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Deco_com_o_Fluminense_em_2013.jpg"
     },
     "quim junyent": {
       "file": "quim-junyent.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Pinkd56",
       "license": "CC0",
       "source": "https://commons.wikimedia.org/wiki/File:Quim_Junyent_UEFA_U19_2026_vs_Germany.png"
     },
-    "trent alexander arnold": {
-      "file": "trent-alexander-arnold.webp",
-      "illustrated": false,
-      "credit": "Антон Зайцев",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Trent_Alexander-Arnold_2018_(cropped).jpg"
-    },
-    "antoine griezmann": {
-      "file": "antoine-griezmann.webp",
-      "illustrated": false,
-      "credit": "Антон Зайцев",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:FRA-ARG_(10)_(cropped).jpg"
-    },
     "emmanuel emegha": {
       "file": "emmanuel-emegha.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Werner100359",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_SK_Sturm_Graz(2023-05-21)_35_(Emanuel_Emegha).jpg"
     },
-    "joshua kimmich": {
-      "file": "joshua-kimmich.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Joshua_Kimmich_Ecuador_v_Germany_25_June_2026-149.jpg"
-    },
-    "jarne steuckers": {
-      "file": "jarne-steuckers.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "tijjani reijnders": {
-      "file": "tijjani-reijnders.webp",
-      "illustrated": false,
-      "credit": "Equipos de fútbol",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Manchester_City_2025_06_26_Juventus_(cropped_to_Reijniders).jpg"
-    },
-    "noah adedeji sternberg": {
-      "file": "noah-adedeji-sternberg.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "vini jr": {
-      "file": "vini-jr.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg"
-    },
-    "jobe bellingham": {
-      "file": "jobe-bellingham.webp",
-      "illustrated": false,
-      "credit": "Struway2",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jobe_Bellingham_Jan_2022.png"
-    },
-    "vitinha": {
-      "file": "vitinha.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Vitinha_Croatia_v_Portugal_2_July_2026-183.jpg"
-    },
-    "jude bellingham": {
-      "file": "jude-bellingham.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg"
-    },
-    "estevao willian": {
-      "file": "estevao-willian.webp",
-      "illustrated": false,
-      "credit": "NullReason",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Estevao-Palmeiras-Liverpool-abr24_(cropped).jpg"
-    },
-    "sean steur": {
-      "file": "sean-steur.webp",
-      "illustrated": false,
-      "credit": "Timmy96",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sean_Steur_07112026_(1).jpg"
-    },
-    "christian kofane": {
-      "file": "christian-kofane.webp",
-      "illustrated": false,
-      "credit": "Fuguito",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Christian-Kofane-2025.jpg"
-    },
-    "don angelo konadu": {
-      "file": "don-angelo-konadu.webp",
-      "illustrated": false,
-      "credit": "Michael Tjon-En-Fa",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Don_angelo_konadu.jpg"
-    },
-    "bradley barcola": {
-      "file": "bradley-barcola.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bradley_Barcola_France_v_Spain_7.24.26-112_(cropped).jpg"
-    },
-    "guille fernandez": {
-      "file": "guille-fernandez.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "franck ribery": {
-      "file": "franck-ribery.webp",
-      "illustrated": false,
-      "credit": "Sven Mandel",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Franck_Ribery_2019_(cropped).jpg"
-    },
-    "viktor gyokeres": {
-      "file": "viktor-gyokeres.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Viktor_Gyokeres_France_v_Sweden_6.30.26-123_(cropped).jpg"
-    },
-    "omar marmoush": {
-      "file": "omar-marmoush.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Omar_Marmoush_Argentina_v_Egypt_7_July_2026-018.jpg"
-    },
-    "florian wirtz": {
-      "file": "florian-wirtz.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_(cropped).jpg"
-    },
-    "joao neves": {
-      "file": "joao-neves.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Joao_Neves_Croatia_v_Portugal_2_July_2026-102_(cropped).jpg"
-    },
-    "lucas michal": {
-      "file": "lucas-michal.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
     "samu aghehowa": {
       "file": "samu-aghehowa.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Like tears in rain",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Uzbekistan_vs._Spain%2C_2024_Summer_Olympic_men's_association_football%2C_2024-07-24_(471)_-_Samu.jpg"
     },
-    "scott mctominay": {
-      "file": "scott-mctominay.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Scott_McTominay_Scotland_v_Bolivia_6_June_2026-41.jpg"
-    },
-    "raphinha": {
-      "file": "raphinha.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Raphinha_Brazil_V_Morocco_13_June_2026-133_(cropped).jpg"
-    },
-    "reigan heskey": {
-      "file": "reigan-heskey.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "mohammed kudus": {
-      "file": "mohammed-kudus.webp",
-      "illustrated": false,
-      "credit": "Egghead06",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mohammed_Kudus_of_West_Ham_United.jpeg"
-    },
-    "pio esposito": {
-      "file": "pio-esposito.webp",
-      "illustrated": false,
-      "credit": "NewMicrosoikos",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Francesco_Pio_Esposito_a_La_Spezia_(cropped).jpg"
-    },
-    "robin mirisola": {
-      "file": "robin-mirisola.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "wisdom mike": {
-      "file": "wisdom-mike.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "nicolo barella": {
-      "file": "nicolo-barella.webp",
-      "illustrated": false,
-      "credit": "Biser Todorov",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Nicol%C3%B2_Barella_in_2021_(cropped_2).jpg"
-    },
-    "alejandro garnacho": {
-      "file": "alejandro-garnacho.webp",
-      "illustrated": false,
-      "credit": "Ardfern",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Alejandro_Garnacho_7_August_2022_(cropped).jpg"
-    },
     "mohamed salah": {
       "file": "mohamed-salah.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Bryan Berlin",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg"
     },
-    "william saliba": {
-      "file": "william-saliba.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:William_Saliba_France_v_Paraguay_4_July_2026-183.jpg"
-    },
-    "arda guler": {
-      "file": "arda-guler.webp",
-      "illustrated": false,
-      "credit": "beIN SPORTS Türkiye",
-      "license": "CC BY 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Derbide_Fenerbah%C3%A7e_Yedek_Oyuncu_Arda_G%C3%BCler_(2021-22_S%C3%BCper_Lig_-_Cropped).jpg"
-    },
-    "adam wharton": {
-      "file": "adam-wharton.webp",
-      "illustrated": false,
-      "credit": "MichaelEmilio",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Fredrikstad_Fotballklubb_v_Crystal_Palace_FC%2C_28_August_2025_B06_(cropped).jpg"
-    },
-    "bruno guimaraes": {
-      "file": "bruno-guimaraes.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bruno_Guimaraes_Brazil_V_Morocco_13_June_2026-78_(cropped).jpg"
-    },
-    "brennan johnson": {
-      "file": "brennan-johnson.webp",
-      "illustrated": false,
-      "credit": "OhNoNotYouAgain",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Brennan_Johnson_(cropped).jpg"
-    },
-    "bernardo silva": {
-      "file": "bernardo-silva.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bernardo_Silva_Croatia_v_Portugal_2_July_2026-238.jpg"
-    },
-    "dusan vlahovic": {
-      "file": "dusan-vlahovic.webp",
-      "illustrated": false,
-      "credit": "User:Zafer",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Du%C5%A1an_Vlahovi%C4%87_20261002_(1)_(cropped).JPG"
-    },
-    "eduardo camavinga": {
-      "file": "eduardo-camavinga.webp",
-      "illustrated": false,
-      "credit": "Fotografías Archimadrid.es",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ofrenda_de_la_Liga_y_la_Champions-13-L.Mill%C3%A1n_(52109790215)_(cropped).jpg"
-    },
-    "emiliano martinez": {
-      "file": "emiliano-martinez.webp",
-      "illustrated": false,
-      "credit": "NullReason",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Emiliano-martinez-palmeiras-sport-ago-25-3_(cropped).jpg"
-    },
-    "ferran torres": {
-      "file": "ferran-torres.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ferran_Torres_France_v_Spain_7.24.26-237_(cropped).jpg"
-    },
-    "federico valverde": {
-      "file": "federico-valverde.webp",
-      "illustrated": false,
-      "credit": "Real Madrid",
-      "license": "CC BY 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Federico_Valverde_2021_(cropped).jpg"
-    },
-    "gavi": {
-      "file": "gavi.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Gavi_Argentina_v_Spain_19_July_2026-013.jpg"
-    },
-    "gabriel martinelli": {
-      "file": "gabriel-martinelli.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Gabriel_Martinelli_Brazil_V_Morocco_13_June_2026-144.jpg"
-    },
-    "anthony gordon": {
-      "file": "anthony-gordon.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Anthony_Gordon_England_v_Ghana_23_June_2026-017_(cropped).jpg"
-    },
-    "jeremy doku": {
-      "file": "jeremy-doku.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:J%C3%A9r%C3%A9my_Doku_USMNT_v_Belgium_Mar_28_2026-27_(cropped).jpg"
-    },
-    "jeremie frimpong": {
-      "file": "jeremie-frimpong.webp",
-      "illustrated": false,
-      "credit": "Timmy96",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jeremie_Frimpong_04012026_(3)_(cropped).jpg"
-    },
-    "morgan rogers": {
-      "file": "morgan-rogers.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Morgan_Rogers_England_v_Panama_27_June_26-144_(cropped).jpg"
-    },
-    "nico williams": {
-      "file": "nico-williams.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Nico_Williams_Argentina_v_Spain_19_July_2026-196_(cropped).jpg"
-    },
-    "ollie watkins": {
-      "file": "ollie-watkins.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ollie_Watkins_England_v_Ghana_23_June_2026-035.jpg"
-    },
-    "rasmus hojlund": {
-      "file": "rasmus-hojlund.webp",
-      "illustrated": false,
-      "credit": "VietnamJ25",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rasmus_H%C3%B8jlund_with_a_fan.jpg"
-    },
-    "rodrygo": {
-      "file": "rodrygo.webp",
-      "illustrated": false,
-      "credit": "Junta de Andalucía",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rodrygo_2023_(cropped).jpg"
-    },
-    "reggie walsh": {
-      "file": "reggie-walsh.webp",
-      "illustrated": false,
-      "credit": "Timmy96",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Reggie_Walsh_30082026_(3).jpg"
-    },
-    "sandro tonali": {
-      "file": "sandro-tonali.webp",
-      "illustrated": false,
-      "credit": "MichaelEmilio",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_B_03.jpg"
-    },
-    "savinho": {
-      "file": "savinho.webp",
-      "illustrated": false,
-      "credit": "Equipos de fútbol",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Manchester_City_2025_06_26_Juventus_(cropped).jpg"
-    },
-    "trent kone doherty": {
-      "file": "trent-kone-doherty.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "nick woltemade": {
-      "file": "nick-woltemade.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Nick_Woltemade_Ecuador_v_Germany_25_June_2026-069.jpg"
-    },
-    "sergio aguero": {
-      "file": "sergio-aguero.webp",
-      "illustrated": false,
-      "credit": "Кирилл Венедиктов",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ag%C3%BCero_in_2018.jpg"
-    },
-    "giorgio chiellini": {
-      "file": "giorgio-chiellini.webp",
-      "illustrated": false,
-      "credit": "Presidenza della Repubblica",
-      "license": "Attribution",
-      "source": "https://commons.wikimedia.org/wiki/File:Chiellini_Mancini_Gravina_Mattarella_2021_(Giorgio_Chiellini).jpg"
-    },
-    "gianluigi buffon": {
-      "file": "gianluigi-buffon.webp",
-      "illustrated": false,
-      "credit": "MichaelEmilio",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_44_(Gianluigi_Buffon).jpg"
-    },
     "gennaro gattuso": {
       "file": "gennaro-gattuso.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Ludovic Péron",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Lausanne_vs_Sion_27_february_2013_-_Gennaro_Gattuso.jpg"
     },
-    "paolo maldini": {
-      "file": "paolo-maldini.webp",
-      "illustrated": false,
-      "credit": "GOAL TV",
-      "license": "CC BY 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Paolo_Maldini_AC_Milan_Technical_director_2018.jpg"
-    },
-    "kaka": {
-      "file": "kaka.webp",
-      "illustrated": false,
-      "credit": "Евгений Асмолов",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kak%C3%A1_visited_Stadium_St._Petersburg.jpg"
-    },
     "andrea pirlo": {
       "file": "andrea-pirlo.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Clément Bucco-Lechat",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:20150616_-_Portugal_-_Italie_-_Gen%C3%A8ve_-_Andrea_Pirlo_(cropped).jpg"
     },
-    "franco baresi": {
-      "file": "franco-baresi.webp",
-      "illustrated": false,
-      "credit": "Unknown author Unknown author",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Franco_baresi_panini_card_1979.jpg"
-    },
     "hristo stoichkov": {
       "file": "hristo-stoichkov.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Biser Todorov",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Stoichkov_in_2016.jpg"
     },
-    "romario": {
-      "file": "romario.webp",
-      "illustrated": false,
-      "credit": "Agência Senado from Brasilia, Brazil",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Senadores_da_57%C2%AA_Legislatura_(52689451805)_(cropped_-_3x4).jpg"
-    },
-    "philipp lahm": {
-      "file": "philipp-lahm.webp",
-      "illustrated": false,
-      "credit": "Elena Ternovaja",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Philipp_Lahm_auf_der_Berlinale_2024%2C_Ausschnitt.jpg"
-    },
-    "bastian schweinsteiger": {
-      "file": "bastian-schweinsteiger.webp",
-      "illustrated": false,
-      "credit": "Anne Barth / re:publica",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Re-publica_23_-_Tag_3_(52957826298)_(cropped).jpg"
-    },
     "xabi alonso": {
       "file": "xabi-alonso.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "DONOSTIA KULTURA",
       "license": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Los_Caminos_del_f%C3%BAtbol._Xabi_Alonso_(39666778464)_(cropped).jpg"
     },
-    "steven gerrard": {
-      "file": "steven-gerrard.webp",
-      "illustrated": false,
-      "credit": "Эдгар Брещанов",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Steven_Gerrard_2018.jpg"
-    },
-    "jamie carragher": {
-      "file": "jamie-carragher.webp",
-      "illustrated": false,
-      "credit": "Ludovic Péron",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Football_against_poverty_2014_-_Jamie_Carragher_(cropped).jpg"
-    },
-    "marco van basten": {
-      "file": "marco-van-basten.webp",
-      "illustrated": false,
-      "credit": "Paul Blank",
-      "license": "CC BY 2.5",
-      "source": "https://commons.wikimedia.org/wiki/File:Marco_van_Basten_(2)_(cropped).jpg"
-    },
     "francesco totti": {
       "file": "francesco-totti.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Антон Зайцев",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:KL-2018_(4).jpg"
     },
-    "toni kroos": {
-      "file": "toni-kroos.webp",
-      "illustrated": false,
-      "credit": "https://www.youtube.com/@realmadrid",
-      "license": "CC BY 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Toni_Kroos_Real_Madrid_2021.jpg"
-    },
-    "luis suarez": {
-      "file": "luis-suarez.webp",
-      "illustrated": false,
-      "credit": "Какая то женщина",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_2018.jpg"
-    },
     "gary neville": {
       "file": "gary-neville.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "University of Salford Press Office",
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Gary_Neville_2014_(cropped).jpg"
     },
-    "ryan giggs": {
-      "file": "ryan-giggs.webp",
-      "illustrated": false,
-      "credit": "Adzer ( talk ) at en.wikipedia",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:RyanGiggs.jpg"
-    },
-    "paul scholes": {
-      "file": "paul-scholes.webp",
-      "illustrated": false,
-      "credit": "James Adams",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:P_Scholes.jpg"
-    },
-    "luis figo": {
-      "file": "luis-figo.webp",
-      "illustrated": false,
-      "credit": "Žan Kolman",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Luis_Figo_2023.jpg"
-    },
     "xavi hernandez": {
       "file": "xavi-hernandez.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Meysam Mehabadi",
       "license": "CC BY 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Xavi%2C_Persepolis_vs._Al_Sadd%2C_20190520_02_(cropped).jpg"
@@ -1046,13 +1936,17 @@
     "andres iniesta": {
       "file": "andres-iniesta.webp",
       "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_(cropped).jpg"
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "Darz Mol",
+      "license": "CC BY-SA 2.5 es",
+      "source": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Iniesta_21dec2006.jpg"
     },
     "sergio busquets": {
       "file": "sergio-busquets.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Bryan Berlin",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Sergio_Busquets_NYCFC_Miami_24_Sep_2025-020_(cropped).jpg"
@@ -1060,55 +1954,26 @@
     "marcel desailly": {
       "file": "marcel-desailly.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Barcex",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Marcel_Desailly_-_240422_192752-3_(cropped).jpg"
     },
-    "didier drogba": {
-      "file": "didier-drogba.webp",
-      "illustrated": false,
-      "credit": "Y.Leclercq©",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Didier_Drogba_(2019)_(cropped2).jpg"
-    },
-    "kenny dalglish": {
-      "file": "kenny-dalglish.webp",
-      "illustrated": false,
-      "credit": "Saw from Singapore",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kenny_Dalglish_2009_Singapore.jpg"
-    },
-    "ruud gullit": {
-      "file": "ruud-gullit.webp",
-      "illustrated": false,
-      "credit": "Barcex",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Ruud_Gullit_-_240422_131911_(cropped).jpg"
-    },
     "wayne rooney": {
       "file": "wayne-rooney.webp",
       "illustrated": false,
-      "credit": "Дмитрий Голубович",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Wayne-Rooney-2015-10-21.jpg"
-    },
-    "cafu": {
-      "file": "cafu.webp",
-      "illustrated": false,
-      "credit": "Lula Oficial",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cafu_-_26.02.2026_-_Cerim%C3%B4nia_de_apresenta%C3%A7%C3%A3o_das_ta%C3%A7as_da_Copa_do_Mundo_de_2026.jpg"
-    },
-    "andriy shevchenko": {
-      "file": "andriy-shevchenko.webp",
-      "illustrated": false,
-      "credit": "Міністерство молоді та спорту України",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Andriy_Shevchenko_Volia_Space_03_(cropped).png"
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "Everton Football Club",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wayne_Rooney_-_Everton_Football_Club.jpg"
     },
     "christian vieri": {
       "file": "christian-vieri.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Roberto Vicario",
       "license": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Christian_Vieri_(cropped).jpg"
@@ -1116,69 +1981,89 @@
     "fernando morientes": {
       "file": "fernando-morientes.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Chin Yu Chu",
       "license": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Fernando_Morientes_-_53822470816.jpg"
     },
-    "kang in lee": {
-      "file": "kang-in-lee.webp",
-      "illustrated": false,
-      "credit": "Republic of Korea from Seoul, Republic of Korea",
-      "license": "CC BY-SA 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lee_Kang-in_-_2022_(52551771501)_(cropped).jpg"
-    },
     "nicky butt": {
       "file": "nicky-butt.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "nyaa_birdies_perch",
       "license": "CC BY 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Cropped_Butt_by_nyaa_birdies_perch.jpg"
     },
-    "marco reus": {
-      "file": "marco-reus.webp",
-      "illustrated": false,
-      "credit": "Sandro Halank, Wikimedia Commons",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:2023-08-12_TSV_Schott_Mainz_gegen_Borussia_Dortmund_(DFB-Pokal_2023-24)_by_Sandro_Halank%E2%80%93126.jpg"
-    },
     "raul": {
       "file": "raul.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Barcex",
       "license": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Ra%C3%BAl_-_240422_132916-2_(cropped).jpg"
     },
-    "samuel eto o": {
-      "file": "samuel-eto-o.webp",
-      "illustrated": false,
-      "credit": "BACHELOR45",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sammuel_Eto'o_Fils_02.jpg"
-    },
-    "dennis bergkamp": {
-      "file": "dennis-bergkamp.webp",
-      "illustrated": false,
-      "credit": "Kieran Clarke",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dennis_Bergkamp_2014_(cropped).jpg"
-    },
-    "karim benzema": {
-      "file": "karim-benzema.webp",
-      "illustrated": false,
-      "credit": "Chris Deahr",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Karim_Benzema_vs._FC_Schalke_04_(16647992937).jpg"
-    },
     "pavel nedved": {
       "file": "pavel-nedved.webp",
       "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
       "credit": "Pavel Lebeda",
       "license": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Pavel_Nedv%C4%9Bd.jpg"
     },
-    "harrison murray campbell": {
-      "file": "harrison-murray-campbell.svg",
+    "gianfranco zola": {
+      "file": "gianfranco-zola.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "Gianfrancobigcoat",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gianfrancobigcoa.jpg"
+    },
+    "rudi voller": {
+      "file": "rudi-voller.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "9EkieraM1",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rudi_V%C3%B6ller_B%C3%BChne_(cropped).jpg"
+    },
+    "patrick vieira": {
+      "file": "patrick-vieira.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "Simon Heseltine",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Patrick_Vieira_NYCFC_(cropped).JPG"
+    },
+    "matthias sammer": {
+      "file": "matthias-sammer.webp",
+      "illustrated": false,
+      "cutout": true,
+      "origin": "wikimedia",
+      "credit": "Harald Bischoff",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Matthias_Sammer_2722.jpg"
+    },
+    "reigan heskey": {
+      "file": "reigan-heskey.svg",
       "illustrated": true,
+      "cutout": false,
+      "origin": "silhouette",
+      "credit": "Illustrated museum portrait",
+      "license": "Original illustration",
+      "source": ""
+    },
+    "trent kone doherty": {
+      "file": "trent-kone-doherty.svg",
+      "illustrated": true,
+      "cutout": false,
+      "origin": "silhouette",
       "credit": "Illustrated museum portrait",
       "license": "Original illustration",
       "source": ""
@@ -1186,429 +2071,11 @@
     "pablo garcia": {
       "file": "pablo-garcia.svg",
       "illustrated": true,
+      "cutout": false,
+      "origin": "silhouette",
       "credit": "Illustrated museum portrait",
       "license": "Original illustration",
       "source": ""
-    },
-    "gianfranco zola": {
-      "file": "gianfranco-zola.webp",
-      "illustrated": false,
-      "credit": "Gianfrancobigcoat",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Gianfrancobigcoa.jpg"
-    },
-    "michael owen": {
-      "file": "michael-owen.webp",
-      "illustrated": false,
-      "credit": "David Seow",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Michael_Owen.jpg"
-    },
-    "roy keane": {
-      "file": "roy-keane.webp",
-      "illustrated": false,
-      "credit": "Irish Defence Forces from Ireland",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Roy_keane_2014.jpg"
-    },
-    "rudi voller": {
-      "file": "rudi-voller.webp",
-      "illustrated": false,
-      "credit": "9EkieraM1",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rudi_V%C3%B6ller_B%C3%BChne_(cropped).jpg"
-    },
-    "shinji kagawa": {
-      "file": "shinji-kagawa.webp",
-      "illustrated": false,
-      "credit": "Кагава Синдзи",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Shinji_Kagawa_2018_(cropped).jpg"
-    },
-    "thomas muller": {
-      "file": "thomas-muller.webp",
-      "illustrated": false,
-      "credit": "Werner100359",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Bayern_M%C3%BCnchen_(2025-01-06_Testspiel)_19.jpg"
-    },
-    "robin van persie": {
-      "file": "robin-van-persie.svg",
-      "illustrated": true,
-      "credit": "Illustrated museum portrait",
-      "license": "Original illustration",
-      "source": ""
-    },
-    "pierre emerick aubameyang": {
-      "file": "pierre-emerick-aubameyang.webp",
-      "illustrated": false,
-      "credit": "Chensiyuan",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:1_Pierre-Emerick_Aubameyang_(cropped).jpg"
-    },
-    "reece james": {
-      "file": "reece-james.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Reece_James_England_v_Ghana_23_June_2026-248_(cropped).jpg"
-    },
-    "cody gakpo": {
-      "file": "cody-gakpo.webp",
-      "illustrated": false,
-      "credit": "User:Zafer",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cody_Gakpo_Liverpool_FC_20261103_(1)_(cropped).JPG"
-    },
-    "clarence seedorf": {
-      "file": "clarence-seedorf.webp",
-      "illustrated": false,
-      "credit": "فاطمه عموزاد",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Clarence_Seedorf_Introductory_Press_Conferences%2C_2_June_2025_-_40_(cropped).jpg"
-    },
-    "emile heskey": {
-      "file": "emile-heskey.webp",
-      "illustrated": false,
-      "credit": "Ilya Khokhlov",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Emile_Heskey_as_a_player_of_England_national_football_team.jpg"
-    },
-    "hakan calhanoglu": {
-      "file": "hakan-calhanoglu.webp",
-      "illustrated": false,
-      "credit": "Steindy ( talk ) 10:15, 11 April 2016 (UTC)",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:AUT_vs._TUR_2016-03-29_(342).jpg"
-    },
-    "paul gascoigne": {
-      "file": "paul-gascoigne.webp",
-      "illustrated": false,
-      "credit": "James English",
-      "license": "CC BY 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Paul_Gascoigne_2021.png"
-    },
-    "patrick vieira": {
-      "file": "patrick-vieira.webp",
-      "illustrated": false,
-      "credit": "Simon Heseltine",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Patrick_Vieira_NYCFC_(cropped).JPG"
-    },
-    "david raya": {
-      "file": "david-raya.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:David_Raya_Argentina_v_Spain_19_July_2026-003_(cropped).jpg"
-    },
-    "dominic solanke": {
-      "file": "dominic-solanke.webp",
-      "illustrated": false,
-      "credit": "Amy Martin Photography",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dominic_Solanke_at_Avatar_fire_and_ash_premiere_London_2025.jpg"
-    },
-    "fabian ruiz": {
-      "file": "fabian-ruiz.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Fabian_Ruiz_Argentina_v_Spain_19_July_2026-315_(cropped).jpg"
-    },
-    "eden hazard": {
-      "file": "eden-hazard.webp",
-      "illustrated": false,
-      "credit": "Amir Hosseini",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Eden_Hazard_at_Baku_before_2019_UEFA_Europe_League_Final.jpg"
-    },
-    "kyle walker": {
-      "file": "kyle-walker.webp",
-      "illustrated": false,
-      "credit": "Кирилл Венедиктов",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kyle_Walker.jpg"
-    },
-    "lewis miley": {
-      "file": "lewis-miley.webp",
-      "illustrated": false,
-      "credit": "Timmy96",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lewis_Miley_07112026_(2).jpg"
-    },
-    "marquinhos": {
-      "file": "marquinhos.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Marquinhos_Brazil_V_Morocco_13_June_2026-153_(cropped).jpg"
-    },
-    "michael ballack": {
-      "file": "michael-ballack.webp",
-      "illustrated": false,
-      "credit": "Die Bildermacherei Cuxhaven, Kerstin Tietje",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:10._Tag_der_Legenden_2014_69.jpg"
-    },
-    "matthias sammer": {
-      "file": "matthias-sammer.webp",
-      "illustrated": false,
-      "credit": "Harald Bischoff",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Matthias_Sammer_2722.jpg"
-    },
-    "nick pope": {
-      "file": "nick-pope.webp",
-      "illustrated": false,
-      "credit": "Timmy96",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Nick_Pope_07112026_(1).jpg"
-    },
-    "tosin adarabioyo": {
-      "file": "tosin-adarabioyo.webp",
-      "illustrated": false,
-      "credit": "The White House",
-      "license": "Public domain",
-      "source": "https://commons.wikimedia.org/wiki/File:Tosin_Adarabioyo_FIFA_Club_World_Cup_extraction.jpg"
-    },
-    "willian pacho": {
-      "file": "willian-pacho.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Willian_Pacho_Ecuador_v_Germany_25_June_2026-228.jpg"
-    },
-    "alessandro bastoni": {
-      "file": "alessandro-bastoni.webp",
-      "illustrated": false,
-      "credit": "MichaelEmilio",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_36_(cropped).jpg"
-    },
-    "conor bradley": {
-      "file": "conor-bradley.webp",
-      "illustrated": false,
-      "credit": "Biser Todorov",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Conor_Bradley_in_2021.jpg"
-    },
-    "callum mcgregor": {
-      "file": "callum-mcgregor.webp",
-      "illustrated": false,
-      "credit": "Timmy96",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Callum_McGregor_with_a_fan_(cropped).jpg"
-    },
-    "fabio miretti": {
-      "file": "fabio-miretti.webp",
-      "illustrated": false,
-      "credit": "User:Zafer",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Fabio_Miretti_20261002_(1)_(cropped).JPG"
-    },
-    "heung min son": {
-      "file": "heung-min-son.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg"
-    },
-    "john stones": {
-      "file": "john-stones.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:John_Stones_England_v_Ghana_23_June_2026-038.jpg"
-    },
-    "kingsley coman": {
-      "file": "kingsley-coman.webp",
-      "illustrated": false,
-      "credit": "Sven Mandel",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kingsley_Coman_(2019)_(cropped).jpg"
-    },
-    "lucas hernandez": {
-      "file": "lucas-hernandez.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lucas_Hernandez_France_v_Senegal_16_June_2026-281.jpg"
-    },
-    "mateo kovacic": {
-      "file": "mateo-kovacic.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mateo_Kovacic_Croatia_v_Portugal_2_July_2026-132.jpg"
-    },
-    "moussa yeo": {
-      "file": "moussa-yeo.webp",
-      "illustrated": false,
-      "credit": "Werner100359",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:FC_Liefering_gegen_SKN_St._P%C3%B6lten_(2024-03-02)_39c_(cropped).jpg"
-    },
-    "paulo dybala": {
-      "file": "paulo-dybala.webp",
-      "illustrated": false,
-      "credit": "Olga Shcherbytska",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_-_%C2%AB%D0%AE%D0%B2%D0%B5%D0%BD%D1%82%D1%83%D1%81%C2%BB_0-2._20_%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F_2020_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_1153905_(cropped).jpg"
-    },
-    "reo hatate": {
-      "file": "reo-hatate.webp",
-      "illustrated": false,
-      "credit": "Hameltion",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Celtic-20240722-037_(cropped).jpg"
-    },
-    "sven botman": {
-      "file": "sven-botman.webp",
-      "illustrated": false,
-      "credit": "Timmy96",
-      "license": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sven_Botman_24052026_(6)_(cropped).jpg"
-    },
-    "thiago alcantara": {
-      "file": "thiago-alcantara.webp",
-      "illustrated": false,
-      "credit": "Rolandhino1",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Thiago_Alcantara_13_(cropped).jpg"
-    },
-    "warren zaire emery": {
-      "file": "warren-zaire-emery.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Warren_Zaire-Emery_France_v_Senegal_16_June_2026-279.jpg"
-    },
-    "rodri": {
-      "file": "rodri.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rodri_Argentina_v_Spain_19_July_2026-187_(cropped).jpg"
-    },
-    "senny mayulu": {
-      "file": "senny-mayulu.webp",
-      "illustrated": false,
-      "credit": "SonoGrazy",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Match_Football_Paris_SG_x_AS_Saint_%C3%89tienne_Stade_Parc_Princes_-_Paris_XVI_(FR75)_-_2025-01-12_-_65.jpg"
-    },
-    "pedri": {
-      "file": "pedri.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-245.jpg"
-    },
-    "alejandro balde": {
-      "file": "alejandro-balde.webp",
-      "illustrated": false,
-      "credit": "Pedro Semitiel from Cehegín, España",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Esapana-inglaterra-74_(48899354493).jpg"
-    },
-    "fermin lopez": {
-      "file": "fermin-lopez.webp",
-      "illustrated": false,
-      "credit": "Biso",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ferm%C3%ADn_L%C3%B3pez_(cropped).jpg"
-    },
-    "jordan henderson": {
-      "file": "jordan-henderson.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Jordan_Henderson_England_v_Ghana_23_June_2026-029_(cropped).jpg"
-    },
-    "kasper schmeichel": {
-      "file": "kasper-schmeichel.webp",
-      "illustrated": false,
-      "credit": "Hameltion",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Kasper_Schmeichel_Celtic-20240722_(cropped).jpg"
-    },
-    "john mcginn": {
-      "file": "john-mcginn.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:John_McGinn_Scotland_v_Bolivia_6_June_2026-2.jpg"
-    },
-    "malo gusto": {
-      "file": "malo-gusto.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Malo_Gusto_France_v_Senegal_16_June_2026-399.jpg"
-    },
-    "marcel sabitzer": {
-      "file": "marcel-sabitzer.webp",
-      "illustrated": false,
-      "credit": "Steffen Prößdorf",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Marcel_Sabitzer_2020_(cropped).jpg"
-    },
-    "ruben dias": {
-      "file": "ruben-dias.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ruben_Dias_Croatia_v_Portugal_2_July_2026-228_(cropped).jpg"
-    },
-    "dani olmo": {
-      "file": "dani-olmo.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dani_Olmo_France_v_Spain_7.24.26-176_(cropped).jpg"
-    },
-    "goncalo ramos": {
-      "file": "goncalo-ramos.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Gon%C3%A7alo_Ramos_USMNT_v_Portugal_Mar_31_2026-32_(cropped).jpg"
-    },
-    "leonardo bonucci": {
-      "file": "leonardo-bonucci.webp",
-      "illustrated": false,
-      "credit": "Clément Bucco-Lechat",
-      "license": "CC BY-SA 3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:20150616_-_Portugal_-_Italie_-_Gen%C3%A8ve_-_Leonardo_Bonucci_(cropped_2).jpg"
-    },
-    "matheus nunes": {
-      "file": "matheus-nunes.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Matheus_Nunes_USMNT_v_Portugal_Mar_31_2026-21_(cropped).jpg"
-    },
-    "federico dimarco": {
-      "file": "federico-dimarco.webp",
-      "illustrated": false,
-      "credit": "MichaelEmilio",
-      "license": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_26_(cropped).jpg"
-    },
-    "roberto firmino": {
-      "file": "roberto-firmino.webp",
-      "illustrated": false,
-      "credit": "Granada",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:20180610_FIFA_Friendly_Match_Austria_vs._Brazil_Roberto_Firmino_850_1557.jpg"
-    },
-    "cristian romero": {
-      "file": "cristian-romero.webp",
-      "illustrated": false,
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cristian_Romero_Argentina_v_Egypt_7_July_2026-108.jpg"
     }
   }
 }

@@ -1,4 +1,5 @@
 import portraits from './data/portraits.json'
+import signatures from './data/signatures.json'
 import { normName, shortClub } from '../../server/players.mjs'
 
 const KITS = {
@@ -56,10 +57,38 @@ export function portraitFor(name) {
   return {
     src: `${import.meta.env.BASE_URL}players/${row.file}`,
     illustrated: Boolean(row.illustrated),
+    cutout: Boolean(row.cutout),
+    origin: row.origin || (row.illustrated ? 'silhouette' : ''),
     credit: row.credit || '',
     license: row.license || '',
     source: row.source || '',
   }
+}
+
+export function signatureFor(name) {
+  const row = signatures.players?.[normName(name)]
+  if (!row?.file) return null
+  return {
+    src: `${import.meta.env.BASE_URL}signatures/${row.file}`,
+    kind: row.kind || 'ink',
+    d: row.d || '',
+    viewBox: row.viewBox || '0 0 200 80',
+    credit: row.credit || '',
+    license: row.license || '',
+    source: row.source || '',
+  }
+}
+
+export function inkHex(tone) {
+  if (tone === 'gold') return '#f2d48a'
+  if (tone === 'silver') return '#f5f7fb'
+  return '#2f6bff'
+}
+
+export function inkSheen(tone) {
+  if (tone === 'gold') return ['#fffdf2', '#ffe7a8', '#f2d48a']
+  if (tone === 'silver') return ['#ffffff', '#f5f7fb', '#8d97a8']
+  return ['#9ec0ff', '#2f6bff', '#163a9a']
 }
 
 export function clubLine(card) {
@@ -72,31 +101,9 @@ export function clubLine(card) {
 }
 
 export function inkTone(card) {
-  if (card.flags?.museumGold || card.parallelId === 'gold' || card.parallelId === 'gold7' || card.isGrail) return 'gold'
-  if (card.printRun === 1 || ['diamond', 'black', 'emerald', 'silver'].includes(card.parallelId)) return 'silver'
+  if (card.flags?.museumGold || card.flags?.framed || card.isGrail || ['gold', 'gold7', 'grail'].includes(card.parallelId)) return 'gold'
+  if (card.printRun === 1 || ['diamond', 'black', 'onyx', 'emerald', 'silver'].includes(card.parallelId)) return 'silver'
   return 'blue'
-}
-
-export function signaturePath(name) {
-  let hash = 2166136261
-  const text = String(name || 'Museum')
-  for (const ch of text) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619)
-  const rnd = () => {
-    hash = Math.imul(hash ^ 0x9e3779b9, 0x85ebca6b) >>> 0
-    return (hash % 1000) / 1000
-  }
-  let x = 4
-  let y = 18 + rnd() * 8
-  let path = `M ${x.toFixed(1)} ${y.toFixed(1)}`
-  const steps = 4 + Math.floor(rnd() * 3)
-  for (let i = 0; i < steps; i += 1) {
-    const cx = x + 8 + rnd() * 18
-    const cy = 4 + rnd() * 28
-    x += 16 + rnd() * 14
-    y = 8 + rnd() * 24
-    path += ` Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`
-  }
-  return path
 }
 
 export function oddsLine(card) {

@@ -207,6 +207,7 @@ function Studio({ state, setError, celebrate, refresh, opening, onSummary, onExi
       <div className="panel theater">
         <div className="row">
           <h2>Break a case</h2>
+          <span className="muted">Every hobby box has exactly 4 numbered cards.</span>
           <FastToggle fast={fast} setFast={setFast} />
         </div>
         <PackPicker costs={state.costs} ids={studioIds} format={format} setFormat={setFormat} vip={state.user.vip} tokens={state.user.htTokens} clubs={state.clubs} club={club} setClub={setClub} />

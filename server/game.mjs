@@ -35,7 +35,7 @@ function product(label, recipe, extra) {
 }
 
 export const COSTS = {
-  hobby: product('Hobby Box', '4 Base · 1 #d · 3 Hits', { energy: 1, coinAlt: 400, category: 'official', battle: true, hobbyPacks: 1 }),
+  hobby: product('Hobby Box', 'Exactly 4 numbered · 4 base · 1 #d · 3 hits', { energy: 1, coinAlt: 400, category: 'official', battle: true, hobbyPacks: 1 }),
   hattrick: product('Hat-Trick Pack', 'Relic · Auto · Auto Relic', { energy: 2, coinAlt: 750, category: 'official', battle: true, hobbyPacks: 0 }),
   'hattrick-box': product('Hat-Trick Box', '3 Packs · Relic → Auto → Auto Relic', { energy: 4, coinAlt: 2000, category: 'official', battle: false, hobbyPacks: 0 }),
   bo3: product('Best of 3 Hobby', '3 Hobby Boxes', { energy: 3, coinAlt: 1100, category: 'official', battle: true, hobbyPacks: 3 }),
@@ -101,7 +101,7 @@ const ACHIEVEMENTS = [
 export const STORE = [
   { id: 'coins-pouch', name: 'Coin Pouch', detail: '2,500 Museum Coins', gems: 15, grant: { coins: 2500 } },
   { id: 'coins-case', name: 'Case of Coins', detail: '12,000 Museum Coins', gems: 60, grant: { coins: 12000 } },
-  { id: 'hobby', name: 'Hobby Box', detail: '4 Base · 1 #d · 3 Hits', coins: 400, open: 'hobby' },
+  { id: 'hobby', name: 'Hobby Box', detail: 'Exactly 4 numbered · 4 base · 1 #d · 3 hits', coins: 400, open: 'hobby' },
   { id: 'hattrick', name: 'Hat-Trick Pack', detail: 'Relic · Auto · Auto Relic', coins: 750, open: 'hattrick' },
   { id: 'hattrick-box', name: 'Hat-Trick Box', detail: '3 Packs · Relic → Auto → Auto Relic', gems: 55, open: 'hattrick-box' },
   { id: 'starter', name: 'Starter Rip Pack', detail: '2 Base · 1 Chase', coins: 150, open: 'starter' },

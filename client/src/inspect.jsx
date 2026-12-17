@@ -1,6 +1,13 @@
 import { useEffect } from 'react'
 import { BookSpread, CardFace, bannerFor } from './card.jsx'
-import { clubLine, oddsLine, portraitFor } from './visuals.js'
+import { clubLine, oddsLine, portraitFor, signatureFor } from './visuals.js'
+
+function CreditLink({ credit }) {
+  const sports = credit.origin === 'thesportsdb' || credit.origin === 'thesportsdb-rembg' || /thesportsdb/i.test(credit.source || '')
+  const label = sports ? 'TheSportsDB' : 'Wikimedia Commons'
+  if (!credit.source) return label
+  return <a href={credit.source} target="_blank" rel="noreferrer">{label}</a>
+}
 
 export function Inspect({ card, onClose }) {
   useEffect(() => {
@@ -17,7 +24,8 @@ export function Inspect({ card, onClose }) {
     const portrait = portraitFor(subject.name)
     if (!portrait || seen.has(subject.name)) continue
     seen.add(subject.name)
-    credits.push({ name: subject.name, ...portrait })
+    const signature = signatureFor(subject.name)
+    credits.push({ name: subject.name, ...portrait, signature })
   }
   const odds = oddsLine(card)
   return (
@@ -50,7 +58,8 @@ export function Inspect({ card, onClose }) {
               <p key={credit.name}>
                 {credit.illustrated
                   ? `${credit.name}: illustrated museum portrait`
-                  : <>{credit.name}: {credit.credit} · {credit.license} · {credit.source ? <a href={credit.source} target="_blank" rel="noreferrer">Wikimedia Commons</a> : 'Wikimedia Commons'}</>}
+                  : <>{credit.name}: {credit.credit} · {credit.license} · <CreditLink credit={credit} /></>}
+                {credit.signature && credit.signature.kind !== 'ink' ? <> · signature: {credit.signature.credit || 'Wikimedia Commons'}</> : null}
               </p>
             ))}
           </div>

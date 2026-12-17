@@ -4,7 +4,7 @@ Unofficial fan game for the 2025–26 Topps Museum Collection UEFA Club Competit
 
 The production site is a static Vite build. Pack ripping, the card gallery, scoring, AI battles, tournaments, pass-and-play, challenge codes, the vault, the sandbox store, and the Owner Lab all run in the browser. Progress is stored in `localStorage`.
 
-A Hobby Box is 8 cards: 4 unnumbered base cards, exactly 1 numbered base parallel, 1 autograph, 1 relic, and 1 autograph relic. Roll of Honor or The Grail, when it hits, replaces one plain base. Player portraits are bundled from Wikimedia Commons, with an illustrated museum portrait when a free photo is not available. `node scripts/fetch-portraits.mjs` refreshes them.
+A normal Hobby Box is 8 cards and always exactly 4 numbered cards: 4 unnumbered base cards, 1 numbered base parallel, and 3 serial-numbered hits (autograph, relic, autograph relic). Roll of Honor or The Grail, when it hits, replaces one plain base and stays unnumbered so it does not become a fifth serial. Hat-Trick packs and the Museum Gold Jackpot can carry more numbered cards. Player cutouts are transparent files bundled in the repo. `node scripts/fetch-cutouts.mjs` refreshes them from TheSportsDB, then Wikimedia Commons with rembg. `node scripts/fetch-signatures.mjs` bundles real Wikimedia signatures and per-player ink-stroke fallbacks.
 
 The Card Gallery shows every subset, parallel, and 1/1 before you rip. Click any card in a pack, battle, or the vault to open the full-size tilt view and its point breakdown. Scoring modes in the Owner Lab are Standard Museum, High-Roller Chase, Rookie Hunter, and Custom.
 
