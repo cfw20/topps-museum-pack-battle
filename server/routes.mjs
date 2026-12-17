@@ -1,8 +1,8 @@
 import {
-  advanceRoom, applyPreset, buy, claimDaily, claimMission, closeBattle, createAiBattle, createRoom, emoteBattle,
+  advanceRoom, applyPreset, awardDuel, bankOpening, buy, claimDaily, claimMission, closeBattle, createAiBattle, createRoom, emoteBattle, enterDuel, freshOpening,
   emoteRoom, fuse, grant, guide, history, joinRoom, labCatalog, leaderboard, leaveRoom, nameplateView, nextBattle,
   odds, openRooms, presets, readBattle, readRoom, readyRoom, rename, requireLab, rescore, reset, rip, savePreset,
-  seedBoard, spawn, stateFor, updateScoring, vault,
+  seedBoard, spawn, stateFor, stockFusion, suddenPull, updateScoring, vault,
 } from './game.mjs'
 
 export function mount(app) {
@@ -47,6 +47,11 @@ export function mount(app) {
   route('post', '/api/rooms/:id/advance', (req, res) => res.json(advanceRoom(req.user, req.params.id)))
   route('post', '/api/rooms/:id/emote', (req, res) => res.json(emoteRoom(req.user, req.params.id, req.body?.emoji)))
   route('post', '/api/rooms/:id/leave', (req, res) => res.json(leaveRoom(req.user, req.params.id)))
+  route('post', '/api/duel/enter', (req, res) => res.json(enterDuel(req.user, req.body?.format, { double: Boolean(req.body?.double) })))
+  route('post', '/api/duel/opening', (req, res) => res.json({ opening: freshOpening(req.user, req.body?.format, { surge: Boolean(req.body?.surge), neutral: Boolean(req.body?.neutral) }) }))
+  route('post', '/api/duel/bank', (req, res) => res.json(bankOpening(req.user, req.body?.cards || [], req.body?.format)))
+  route('post', '/api/duel/award', (req, res) => res.json(awardDuel(req.user, req.body || {})))
+  route('post', '/api/duel/sudden', (req, res) => res.json({ card: suddenPull(req.user, { surge: Boolean(req.body?.surge) }) }))
   route('get', '/api/lab/catalog', (req, res) => {
     requireLab(req.user)
     res.json(labCatalog())
@@ -83,6 +88,10 @@ export function mount(app) {
   route('post', '/api/lab/reset', (req, res) => {
     requireLab(req.user)
     res.json({ user: reset(req.user) })
+  })
+  route('post', '/api/lab/stock', (req, res) => {
+    requireLab(req.user)
+    res.json(stockFusion(req.user))
   })
   route('post', '/api/lab/seed', (req, res) => {
     requireLab(req.user)

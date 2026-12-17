@@ -1,8 +1,8 @@
-import { randomUUID } from 'node:crypto'
-import { oddsReport } from './odds.mjs'
+import { randomId } from './id.mjs'
+import { RAW_BASE, oddsReport } from './odds.mjs'
 import { DEFAULT_WEIGHTS, guideSections, sanitizeWeights, scoreCard, streakBonus } from './scoring.mjs'
 import {
-  SPAWN_PRESETS, fusionParallel, makeForPlayer, nameplatePlayers, openOpening, spawnOpening, subsetCatalog, suddenCard,
+  SPAWN_PRESETS, fusionParallel, makeCard, makeForPlayer, nameplatePlayers, openOpening, spawnOpening, subsetCatalog, suddenCard,
 } from './engine.mjs'
 import { normName, spellName } from './players.mjs'
 import {
@@ -330,7 +330,7 @@ export function createAiBattle(user, { persona = 'gallery', format = 'hobby', su
   const modifiers = { surge: Boolean(surge) }
   const you = openOpening(format, pullOpts(user, { weights: table, modifiers, persona: 'gallery' }))
   const opp = openOpening(format, { weights: table, modifiers, persona })
-  const id = randomUUID()
+  const id = randomId()
   const payload = {
     persona,
     oppName: PERSONAS[persona].name,
@@ -545,7 +545,7 @@ export function leaderboard() {
 export function createRoom(user, { format = 'hobby', surge = false, double = false, listed = true } = {}) {
   if (!['hobby', 'hattrick', 'bo3', 'wager'].includes(format)) fail('That format is not on the floor')
   const room = {
-    id: randomUUID(),
+    id: randomId(),
     code: roomCode(),
     status: 'lobby',
     listed: Boolean(listed),
@@ -630,7 +630,7 @@ export function emoteRoom(user, id, emoji) {
   const player = room.players[user.id]
   if (!player) fail('You are not in this room', 403)
   if (!['🔥', '😱', '💀', '👑'].includes(emoji)) fail('Unknown emote')
-  player.emote = { emoji, at: Date.now(), id: randomUUID() }
+  player.emote = { emoji, at: Date.now(), id: randomId() }
   bump(user, 'emote', 1)
   saveUser(user)
   saveRoom(room)
@@ -860,7 +860,7 @@ export function updateScoring(input) {
 export function savePreset(name, input) {
   const clean = String(name || '').trim()
   if (clean.length < 2 || clean.length > 32) fail('Name the preset in 2–32 characters')
-  const preset = { id: randomUUID(), name: clean, weights: sanitizeWeights(input || weights()), createdAt: new Date().toISOString() }
+  const preset = { id: randomId(), name: clean, weights: sanitizeWeights(input || weights()), createdAt: new Date().toISOString() }
   insertPreset(preset)
   return preset
 }
@@ -1073,6 +1073,77 @@ function roomCode() {
   let code = ''
   for (let i = 0; i < 6; i++) code += alphabet[Math.floor(Math.random() * alphabet.length)]
   return code
+}
+
+export function freshOpening(user, format, { surge = false, persona = 'gallery', neutral = false } = {}) {
+  if (!COSTS[format]) fail('Unknown pack')
+  const modifiers = { surge: Boolean(surge) }
+  const opts = neutral
+    ? { weights: weights(), modifiers, persona }
+    : pullOpts(user, { modifiers, persona })
+  return openOpening(format, opts)
+}
+
+export function enterDuel(user, format, { double = false } = {}) {
+  if (!['hobby', 'bo3', 'hattrick', 'wager'].includes(format)) fail('That battle format is not on the floor')
+  charge(user, format, { double: Boolean(double) })
+  saveUser(user)
+  return { user: publicUser(user) }
+}
+
+export function bankOpening(user, cards, format) {
+  if (!Array.isArray(cards) || !cards.length) fail('That pack is empty')
+  const absorbed = absorb(user, cards, 'challenge', packCounts(format))
+  const score = sum(cards)
+  if (score > user.best_pack) user.best_pack = score
+  saveUser(user)
+  return { score, ...absorbed, user: publicUser(user) }
+}
+
+export function awardDuel(user, { cards, result, format, modifier, score, oppScore = 0, oppName = 'Rival', persona = 'challenge' }) {
+  if (!['win', 'loss', 'draw'].includes(result)) fail('Unknown result')
+  if (!Array.isArray(cards) || !cards.length) fail('That pack is empty')
+  finishUser(user, result)
+  const absorbed = absorb(user, cards, 'duel', packCounts(format))
+  const mainScore = sum(cards.filter((card) => !card.sudden))
+  if (mainScore > user.best_pack) user.best_pack = mainScore
+  const payout = battlePayout(user, result, { format, modifier: modifier || {} }, score)
+  user.coins += payout.coins
+  user.gems += payout.gems
+  const id = randomId()
+  insertBattle({
+    id, user_id: user.id, status: 'done', result,
+    your_score: Number(score) || 0, opp_score: Number(oppScore) || 0,
+    created_at: new Date().toISOString(),
+    payload: { format, oppName: String(oppName || 'Rival').slice(0, 18), persona, phase: 'done', result },
+  })
+  saveUser(user)
+  return { result, payout, battle: { id, result }, ...absorbed, user: publicUser(user) }
+}
+
+export function stockFusion(user) {
+  const table = weights()
+  const first = makeCard('base', RAW_BASE, Math.random, {})
+  first.score = scoreCard(first, table, {})
+  const cards = [first]
+  for (let i = 0; i < 5; i += 1) {
+    const extra = makeCard('base', RAW_BASE, Math.random, { code: first.code })
+    extra.score = scoreCard(extra, table, {})
+    cards.push(extra)
+  }
+  const absorbed = absorb(user, cards, 'lab', { packs: 0, hobby: 0 })
+  saveUser(user)
+  return { stocked: cards.length, code: first.code, ...absorbed, user: publicUser(user) }
+}
+
+export function suddenPull(user, { surge = false } = {}) {
+  void user
+  return suddenCard(Math.random, 'gallery', weights(), { surge: Boolean(surge) })
+}
+
+function packCounts(format) {
+  const hobby = format === 'hobby' || format === 'bo3' ? (format === 'bo3' ? 3 : 1) : 0
+  return { packs: format === 'bo3' ? 3 : 1, hobby }
 }
 
 export function requireLab(user) {

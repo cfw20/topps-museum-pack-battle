@@ -1,3 +1,13 @@
+import { staticApi } from './staticApi.js'
+
+function serverMode() {
+  return typeof window !== 'undefined' && window.__MUSEUM_SERVER__ === true
+}
+
+export function isLive() {
+  return serverMode()
+}
+
 async function request(path, { method = 'GET', body } = {}) {
   const response = await fetch(path, {
     method,
@@ -9,7 +19,7 @@ async function request(path, { method = 'GET', body } = {}) {
   return data
 }
 
-export const api = {
+const remote = {
   state: () => request('/api/state'),
   rename: (name) => request('/api/profile', { method: 'POST', body: { name } }),
   daily: () => request('/api/daily', { method: 'POST', body: {} }),
@@ -36,6 +46,11 @@ export const api = {
   advance: (id) => request(`/api/rooms/${id}/advance`, { method: 'POST', body: {} }),
   roomEmote: (id, emoji) => request(`/api/rooms/${id}/emote`, { method: 'POST', body: { emoji } }),
   leave: (id) => request(`/api/rooms/${id}/leave`, { method: 'POST', body: {} }),
+  enterDuel: (format, double) => request('/api/duel/enter', { method: 'POST', body: { format, double } }),
+  freshOpening: (format, opts = {}) => request('/api/duel/opening', { method: 'POST', body: { format, ...opts } }),
+  bankOpening: (cards, format) => request('/api/duel/bank', { method: 'POST', body: { cards, format } }),
+  awardDuel: (body) => request('/api/duel/award', { method: 'POST', body }),
+  sudden: (surge) => request('/api/duel/sudden', { method: 'POST', body: { surge } }),
   labCatalog: () => request('/api/lab/catalog'),
   labPresets: () => request('/api/lab/presets'),
   saveScoring: (weights) => request('/api/lab/scoring', { method: 'PUT', body: { weights } }),
@@ -46,4 +61,22 @@ export const api = {
   spawn: (body) => request('/api/lab/spawn', { method: 'POST', body }),
   reset: () => request('/api/lab/reset', { method: 'POST', body: {} }),
   seed: () => request('/api/lab/seed', { method: 'POST', body: {} }),
+  stock: () => request('/api/lab/stock', { method: 'POST', body: {} }),
 }
+
+function kit() {
+  return serverMode() ? remote : staticApi
+}
+
+function call(name, args) {
+  try {
+    const target = kit()
+    const fn = target[name]
+    if (typeof fn !== 'function') return Promise.reject(new Error('That desk needs the local server'))
+    return Promise.resolve(fn.apply(target, args))
+  } catch (error) {
+    return Promise.reject(error)
+  }
+}
+
+export const api = Object.fromEntries(Object.keys(remote).map((name) => [name, (...args) => call(name, args)]))

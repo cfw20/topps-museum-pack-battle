@@ -1,10 +1,8 @@
-import { readFileSync } from 'node:fs'
-import { randomUUID } from 'node:crypto'
+import checklist from '../data/checklist.json' with { type: 'json' }
 import { SETS, RAW_BASE, entriesFor } from './odds.mjs'
 import { bestTier, normName, profile, shortClub, uniqueLetters } from './players.mjs'
 import { scoreCard } from './scoring.mjs'
-
-const checklist = JSON.parse(readFileSync(new URL('../data/checklist.json', import.meta.url), 'utf8'))
+import { randomId } from './id.mjs'
 
 const THEMES = [
   {
@@ -163,7 +161,7 @@ export function makeCard(subsetKey, version, rng, spec = {}) {
   const swatchCount = subset.swatches === 'subjects' ? subjects.length : subset.swatches || 0
   const flags = Object.fromEntries(subset.flags.map((flag) => [flag, true]))
   const card = {
-    uid: randomUUID(),
+    uid: randomId(),
     subsetKey,
     subsetName: subset.name,
     code: picked.code,
@@ -326,7 +324,7 @@ function buildJackpot(rng, opts) {
     const club = clubIndex.get(normName(name)) || 'Europe'
     const info = profile(name)
     const card = {
-      uid: randomUUID(),
+      uid: randomId(),
       subsetKey: 'museum-gold',
       subsetName: 'Museum Gold Autographs',
       code: `MG-${index + 1}`,
@@ -366,7 +364,7 @@ function finalize(format, packs, weights, modifiers, extra = {}) {
     flat.push(...pack)
   }
   return {
-    id: randomUUID(),
+    id: randomId(),
     format,
     packs,
     cards: flat,

@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { api } from './api.js'
+import { api, isLive } from './api.js'
+import { Challenge, PassAndPlay } from './duel.jsx'
 import { isMuted, play, setMuted } from './audio.js'
 import { CardFace, Walkout, bannerFor, burst, shake, useCount } from './card.jsx'
 
 const NAV = [
   ['studio', 'Studio'],
   ['battle', 'Battle'],
-  ['rooms', 'Rooms'],
+  ['rooms', 'Real People'],
   ['vault', 'Vault'],
   ['salon', 'Salon'],
   ['store', 'Store'],
@@ -84,7 +85,8 @@ export default function App() {
           <span className="pill">{user.vip ? 'Energy ∞' : `${user.energy}/${user.energyMax} energy`}</span>
           <span className="pill">Streak {user.streak}</span>
           {user.vip && <span className="pill">VIP</span>}
-          {user.lab && <span className="pill">Owner</span>}
+          {(user.lab || !isLive()) && <span className="pill">Owner</span>}
+          {!isLive() && <span className="pill">Saved in this browser</span>}
           <button type="button" className="mute pill" aria-pressed={muted} onClick={() => { const next = !muted; setMuted(next); setMuteState(next) }}>
             {muted ? 'Sound off' : 'Sound on'}
           </button>
@@ -94,19 +96,19 @@ export default function App() {
         {NAV.map(([id, label]) => (
           <button key={id} type="button" className={view === id ? 'active' : ''} onClick={() => { setView(id); setError('') }}>{label}</button>
         ))}
-        {user.lab && <button type="button" className={view === 'lab' ? 'active' : ''} onClick={() => setView('lab')}>Owner Lab</button>}
+        {(user.lab || !isLive()) && <button type="button" className={view === 'lab' ? 'active' : ''} onClick={() => setView('lab')}>Owner Lab</button>}
       </nav>
       {error && <div className="view"><div className="error-bar">{error}</div></div>}
       <section className="view">
         {view === 'studio' && <Studio state={state} setError={setError} celebrate={celebrate} refresh={refresh} opening={opening} setOpening={setOpening} />}
         {view === 'battle' && <Battle state={state} setError={setError} celebrate={celebrate} refresh={refresh} />}
-        {view === 'rooms' && <Rooms state={state} setError={setError} celebrate={celebrate} refresh={refresh} />}
+        {view === 'rooms' && <Rooms state={state} live={isLive()} setError={setError} celebrate={celebrate} refresh={refresh} />}
         {view === 'vault' && <Vault user={user} celebrate={celebrate} refresh={refresh} />}
         {view === 'salon' && <Salon user={user} celebrate={celebrate} refresh={refresh} setError={setError} />}
         {view === 'store' && <Store state={state} setError={setError} celebrate={celebrate} refresh={refresh} />}
-        {view === 'lab' && user.lab && <Lab setError={setError} celebrate={celebrate} refresh={refresh} push={push} />}
+        {view === 'lab' && (user.lab || !isLive()) && <Lab setError={setError} celebrate={celebrate} refresh={refresh} push={push} />}
       </section>
-      <footer className="footer">Unofficial fan game for private play. Not affiliated with Topps, Fanatics, UEFA, or the players. Purchases are a sandbox preview. No real money is charged.</footer>
+      <footer className="footer">Unofficial fan game. Not affiliated with Topps, Fanatics, UEFA, or the players. Purchases are a sandbox preview. No real money is charged. On GitHub Pages the gallery is saved in this browser.</footer>
       <div className="toast-stack">{toasts.map((toast) => <div className="toast" key={toast.id}>{toast.text}</div>)}</div>
     </main>
   )
@@ -398,7 +400,23 @@ function Battle({ state, setError, celebrate, refresh }) {
   )
 }
 
-function Rooms({ state, setError, celebrate, refresh }) {
+function Rooms({ state, live, setError, celebrate, refresh }) {
+  const [mode, setMode] = useState('pass')
+  return (
+    <div className="stack">
+      <div className="tabs">
+        <button type="button" className={`btn ${mode === 'pass' ? 'btn-gold' : ''}`} onClick={() => setMode('pass')}>Pass-and-play</button>
+        <button type="button" className={`btn ${mode === 'code' ? 'btn-gold' : ''}`} onClick={() => setMode('code')}>Challenge code</button>
+        {live && <button type="button" className={`btn ${mode === 'live' ? 'btn-gold' : ''}`} onClick={() => setMode('live')}>Live room</button>}
+      </div>
+      {mode === 'pass' && <PassAndPlay state={state} celebrate={celebrate} refresh={refresh} setError={setError} />}
+      {mode === 'code' && <Challenge state={state} celebrate={celebrate} refresh={refresh} setError={setError} />}
+      {mode === 'live' && live && <LiveRooms state={state} setError={setError} celebrate={celebrate} refresh={refresh} />}
+    </div>
+  )
+}
+
+function LiveRooms({ state, setError, celebrate, refresh }) {
   const [rooms, setRooms] = useState([])
   const [room, setRoom] = useState(null)
   const [code, setCode] = useState('')
@@ -755,6 +773,7 @@ function Lab({ setError, celebrate, refresh, push }) {
           <button className="btn" type="button" onClick={() => api.grant({ vip: true }).then(refresh).then(() => push('VIP on'))}>VIP on</button>
           <button className="btn" type="button" onClick={() => api.grant({ vip: false }).then(refresh)}>VIP off</button>
           <button className="btn" type="button" onClick={() => api.seed().then(() => push('Sample board seeded'))}>Seed leaderboard</button>
+          <button className="btn" type="button" onClick={() => api.stock().then((data) => { push(`Fusion desk stocked · ${data.code}`); return refresh() })}>Stock fusion desk</button>
           <button className="btn btn-danger" type="button" onClick={() => api.reset().then(refresh).then(() => push('Profile reset'))}>Reset profile</button>
         </div>
       </div>
