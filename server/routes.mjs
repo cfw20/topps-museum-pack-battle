@@ -1,7 +1,7 @@
 import {
-  advanceRoom, applyPreset, awardDuel, bankOpening, buy, claimDaily, claimMission, closeBattle, createAiBattle, createRoom, emoteBattle, enterDuel, freshOpening,
+  advanceRoom, applyPreset, awardDuel, awardTournament, bankOpening, buy, claimDaily, claimMission, closeBattle, createAiBattle, createRoom, emoteBattle, enterDuel, freshOpening,
   emoteRoom, fuse, grant, guide, history, joinRoom, labCatalog, leaderboard, leaveRoom, nameplateView, nextBattle,
-  odds, openRooms, presets, readBattle, readRoom, readyRoom, rename, requireLab, rescore, reset, rip, savePreset,
+  odds, openRooms, presets, readBattle, readRoom, readyRoom, rename, requireLab, rescore, reset, rip, savePreset, simPair,
   seedBoard, spawn, stateFor, stockFusion, suddenPull, updateScoring, vault,
 } from './game.mjs'
 
@@ -25,7 +25,7 @@ export function mount(app) {
     const mission = claimMission(req.user, req.params.id)
     res.json({ mission, user: stateFor(req.user).user })
   })
-  route('post', '/api/rip', (req, res) => res.json(rip(req.user, req.body?.format)))
+  route('post', '/api/rip', (req, res) => res.json(rip(req.user, req.body?.format, req.body || {})))
   route('post', '/api/store/:id', (req, res) => res.json(buy(req.user, req.params.id)))
   route('post', '/api/fuse', (req, res) => res.json(fuse(req.user, req.body?.mode === 'pack' ? 'pack' : 'parallel')))
   route('get', '/api/vault', (req, res) => res.json({ cards: vault(req.user) }))
@@ -47,11 +47,13 @@ export function mount(app) {
   route('post', '/api/rooms/:id/advance', (req, res) => res.json(advanceRoom(req.user, req.params.id)))
   route('post', '/api/rooms/:id/emote', (req, res) => res.json(emoteRoom(req.user, req.params.id, req.body?.emoji)))
   route('post', '/api/rooms/:id/leave', (req, res) => res.json(leaveRoom(req.user, req.params.id)))
-  route('post', '/api/duel/enter', (req, res) => res.json(enterDuel(req.user, req.body?.format, { double: Boolean(req.body?.double) })))
-  route('post', '/api/duel/opening', (req, res) => res.json({ opening: freshOpening(req.user, req.body?.format, { surge: Boolean(req.body?.surge), neutral: Boolean(req.body?.neutral) }) }))
+  route('post', '/api/duel/enter', (req, res) => res.json(enterDuel(req.user, req.body?.format, req.body || {})))
+  route('post', '/api/duel/opening', (req, res) => res.json({ opening: freshOpening(req.user, req.body?.format, req.body || {}) }))
   route('post', '/api/duel/bank', (req, res) => res.json(bankOpening(req.user, req.body?.cards || [], req.body?.format)))
   route('post', '/api/duel/award', (req, res) => res.json(awardDuel(req.user, req.body || {})))
-  route('post', '/api/duel/sudden', (req, res) => res.json({ card: suddenPull(req.user, { surge: Boolean(req.body?.surge) }) }))
+  route('post', '/api/duel/sudden', (req, res) => res.json({ card: suddenPull(req.user, req.body || {}) }))
+  route('post', '/api/sim', (req, res) => res.json(simPair(req.user, req.body || {})))
+  route('post', '/api/tournament/award', (req, res) => res.json(awardTournament(req.user, req.body || {})))
   route('get', '/api/lab/catalog', (req, res) => {
     requireLab(req.user)
     res.json(labCatalog())

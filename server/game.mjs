@@ -1,8 +1,8 @@
 import { randomId } from './id.mjs'
 import { RAW_BASE, oddsReport } from './odds.mjs'
-import { DEFAULT_WEIGHTS, guideSections, sanitizeWeights, scoreCard, streakBonus } from './scoring.mjs'
+import { DEFAULT_WEIGHTS, SCORING_MODES, guideSections, normalizeModifiers, presetWeights, sanitizeWeights, scoreCard, streakBonus } from './scoring.mjs'
 import {
-  SPAWN_PRESETS, fusionParallel, makeCard, makeForPlayer, nameplatePlayers, openOpening, spawnOpening, subsetCatalog, suddenCard,
+  SPAWN_PRESETS, clubList, fusionParallel, makeCard, makeForPlayer, nameplatePlayers, openOpening, rescoreCards, spawnOpening, subsetCatalog, suddenCard,
 } from './engine.mjs'
 import { normName, spellName } from './players.mjs'
 import {
@@ -12,20 +12,46 @@ import {
 } from './db.mjs'
 
 export const PERSONAS = {
-  rookie: { id: 'rookie', name: 'Rookie Collector', title: 'First night in the gallery' },
-  gallery: { id: 'gallery', name: 'Gallery Regular', title: 'Knows every wall label' },
-  highroller: { id: 'highroller', name: 'High Roller', title: 'Buys the case, not the single' },
-  casebreaker: { id: 'casebreaker', name: 'Case Breaker', title: 'Hunts the one-of-one' },
+  rookie: { id: 'rookie', name: 'Rookie Collector', title: 'First night in the gallery', mark: 'RC' },
+  prodigy: { id: 'prodigy', name: 'The Prodigy', title: 'Only wants the rookies', mark: 'PR' },
+  gallery: { id: 'gallery', name: 'Gallery Regular', title: 'Knows every wall label', mark: 'GR' },
+  archivist: { id: 'archivist', name: 'Night Archivist', title: 'Reads the relic before the name', mark: 'NA' },
+  vaultkeeper: { id: 'vaultkeeper', name: 'Vault Keeper', title: 'Speaks in serial numbers', mark: 'VK' },
+  highroller: { id: 'highroller', name: 'High Roller', title: 'Buys the case, not the single', mark: 'HR' },
+  auctioneer: { id: 'auctioneer', name: 'The Auctioneer', title: 'Puts a price on every hit', mark: 'AU' },
+  casebreaker: { id: 'casebreaker', name: 'Case Breaker', title: 'Hunts the one-of-one', mark: 'CB' },
 }
 
+export const SLEEVES = [
+  { id: 'obsidian', name: 'Obsidian Gold', detail: 'Black marble stock and gold foil' },
+  { id: 'emerald', name: 'Emerald Vault', detail: 'Green vault glass around every card' },
+  { id: 'sapphire', name: 'Royal Sapphire', detail: 'Blue steel frame and silver sheen' },
+  { id: 'crimson', name: 'Crimson Velvet', detail: 'A red velvet tray' },
+]
+
 export const COSTS = {
-  hobby: { energy: 1, coinAlt: 400, label: 'Hobby Box' },
-  hattrick: { energy: 2, coinAlt: 750, label: 'Hat-Trick Pack' },
-  'hattrick-box': { energy: 4, coinAlt: 2000, label: 'Hat-Trick Box' },
-  bo3: { energy: 3, coinAlt: 1100, label: 'Best of 3 Hobby' },
-  wager: { gems: 30, energy: 1, coinAlt: 400, label: 'High-Roller Wager' },
-  jackpot: { gems: 100, label: 'Museum Gold Chase' },
+  hobby: { energy: 1, coinAlt: 400, label: 'Hobby Box', detail: '4 base · 1 numbered · 3 hits' },
+  vault: { energy: 1, coinAlt: 250, label: 'Single Vault Pack', detail: 'Quick 4-card rip' },
+  hattrick: { energy: 2, coinAlt: 750, label: 'Hat-Trick Pack', detail: '3 hits' },
+  'hattrick-box': { energy: 4, coinAlt: 2000, label: 'Hat-Trick Box', detail: '3 packs · 9 hits' },
+  rookie: { energy: 2, coinAlt: 650, label: 'Rookie Spotlight', detail: 'Boosted rookies and rookie autos' },
+  relic: { energy: 2, coinAlt: 900, label: 'Relic Hunter', detail: 'Extra patch, collar, laces, nameplate' },
+  legends: { energy: 3, coinAlt: 1200, label: 'Legends Vault', detail: 'Roll of Honor, Legendary Ink, icons' },
+  'mini-case': { energy: 4, coinAlt: 1500, label: 'Mini-Case', detail: '4 Hobby Boxes' },
+  case: { energy: 6, coinAlt: 2800, label: 'Full Case Break', detail: '8 Hobby Boxes' },
+  pyt: { energy: 4, coinAlt: 1500, label: 'PYT Case Break', detail: 'Pick 1–3 clubs · 4 boxes' },
+  jackpot: { gems: 100, label: 'Museum Gold Jackpot', detail: 'Seven /7 autos and one 1/1' },
+  bo3: { energy: 3, coinAlt: 1100, label: 'Best-of-3 Hobby Series', detail: 'Three hobby boxes' },
+  showdown: { energy: 4, coinAlt: 1800, label: 'Hat-Trick Showdown', detail: 'Three Hat-Trick packs' },
+  'mini-war': { energy: 4, coinAlt: 1600, label: 'Mini-Case War', detail: '4 boxes vs 4 boxes' },
+  wager: { gems: 30, energy: 1, coinAlt: 400, label: 'High-Roller Wager', detail: 'Hobby box, hotter chase odds' },
+  ko4: { energy: 3, coinAlt: 1200, label: '4-Player Knockout', detail: 'Bracket vs three rivals' },
+  ko8: { energy: 4, coinAlt: 1800, label: '8-Player Knockout', detail: 'Bracket vs seven rivals' },
 }
+
+const PACK_FORMATS = new Set(['hobby', 'vault', 'hattrick', 'hattrick-box', 'rookie', 'relic', 'legends', 'mini-case', 'case', 'pyt', 'jackpot', 'wager'])
+const AI_FORMATS = ['hobby', 'bo3', 'hattrick', 'wager', 'showdown', 'mini-war', 'pyt']
+const ROOM_FORMATS = ['hobby', 'hattrick', 'bo3', 'wager', 'showdown', 'mini-war']
 
 const MISSIONS = [
   { id: 'hobby', text: 'Open 2 Hobby Boxes', event: 'hobby', goal: 2, coins: 500, gems: 0 },
@@ -57,10 +83,20 @@ const ACHIEVEMENTS = [
 export const STORE = [
   { id: 'coins-pouch', name: 'Coin Pouch', detail: '2,500 Museum Coins', gems: 15, grant: { coins: 2500 } },
   { id: 'coins-case', name: 'Case of Coins', detail: '12,000 Museum Coins', gems: 60, grant: { coins: 12000 } },
-  { id: 'hobby', name: 'Hobby Box', detail: 'Eight-card hobby rip', coins: 400, open: 'hobby' },
+  { id: 'hobby', name: 'Hobby Box', detail: '4 plain base, 1 numbered base, 3 hits', coins: 400, open: 'hobby' },
+  { id: 'vault', name: 'Single Vault Pack', detail: 'Quick 4-card rip', coins: 250, open: 'vault' },
   { id: 'hattrick', name: 'Hat-Trick Pack', detail: 'Three hits, including Hat-Trick exclusives', coins: 750, open: 'hattrick' },
   { id: 'hattrick-box', name: 'Hat-Trick Box', detail: 'Three packs, nine hits', gems: 55, open: 'hattrick-box' },
-  { id: 'jackpot', name: 'Museum Gold Chase', detail: 'Eight autographs: seven numbered /7 and one 1/1', gems: 100, open: 'jackpot' },
+  { id: 'rookie', name: 'Rookie Spotlight', detail: 'Boosted rookies and rookie autos', coins: 650, open: 'rookie' },
+  { id: 'relic', name: 'Relic Hunter', detail: 'Extra patch, collar, laces, and nameplate relics', coins: 900, open: 'relic' },
+  { id: 'legends', name: 'Legends Vault', detail: 'Roll of Honor, Legendary Ink, and icons', coins: 1200, open: 'legends' },
+  { id: 'mini-case', name: 'Mini-Case', detail: '4 Hobby Boxes', coins: 1500, open: 'mini-case' },
+  { id: 'case', name: 'Full Case Break', detail: '8 Hobby Boxes and a hit tracker', coins: 2800, open: 'case' },
+  { id: 'jackpot', name: 'Museum Gold Jackpot Box', detail: 'Eight autographs: seven numbered /7 and one 1/1', gems: 100, open: 'jackpot' },
+  { id: 'sleeve-obsidian', name: 'Obsidian Gold Case', detail: 'Display sleeve', coins: 0, sleeve: 'obsidian' },
+  { id: 'sleeve-emerald', name: 'Emerald Vault Sleeve', detail: 'Display sleeve', coins: 350, sleeve: 'emerald' },
+  { id: 'sleeve-sapphire', name: 'Royal Sapphire Sleeve', detail: 'Display sleeve', coins: 350, sleeve: 'sapphire' },
+  { id: 'sleeve-crimson', name: 'Crimson Velvet Sleeve', detail: 'Display sleeve', coins: 350, sleeve: 'crimson' },
   { id: 'energy', name: 'Night at the Museum', detail: 'Refill daily energy', gems: 8, grant: { energy: 8 } },
   { id: 'vip', name: 'Museum VIP Pass', detail: 'Unlimited energy, gold sleeves, a daily Hat-Trick token', gems: 180, grant: { vip: true } },
   { id: 'gems-stack', name: 'Prestige Stack', detail: 'Sandbox gem bundle. No real money is charged.', sandbox: true, price: 'Preview $4.99', grant: { gems: 80 } },
@@ -128,6 +164,9 @@ export function stateFor(user) {
     store: STORE,
     personas: Object.values(PERSONAS),
     costs: COSTS,
+    clubs: clubList(),
+    sleeves: SLEEVES,
+    scoringModes: SCORING_MODES,
     product: '2025-26 Topps Museum Collection UEFA Club Competitions',
   }
 }
@@ -203,13 +242,15 @@ function refund(user, spent = {}) {
   user.ht_tokens += spent.token || 0
 }
 
-export function rip(user, format) {
-  if (!COSTS[format]) fail('Unknown pack')
+export function rip(user, format, opts = {}) {
+  if (!PACK_FORMATS.has(format)) fail('Unknown pack')
+  const modifiers = normalizeModifiers(opts || {})
+  if (format === 'pyt' && modifiers.clubs.length < 1) fail('Pick 1–3 clubs before the break')
   charge(user, format)
-  const opening = openOpening(format, pullOpts(user))
+  const opening = openOpening(format, pullOpts(user, { modifiers, clubs: modifiers.clubs }))
   const payout = soloPayout(opening)
   user.coins += payout.coins
-  const absorbed = absorb(user, opening.cards, format, { packs: opening.packs.length, hobby: format === 'hobby' || format === 'bo3' ? opening.packs.length : 0 })
+  const absorbed = absorb(user, opening.cards, format, packCounts(format))
   if (opening.score > user.best_pack) user.best_pack = opening.score
   saveUser(user)
   return { opening, payout, ...absorbed, user: publicUser(user) }
@@ -236,6 +277,7 @@ export function buy(user, id) {
     user.energy = 99
     user.ht_tokens += 1
   }
+  if (item.sleeve) user.stats.sleeve = item.sleeve
   let opening = null
   let absorbed = { jackpots: [], unlocked: [] }
   let payout = { coins: 0, gems: 0 }
@@ -247,7 +289,7 @@ export function buy(user, id) {
     if (opening.score > user.best_pack) user.best_pack = opening.score
   } else saveUser(user)
   if (item.open) saveUser(user)
-  return { item: { id: item.id, sandbox: Boolean(item.sandbox) }, opening, payout, ...absorbed, user: publicUser(user) }
+  return { item: { id: item.id, sandbox: Boolean(item.sandbox), sleeve: item.sleeve || null }, opening, payout, ...absorbed, user: publicUser(user) }
 }
 
 function soloPayout(opening) {
@@ -322,28 +364,53 @@ export function fuse(user, mode) {
   return { burned: burn.length, opening: result, ...absorbed, user: publicUser(user) }
 }
 
-export function createAiBattle(user, { persona = 'gallery', format = 'hobby', surge = false, double = false } = {}) {
+export function createAiBattle(user, body = {}) {
+  const persona = body.persona || 'gallery'
+  const format = body.format || 'hobby'
   if (!PERSONAS[persona]) fail('Unknown rival')
-  if (!['hobby', 'bo3', 'hattrick', 'wager'].includes(format)) fail('That battle format is not on the floor')
-  const spent = charge(user, format, { double })
+  if (!AI_FORMATS.includes(format)) fail('That battle format is not on the floor')
+  const modifiers = normalizeModifiers(body)
+  if (format === 'pyt' && modifiers.clubs.length < 1) fail('Pick 1–3 clubs before the break')
+  const spent = charge(user, format, { double: modifiers.double })
   const table = weights()
-  const modifiers = { surge: Boolean(surge) }
-  const you = openOpening(format, pullOpts(user, { weights: table, modifiers, persona: 'gallery' }))
-  const opp = openOpening(format, { weights: table, modifiers, persona })
+  const scoreMods = { ...modifiers }
+  let youCards
+  let oppCards
+  let oppClubs = []
+  let packCuts = []
+  if (format === 'pyt') {
+    oppClubs = pickClubs(modifiers.clubs)
+    const shared = openOpening('mini-case', pullOpts(user, { weights: table, modifiers: { ...scoreMods, clubs: [] }, persona: 'gallery' }))
+    youCards = rescoreCards(structuredClone(shared.cards), table, { ...scoreMods, clubs: modifiers.clubs })
+    oppCards = structuredClone(youCards)
+    for (const card of oppCards) card.uid = randomId()
+    rescoreCards(oppCards, table, { ...scoreMods, clubs: oppClubs })
+    packCuts = cuts(shared.packs)
+  } else {
+    const you = openOpening(format, pullOpts(user, { weights: table, modifiers: scoreMods, persona: 'gallery' }))
+    const opp = openOpening(format, { weights: table, modifiers: scoreMods, persona })
+    youCards = you.cards
+    oppCards = opp.cards
+    packCuts = cuts(you.packs)
+  }
   const id = randomId()
   const payload = {
     persona,
     oppName: PERSONAS[persona].name,
     oppTitle: PERSONAS[persona].title,
+    oppMark: PERSONAS[persona].mark,
     format,
-    modifier: { surge: Boolean(surge), double: Boolean(double) },
-    you: you.cards,
-    opp: opp.cards,
-    cuts: cuts(you.packs),
+    modifier: modifiers,
+    yourClubs: modifiers.clubs,
+    oppClubs,
+    you: youCards,
+    opp: oppCards,
+    cuts: packCuts,
     reveal: 0,
-    mainLength: you.cards.length,
+    mainLength: youCards.length,
     phase: 'rip',
     suddenRound: 0,
+    forcedSudden: false,
     streak: user.streak,
     bonus: 0,
     bonusApplied: false,
@@ -352,8 +419,8 @@ export function createAiBattle(user, { persona = 'gallery', format = 'hobby', su
     spent,
     result: null,
   }
-  if (you.cards.length !== opp.cards.length) {
-    const size = Math.min(you.cards.length, opp.cards.length)
+  if (payload.you.length !== payload.opp.length) {
+    const size = Math.min(payload.you.length, payload.opp.length)
     payload.you = payload.you.slice(0, size)
     payload.opp = payload.opp.slice(0, size)
     payload.mainLength = size
@@ -394,6 +461,7 @@ export function closeBattle(user, id) {
   if (battle.phase === 'done') return { battle: battleView(battle, row.id), user: publicUser(user) }
   if (battle.reveal < battle.you.length) fail('Cards are still face down')
   const table = weights()
+  const mods = battle.modifier || {}
   if (!battle.bonusApplied) {
     const main = sum(battle.you.slice(0, battle.mainLength))
     battle.bonus = streakBonus(main, battle.streak, table)
@@ -401,19 +469,28 @@ export function closeBattle(user, id) {
   }
   const your = sum(battle.you) + battle.bonus
   const opp = sum(battle.opp)
+  if (mods.suddenAlways && !battle.forcedSudden) {
+    battle.forcedSudden = true
+    battle.suddenRound += 1
+    battle.phase = 'sudden'
+    battle.you.push(suddenCard(Math.random, 'gallery', table, mods))
+    battle.opp.push(suddenCard(Math.random, battle.persona, table, mods))
+    battle.reaction = 'Sudden death is on. One more card, no matter the score.'
+    saveBattle(row)
+    return { sudden: true, battle: battleView(battle, row.id), user: publicUser(user) }
+  }
   if (your === opp && battle.suddenRound < 3) {
     battle.suddenRound += 1
     battle.phase = 'sudden'
-    const modifiers = { surge: battle.modifier.surge }
-    battle.you.push(suddenCard(Math.random, 'gallery', table, modifiers))
-    battle.opp.push(suddenCard(Math.random, battle.persona, table, modifiers))
+    battle.you.push(suddenCard(Math.random, 'gallery', table, mods))
+    battle.opp.push(suddenCard(Math.random, battle.persona, table, mods))
     battle.reaction = 'Sudden death. One card, then the lights.'
     saveBattle(row)
     return { sudden: true, battle: battleView(battle, row.id), user: publicUser(user) }
   }
   const result = your === opp ? 'draw' : your > opp ? 'win' : 'loss'
-  finishUser(user, result, battle, your)
-  const absorbed = absorb(user, battle.you, 'battle', { packs: battle.format === 'bo3' ? 3 : 1, hobby: battle.format === 'hobby' || battle.format === 'bo3' ? (battle.format === 'bo3' ? 3 : 1) : 0 })
+  finishUser(user, result)
+  const absorbed = absorb(user, battle.you, 'battle', packCounts(battle.format))
   if (sum(battle.you.slice(0, battle.mainLength)) > user.best_pack) user.best_pack = sum(battle.you.slice(0, battle.mainLength))
   const payout = battlePayout(user, result, battle, your)
   user.coins += payout.coins
@@ -453,7 +530,10 @@ function battlePayout(user, result, battle, score) {
   let coins = 220 + Math.round(score / 90)
   const rate = Math.min(weights().streak.cap, user.streak * weights().streak.perWin)
   coins = Math.round(coins * (1 + rate))
-  if (battle.format === 'bo3') coins += 200
+  if (battle.format === 'bo3' || battle.format === 'showdown') coins += 200
+  if (battle.format === 'mini-war' || battle.format === 'pyt') coins += 480
+  if (battle.format === 'ko4') coins += 350
+  if (battle.format === 'ko8') coins += 700
   if (battle.format === 'wager') coins += 180
   let gems = battle.format === 'wager' ? 45 : 0
   if (battle.modifier.double) coins += 1600
@@ -493,6 +573,9 @@ function battleView(battle, id) {
     oppName: battle.oppName,
     oppTitle: battle.oppTitle,
     modifier: battle.modifier,
+    yourClubs: battle.yourClubs || [],
+    oppClubs: battle.oppClubs || [],
+    oppMark: battle.oppMark || PERSONAS[battle.persona]?.mark || 'AI',
     phase: battle.phase,
     reveal: battle.reveal,
     total: battle.you.length,
@@ -542,17 +625,19 @@ export function leaderboard() {
   return { packs: take('bestPack'), cards: take('bestCard'), streaks: take('streak'), wins: take('wins') }
 }
 
-export function createRoom(user, { format = 'hobby', surge = false, double = false, listed = true } = {}) {
-  if (!['hobby', 'hattrick', 'bo3', 'wager'].includes(format)) fail('That format is not on the floor')
+export function createRoom(user, body = {}) {
+  const format = body.format || 'hobby'
+  if (!ROOM_FORMATS.includes(format)) fail('That format is not on the floor')
+  const modifiers = normalizeModifiers(body)
   const room = {
     id: randomId(),
     code: roomCode(),
     status: 'lobby',
-    listed: Boolean(listed),
+    listed: body.listed !== false,
     createdAt: new Date().toISOString(),
     phase: 'lobby',
     format,
-    modifier: { surge: Boolean(surge), double: Boolean(double) },
+    modifier: modifiers,
     hostId: user.id,
     suddenRound: 0,
     winnerIds: [],
@@ -688,7 +773,7 @@ export function readRoom(user, id) {
 
 function startRoom(room) {
   const table = weights()
-  const modifiers = { surge: room.modifier.surge }
+  const modifiers = normalizeModifiers(room.modifier || {})
   for (const player of Object.values(room.players)) {
     const opening = openOpening(room.format, pullOpts(getUser(player.id), { weights: table, modifiers, persona: 'gallery' }))
     player.cards = opening.cards
@@ -721,12 +806,19 @@ function maybeResolve(room) {
   const scored = players.map((player) => ({ player, score: sum(player.cards.slice(0, player.reveal)) + player.bonus }))
   const top = Math.max(...scored.map((item) => item.score))
   const leaders = scored.filter((item) => item.score === top)
+  const mods = normalizeModifiers(room.modifier || {})
+  if (mods.suddenAlways && !room.forcedSudden) {
+    room.forcedSudden = true
+    room.suddenRound += 1
+    room.phase = 'sudden'
+    for (const player of players) player.cards.push(suddenCard(Math.random, 'gallery', table, mods))
+    return { sudden: true, round: room.suddenRound }
+  }
   if (leaders.length > 1 && room.suddenRound < 3) {
     room.suddenRound += 1
     room.phase = 'sudden'
-    const modifiers = { surge: room.modifier.surge }
     for (const { player } of leaders) {
-      player.cards.push(suddenCard(Math.random, 'gallery', table, modifiers))
+      player.cards.push(suddenCard(Math.random, 'gallery', table, mods))
     }
     return { sudden: true, round: room.suddenRound }
   }
@@ -753,10 +845,7 @@ function payRoom(room) {
     fresh.gems += payout.gems
     const packScore = sum((player.cards || []).slice(0, player.mainLength || 0))
     if (packScore > fresh.best_pack) fresh.best_pack = packScore
-    const absorbed = absorb(fresh, player.cards || [], 'room', {
-      packs: room.format === 'bo3' ? 3 : 1,
-      hobby: room.format === 'hobby' || room.format === 'bo3' ? (room.format === 'bo3' ? 3 : 1) : 0,
-    })
+    const absorbed = absorb(fresh, player.cards || [], 'room', packCounts(room.format))
     saveUser(fresh)
     payouts[player.id] = { result, payout, score, jackpots: absorbed.jackpots, unlocked: absorbed.unlocked }
   }
@@ -848,7 +937,12 @@ export function odds() {
 }
 
 export function labCatalog() {
-  return { presets: SPAWN_PRESETS, subsets: subsetCatalog(), spawnFormats: ['hobby', 'hattrick', 'hattrick-box', 'jackpot', 'wager', 'bo3'] }
+  return {
+    presets: SPAWN_PRESETS,
+    subsets: subsetCatalog(),
+    spawnFormats: ['hobby', 'vault', 'hattrick', 'hattrick-box', 'rookie', 'relic', 'legends', 'mini-case', 'case', 'jackpot', 'wager', 'bo3'],
+    scoringModes: SCORING_MODES,
+  }
 }
 
 export function updateScoring(input) {
@@ -866,9 +960,11 @@ export function savePreset(name, input) {
 }
 
 export function applyPreset(id) {
-  if (id === 'default') {
-    saveWeights(DEFAULT_WEIGHTS)
-    return DEFAULT_WEIGHTS
+  if (id === 'custom') return weights()
+  const builtin = presetWeights(id)
+  if (builtin) {
+    saveWeights(builtin)
+    return builtin
   }
   const preset = getPreset(id)
   if (!preset) fail('Preset not found', 404)
@@ -877,7 +973,15 @@ export function applyPreset(id) {
 }
 
 export function presets() {
-  return [{ id: 'default', name: 'Museum Default', weights: DEFAULT_WEIGHTS }, ...listPresets()]
+  return [
+    ...SCORING_MODES.filter((mode) => mode.id !== 'custom').map((mode) => ({
+      id: mode.id,
+      name: mode.name,
+      builtin: true,
+      weights: presetWeights(mode.id),
+    })),
+    ...listPresets(),
+  ]
 }
 
 export function rescore(user) {
@@ -1031,6 +1135,22 @@ function reaction(persona, your, opp, yours, theirs) {
     if (opp > your) return 'That is a case hit wearing a hobby wrapper.'
     return 'You just paid for the rest of the case.'
   }
+  if (persona === 'prodigy') {
+    if (yours?.rookie || theirs?.rookie) return 'Leave the veterans in the binder. This is a rookie table.'
+    return 'Call me when the RC badge shows up.'
+  }
+  if (persona === 'archivist') {
+    if ((theirs?.swatchCount || 0) > 0 || (yours?.swatchCount || 0) > 0) return 'The fabric is the story. The name is just the label.'
+    return 'I was hoping for a collar, not another base card.'
+  }
+  if (persona === 'vaultkeeper') {
+    if ((theirs?.printRun && theirs.printRun <= 10) || (yours?.printRun && yours.printRun <= 10)) return 'Write the serial down. The vault remembers.'
+    return 'Unnumbered. It can wait on the shelf.'
+  }
+  if (persona === 'auctioneer') {
+    if (opp > your) return 'Going once. That card just found its price.'
+    return 'I would not bid what you just pulled. I would bid more.'
+  }
   if (your > opp + 150) return 'The east wall is yours, for now.'
   if (opp > your + 150) return 'Hang that one. The rest can wait.'
   return 'Still anyone\'s gallery.'
@@ -1055,9 +1175,69 @@ function cuts(packs) {
 }
 
 function chunk(cards, format) {
-  if (format === 'bo3') return [cards.slice(0, 8), cards.slice(8, 16), cards.slice(16)]
-  if (format === 'hattrick') return [cards]
-  return [cards]
+  const size = format === 'showdown' || format === 'hattrick' ? 3 : format === 'bo3' || format === 'mini-war' || format === 'mini-case' || format === 'pyt' || format === 'case' ? 8 : 0
+  if (!size || cards.length <= size) return [cards]
+  const packs = []
+  for (let i = 0; i < cards.length; i += size) packs.push(cards.slice(i, i + size))
+  return packs
+}
+
+function pickClubs(avoid = []) {
+  const all = clubList()
+  const pool = all.filter((club) => !avoid.includes(club))
+  const bag = [...(pool.length ? pool : all)]
+  const count = Math.min(bag.length, 1 + Math.floor(Math.random() * 3))
+  const picked = []
+  while (picked.length < count && bag.length) picked.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0])
+  return picked
+}
+
+export function simPair(user, body = {}) {
+  void user
+  const format = ['hobby', 'hattrick', 'bo3'].includes(body.format) ? body.format : 'hobby'
+  const persona = PERSONAS[body.persona] ? body.persona : 'gallery'
+  const modifiers = normalizeModifiers(body)
+  const table = weights()
+  const you = openOpening(format, { weights: table, modifiers, persona: 'gallery' })
+  const opp = openOpening(format, { weights: table, modifiers, persona })
+  const best = (opening) => [...opening.cards].sort((a, b) => b.score.total - a.score.total)[0]
+  const brief = (card) => card && ({
+    title: card.title,
+    subsetName: card.subsetName,
+    parallel: card.parallel,
+    serial: card.serial,
+    total: card.score.total,
+    printRun: card.printRun,
+    isGrail: card.isGrail,
+    isBook: card.isBook,
+  })
+  return { yourScore: you.score, oppScore: opp.score, yourBest: brief(best(you)), oppBest: brief(best(opp)), persona }
+}
+
+export function awardTournament(user, body = {}) {
+  const format = body.format === 'ko8' ? 'ko8' : 'ko4'
+  const reached = Math.max(0, Math.min(format === 'ko8' ? 3 : 2, Number(body.roundReached) || 0))
+  const champion = Boolean(body.champion)
+  const result = champion ? 'win' : 'loss'
+  finishUser(user, result)
+  const ladder = format === 'ko8' ? [120, 500, 1200, 3200] : [120, 800, 2400]
+  const coins = ladder[reached] || ladder[0]
+  const gems = champion ? (format === 'ko8' ? 18 : 10) : 0
+  user.coins += coins
+  user.gems += gems
+  const id = randomId()
+  insertBattle({
+    id,
+    user_id: user.id,
+    status: 'done',
+    result,
+    your_score: Number(body.score) || 0,
+    opp_score: Number(body.oppScore) || 0,
+    created_at: new Date().toISOString(),
+    payload: { format, oppName: String(body.oppName || 'Bracket').slice(0, 24), persona: 'tournament', phase: 'done', result, roundReached: reached },
+  })
+  saveUser(user)
+  return { result, payout: { coins, gems }, roundReached: reached, user: publicUser(user) }
 }
 
 function sum(cards) {
@@ -1075,18 +1255,20 @@ function roomCode() {
   return code
 }
 
-export function freshOpening(user, format, { surge = false, persona = 'gallery', neutral = false } = {}) {
-  if (!COSTS[format]) fail('Unknown pack')
-  const modifiers = { surge: Boolean(surge) }
-  const opts = neutral
-    ? { weights: weights(), modifiers, persona }
-    : pullOpts(user, { modifiers, persona })
-  return openOpening(format, opts)
+export function freshOpening(user, format, opts = {}) {
+  if (!COSTS[format] || format === 'ko4' || format === 'ko8') fail('Unknown pack')
+  const modifiers = normalizeModifiers(opts)
+  const persona = opts.persona && PERSONAS[opts.persona] ? opts.persona : 'gallery'
+  const openingOpts = opts.neutral
+    ? { weights: weights(), modifiers, clubs: modifiers.clubs, persona }
+    : pullOpts(user, { modifiers, clubs: modifiers.clubs, persona })
+  return openOpening(format, openingOpts)
 }
 
-export function enterDuel(user, format, { double = false } = {}) {
-  if (!['hobby', 'bo3', 'hattrick', 'wager'].includes(format)) fail('That battle format is not on the floor')
-  charge(user, format, { double: Boolean(double) })
+export function enterDuel(user, format, opts = {}) {
+  if (!COSTS[format]) fail('That battle format is not on the floor')
+  const modifiers = normalizeModifiers(opts)
+  charge(user, format, { double: modifiers.double })
   saveUser(user)
   return { user: publicUser(user) }
 }
@@ -1136,14 +1318,41 @@ export function stockFusion(user) {
   return { stocked: cards.length, code: first.code, ...absorbed, user: publicUser(user) }
 }
 
-export function suddenPull(user, { surge = false } = {}) {
+export function suddenPull(user, input = {}) {
   void user
-  return suddenCard(Math.random, 'gallery', weights(), { surge: Boolean(surge) })
+  const opts = typeof input === 'boolean' ? { surge: input } : (input || {})
+  return suddenCard(Math.random, 'gallery', weights(), normalizeModifiers(opts))
 }
 
 function packCounts(format) {
-  const hobby = format === 'hobby' || format === 'bo3' ? (format === 'bo3' ? 3 : 1) : 0
-  return { packs: format === 'bo3' ? 3 : 1, hobby }
+  const boxes = {
+    hobby: 1,
+    wager: 1,
+    hattrick: 1,
+    vault: 1,
+    rookie: 1,
+    relic: 1,
+    legends: 1,
+    jackpot: 1,
+    'hattrick-box': 3,
+    bo3: 3,
+    showdown: 3,
+    'mini-case': 4,
+    'mini-war': 4,
+    pyt: 4,
+    case: 8,
+  }
+  const packs = boxes[format] || 1
+  const hobbyBoxes = {
+    hobby: 1,
+    wager: 1,
+    bo3: 3,
+    'mini-case': 4,
+    'mini-war': 4,
+    pyt: 4,
+    case: 8,
+  }
+  return { packs, hobby: hobbyBoxes[format] || 0 }
 }
 
 export function requireLab(user) {

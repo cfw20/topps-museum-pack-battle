@@ -240,7 +240,7 @@ export function normName(name) {
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .replace(/[øØ]/g, 'o')
-    .replace(/[ϋΰ]/g, 'u')
+    .replace(/[υϋΰ]/g, 'u')
     .replace(/æ/gi, 'ae')
     .replace(/œ/gi, 'oe')
     .toLowerCase()
@@ -250,7 +250,7 @@ export function normName(name) {
 }
 
 export function foldChar(ch) {
-  const base = ch.normalize('NFD').replace(/\p{M}/gu, '').replace(/[øØ]/g, 'O').replace(/[ϋΰ]/g, 'U').toUpperCase()
+  const base = ch.normalize('NFD').replace(/\p{M}/gu, '').replace(/[øØ]/g, 'O').replace(/[υΥϋΰ]/g, 'U').toUpperCase()
   return /[A-Z]/.test(base) ? base : ''
 }
 

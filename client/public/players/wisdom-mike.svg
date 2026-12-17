@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3128"/>
+      <stop offset="0.45" stop-color="#1a1614"/>
+      <stop offset="1" stop-color="#0c0b0d"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="28%" r="55%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="450" fill="url(#bg)"/>
+  <rect width="360" height="450" fill="url(#spot)"/>
+  <ellipse cx="187" cy="168" rx="54" ry="62" fill="#1b140f"/>
+  <path d="M125 214 C 137 250, 237 250, 249 214 L 275 360 L 99 360 Z" fill="#140f0c"/>
+  <path d="M133 292 h108 v78 h-108z" fill="#dc052d"/>
+  <path d="M133 292 h108 v10 h-108z" fill="#ffffff"/>
+  <text x="180" y="424" text-anchor="middle" fill="#f6f0e6" font-family="Georgia, serif" font-size="42" letter-spacing="4">WM</text>
+</svg>
