@@ -1,0 +1,20 @@
+{
+  "name": "topps-museum-pack-battle",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "checklist": "node scripts/build-checklist.mjs",
+    "check": "node scripts/self-check.mjs",
+    "build": "vite build",
+    "start": "node server/index.mjs",
+    "dev": "MUSEUM_DEV=1 node server/index.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.6"
+  }
+}

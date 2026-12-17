@@ -1,0 +1,499 @@
+import checklist from '../data/checklist.json' with { type: 'json' }
+import { SETS, RAW_BASE, entriesFor } from './odds.mjs'
+import { bestTier, normName, profile, shortClub, uniqueLetters } from './players.mjs'
+import { scoreCard } from './scoring.mjs'
+import { randomId } from './id.mjs'
+
+const THEMES = [
+  {
+    name: 'Museum of the 90s',
+    names: ['Roberto Baggio', 'Zinédine Zidane', 'Alessandro Del Piero', 'Dennis Bergkamp', 'Thierry Henry', 'David Beckham', 'Ronaldo', 'Paolo Maldini', 'Michael Owen', 'Clarence Seedorf', 'Ruud Gullit', 'Marco van Basten', 'Romário', 'Hristo Stoichkov', 'Luís Figo', 'Gabriel Batistuta'],
+  },
+  {
+    name: 'Brazilian Elegance',
+    names: ['Ronaldo', 'Ronaldinho', 'Neymar Jr', 'Kaká', 'Romário', 'Cafu'],
+  },
+  {
+    name: 'Tiki-Taka',
+    names: ['Xavi Hernández', 'Andrés Iniesta', 'Sergio Busquets', 'Lionel Messi', 'Pedro'],
+  },
+  {
+    name: 'UCL Champions',
+    names: ['Lionel Messi', 'Cristiano Ronaldo', 'Zinédine Zidane', 'Thierry Henry', 'Steven Gerrard', 'Frank Lampard', 'Paolo Maldini', 'Andrea Pirlo', 'Kylian Mbappé', 'Erling Haaland', 'Lamine Yamal', 'Jude Bellingham'],
+  },
+  {
+    name: 'US Soccer',
+    names: ['David Beckham', 'Sir David Beckham', 'Thierry Henry', 'Frank Lampard', 'Zlatan Ibrahimović', 'Steven Gerrard', 'Kaká', 'Andrea Pirlo', 'Wayne Rooney'],
+  },
+]
+
+const clubIndex = new Map()
+for (const cards of Object.values(checklist.subsets)) {
+  for (const card of cards) {
+    for (const subject of card.subjects) {
+      if (!clubIndex.has(normName(subject.name))) clubIndex.set(normName(subject.name), subject.club)
+    }
+  }
+}
+
+export function walkoutTier(card) {
+  if (card.printRun === 1 || card.isGrail || card.isBook) return 'mythic'
+  if (card.isRoll || card.flags?.collar || card.flags?.patch || card.flags?.laces || card.flags?.nameplate || (card.printRun && card.printRun <= 25)) return 'epic'
+  if (['auto', 'relic', 'auto-relic', 'book'].includes(card.category)) return 'hit'
+  return null
+}
+
+export function rarityOf(card) {
+  if (card.isGrail || card.isBook || card.printRun === 1) return 'grail'
+  if (card.flags?.nameplate || card.flags?.boot || (card.printRun && card.printRun <= 5)) return 'mythic'
+  if (card.printRun && card.printRun <= 10) return 'legendary'
+  if (card.printRun && card.printRun <= 25) return 'epic'
+  if (card.printRun && card.printRun <= 99) return 'rare'
+  if (card.printRun) return 'uncommon'
+  if (card.category === 'base') return 'common'
+  if (['auto', 'relic', 'auto-relic'].includes(card.category)) return 'rare'
+  return 'uncommon'
+}
+
+function personaMult(persona, version) {
+  const serial = version?.serial
+  const chase = serial === 1 || serial === 3
+  const rare = serial != null && serial <= 10
+  const epic = serial != null && serial <= 25
+  const mid = serial != null && serial <= 75
+  if (persona === 'rookie') {
+    if (chase) return 0.2
+    if (rare) return 0.4
+    if (epic) return 0.55
+    if (mid) return 0.75
+    return 1
+  }
+  if (persona === 'highroller') {
+    if (chase) return 2.2
+    if (rare) return 1.8
+    if (epic) return 1.45
+    if (mid) return 1.15
+    return 0.95
+  }
+  if (persona === 'casebreaker') {
+    if (chase) return 3.2
+    if (rare) return 2.3
+    if (epic) return 1.65
+    if (mid) return 1.15
+    return 0.9
+  }
+  return 1
+}
+
+function luck(persona, version, wager) {
+  let mult = personaMult(persona, version)
+  if (wager && version?.serial && version.serial <= 25) mult *= 1.7
+  if (wager && version?.serial === 1) mult *= 1.35
+  return mult
+}
+
+function pickWeighted(entries, rng) {
+  const total = entries.reduce((sum, entry) => sum + entry.weight, 0)
+  if (!entries.length || total <= 0) throw new Error('Empty odds table')
+  let roll = rng() * total
+  for (const entry of entries) {
+    roll -= entry.weight
+    if (roll <= 0) return entry
+  }
+  return entries[entries.length - 1]
+}
+
+function stamp(rng, serial) {
+  if (serial == null) return null
+  const n = 1 + Math.floor(rng() * serial)
+  if (serial === 1) return '1/1'
+  return `${String(n).padStart(String(serial).length, '0')}/${serial}`
+}
+
+function titleOf(subjects, subsetName, signatureCount) {
+  if (signatureCount >= 10) return subsetName
+  if (subjects.length === 1) return subjects[0].name
+  return subjects.map((subject) => subject.name.split(' ').slice(-1)[0]).join(' / ')
+}
+
+function clueFor(card) {
+  if (card.signatureCount >= 10) return 'Ten signatures in one book'
+  if (card.isBook) return 'A bound museum book'
+  if (card.signatureCount === 3) return 'Three signatures'
+  if (card.signatureCount === 2) return 'Two signatures'
+  const subject = card.subjects[0]
+  const role = subject.position === 'Player' ? 'Squad player' : subject.position
+  return `${role} · ${shortClub(subject.club)}`
+}
+
+function decorateSubjects(subjects, rookieSet) {
+  return subjects.map((subject) => {
+    const info = profile(subject.name)
+    const rookie = Boolean(subject.rookie || rookieSet || info.tier === 'rookie')
+    return {
+      name: subject.name,
+      club: subject.club,
+      position: info.position,
+      tier: info.tier,
+      rookie,
+    }
+  })
+}
+
+function findCard(subsetKey, spec, rng) {
+  const cards = checklist.subsets[subsetKey]
+  if (!cards?.length) throw new Error(`Missing subset ${subsetKey}`)
+  let pool = cards
+  if (spec?.code) pool = cards.filter((card) => card.code === spec.code)
+  if (spec?.player) {
+    const needle = normName(spec.player)
+    const matched = pool.filter((card) => card.subjects.some((subject) => normName(subject.name).includes(needle)))
+    if (matched.length) pool = matched
+  }
+  return pool[Math.floor(rng() * pool.length)]
+}
+
+export function makeCard(subsetKey, version, rng, spec = {}) {
+  const subset = SETS[subsetKey]
+  const picked = findCard(subsetKey, spec, rng)
+  const subjects = decorateSubjects(picked.subjects, subset.flags.includes('rookieSet'))
+  const signatureCount = subset.signatures === 'subjects' ? subjects.length : subset.signatures || 0
+  const swatchCount = subset.swatches === 'subjects' ? subjects.length : subset.swatches || 0
+  const flags = Object.fromEntries(subset.flags.map((flag) => [flag, true]))
+  const card = {
+    uid: randomId(),
+    subsetKey,
+    subsetName: subset.name,
+    code: picked.code,
+    category: subset.category === 'base' && version?.serial ? 'parallel' : subset.category,
+    slot: subset.slot === 'parallel' ? (version?.serial ? 'parallel' : 'base') : subset.slot,
+    presentation: subset.presentation,
+    parallel: version?.name || 'Base',
+    parallelId: version?.id || 'base',
+    printRun: version?.serial ?? null,
+    serial: stamp(rng, version?.serial ?? null),
+    subjects,
+    title: '',
+    playerTier: bestTier(subjects.map((subject) => subject.name)),
+    rookie: subjects.some((subject) => subject.rookie),
+    signatureCount,
+    swatchCount,
+    flags,
+    isBook: Boolean(flags.book),
+    isGrail: Boolean(flags.grail),
+    isRoll: Boolean(flags.roll),
+    letter: null,
+    theme: spec.theme || null,
+  }
+  card.title = titleOf(subjects, subset.name, signatureCount)
+  if (flags.nameplate) {
+    const letters = uniqueLetters(subjects[0].name)
+    const owned = new Set((spec.ownedByPlayer && spec.ownedByPlayer[normName(subjects[0].name)]) || spec.ownedLetters || [])
+    const missing = letters.filter((letter) => !owned.has(letter))
+    const pool = missing.length ? missing : letters
+    card.letter = pool[Math.floor(rng() * pool.length)]
+  }
+  card.clue = clueFor(card)
+  card.walkout = walkoutTier(card)
+  card.rarity = rarityOf(card)
+  return card
+}
+
+function scoreAll(cards, weights, modifiers) {
+  for (const card of cards) card.score = scoreCard(card, weights, modifiers)
+  return cards
+}
+
+function drama(card) {
+  let value = 0
+  if (card.slot === 'base') value = 0
+  else if (card.slot === 'parallel') value = 20
+  else if (card.slot === 'relic') value = 40
+  else if (card.slot === 'insert') value = 55
+  else if (card.slot === 'auto') value = 70
+  else value = 85
+  if (card.printRun && card.printRun <= 25) value += 8
+  if (card.printRun === 1 || card.isGrail || card.isBook) value += 20
+  value += (card.score?.total || 0) / 100000
+  return value
+}
+
+function orderCards(cards) {
+  return cards.sort((a, b) => drama(a) - drama(b))
+}
+
+function rollParallels(rng, persona, wager) {
+  const entries = entriesFor('parallel', 'hobby').map((entry) => ({
+    ...entry,
+    weight: entry.weight * luck(persona, entry.version, wager),
+  }))
+  const hits = []
+  for (const entry of entries) {
+    const chance = Math.min(0.92, entry.weight)
+    if (rng() < chance) hits.push(entry.version)
+  }
+  if (!hits.length) hits.push(pickWeighted(entries, rng).version)
+  hits.sort((a, b) => a.serial - b.serial)
+  return hits.slice(0, 2)
+}
+
+function rollInsert(rng, persona, wager) {
+  const entries = entriesFor('insert', 'hobby').map((entry) => ({
+    ...entry,
+    weight: entry.weight * luck(persona, entry.version, wager),
+  }))
+  const hits = entries.filter((entry) => rng() < Math.min(0.85, entry.weight))
+  if (!hits.length) return null
+  hits.sort((a, b) => (a.version.serial ?? 5000) - (b.version.serial ?? 5000))
+  return hits[0]
+}
+
+function rollSlot(slot, format, rng, persona, wager) {
+  const entries = entriesFor(slot, format).map((entry) => ({
+    ...entry,
+    weight: entry.weight * luck(persona, entry.version, wager),
+  }))
+  return pickWeighted(entries, rng)
+}
+
+function buildHobby(rng, persona, opts) {
+  const jackpotChance = opts.forceJackpot ? 1 : ((opts.wager ? 1 / 40 : 1 / 400) * (persona === 'casebreaker' ? 2.5 : 1))
+  if (!opts.noJackpot && rng() < jackpotChance) return { cards: buildJackpot(rng, opts), jackpot: true }
+  const cards = []
+  for (const version of rollParallels(rng, persona, opts.wager)) cards.push(makeCard('base', version, rng, opts))
+  const insert = rollInsert(rng, persona, opts.wager)
+  if (insert) cards.push(makeCard(insert.subset, insert.version, rng, opts))
+  for (const slot of ['auto', 'relic', 'auto-relic']) {
+    const hit = rollSlot(slot, 'hobby', rng, persona, opts.wager)
+    cards.push(makeCard(hit.subset, hit.version, rng, opts))
+  }
+  const baseCount = Math.max(0, 8 - cards.length)
+  for (let i = 0; i < baseCount; i++) cards.push(makeCard('base', RAW_BASE, rng, opts))
+  return { cards, jackpot: false }
+}
+
+function buildHatTrick(rng, persona, opts) {
+  const cards = ['auto', 'relic', 'auto-relic'].map((slot) => {
+    const hit = rollSlot(slot, 'hattrick', rng, persona, opts.wager)
+    return makeCard(hit.subset, hit.version, rng, opts)
+  })
+  return cards
+}
+
+function knownName(name) {
+  const key = normName(name)
+  if (clubIndex.has(key)) return name
+  return null
+}
+
+function buildJackpot(rng, opts) {
+  const theme = THEMES[Math.floor(rng() * THEMES.length)]
+  const pool = []
+  const seen = new Set()
+  for (const name of theme.names) {
+    const real = knownName(name)
+    if (!real) continue
+    const key = normName(real)
+    if (seen.has(key)) continue
+    seen.add(key)
+    pool.push(real)
+  }
+  if (pool.length < 8) {
+    for (const [key, club] of clubIndex) {
+      if (pool.length >= 12) break
+      const info = profile(key)
+      if (!['legend', 'superstar'].includes(info.tier)) continue
+      if (seen.has(key)) continue
+      seen.add(key)
+      pool.push(info.name)
+      void club
+    }
+  }
+  const picked = []
+  const bag = [...pool]
+  while (picked.length < 8 && bag.length) {
+    const index = Math.floor(rng() * bag.length)
+    picked.push(bag.splice(index, 1)[0])
+  }
+  while (picked.length < 8) picked.push(picked[picked.length % Math.max(1, pool.length)] || 'Lionel Messi')
+  const cards = picked.map((name, index) => {
+    const emerald = index === 7
+    const version = emerald
+      ? { id: 'emerald', name: 'Emerald', serial: 1 }
+      : { id: 'gold7', name: 'Museum Gold', serial: 7 }
+    const club = clubIndex.get(normName(name)) || 'Europe'
+    const info = profile(name)
+    const card = {
+      uid: randomId(),
+      subsetKey: 'museum-gold',
+      subsetName: 'Museum Gold Autographs',
+      code: `MG-${index + 1}`,
+      category: 'auto',
+      slot: 'jackpot',
+      presentation: 'jackpot',
+      parallel: version.name,
+      parallelId: version.id,
+      printRun: version.serial,
+      serial: stamp(rng, version.serial),
+      subjects: [{ name, club, position: info.position, tier: info.tier, rookie: info.tier === 'rookie' }],
+      playerTier: info.tier,
+      rookie: info.tier === 'rookie',
+      signatureCount: 1,
+      swatchCount: 0,
+      flags: { museumGold: true },
+      isBook: false,
+      isGrail: false,
+      isRoll: false,
+      letter: null,
+      theme: theme.name,
+    }
+    card.title = name
+    card.clue = `${info.position} · ${shortClub(club)}`
+    card.walkout = walkoutTier(card)
+    card.rarity = rarityOf(card)
+    return card
+  })
+  return cards
+}
+
+function finalize(format, packs, weights, modifiers, extra = {}) {
+  const flat = []
+  for (const pack of packs) {
+    scoreAll(pack, weights, modifiers)
+    orderCards(pack)
+    flat.push(...pack)
+  }
+  return {
+    id: randomId(),
+    format,
+    packs,
+    cards: flat,
+    score: flat.reduce((sum, card) => sum + card.score.total, 0),
+    jackpot: Boolean(extra.jackpot),
+    theme: extra.theme || packs.flat().find((card) => card.theme)?.theme || null,
+  }
+}
+
+export function openOpening(format, opts = {}) {
+  const rng = opts.rng || Math.random
+  const persona = opts.persona || 'gallery'
+  const weights = opts.weights
+  const modifiers = opts.modifiers || {}
+  const spec = { player: opts.player, code: opts.code, ownedLetters: opts.ownedLetters, ownedByPlayer: opts.ownedByPlayer }
+  if (format === 'hattrick-box') {
+    const packs = [0, 1, 2].map(() => buildHatTrick(rng, persona, { ...opts, ...spec }))
+    return finalize('hattrick-box', packs, weights, modifiers)
+  }
+  if (format === 'bo3') {
+    const packs = [0, 1, 2].map(() => buildHobby(rng, persona, { ...opts, ...spec }).cards)
+    const jackpot = packs.some((pack) => pack.some((card) => card.slot === 'jackpot'))
+    return finalize('bo3', packs, weights, modifiers, { jackpot })
+  }
+  if (format === 'hattrick') {
+    return finalize('hattrick', [buildHatTrick(rng, persona, { ...opts, ...spec })], weights, modifiers)
+  }
+  if (format === 'jackpot') {
+    const cards = buildJackpot(rng, spec)
+    return finalize('jackpot', [cards], weights, modifiers, { jackpot: true, theme: cards[0]?.theme })
+  }
+  const hobbyOpts = { ...opts, ...spec, wager: format === 'wager' || opts.wager, forceJackpot: format === 'jackpot' }
+  const built = buildHobby(rng, persona, hobbyOpts)
+  return finalize(format === 'wager' ? 'wager' : 'hobby', [built.cards], weights, modifiers, {
+    jackpot: built.jackpot,
+    theme: built.cards.find((card) => card.theme)?.theme,
+  })
+}
+
+export function spawnOpening(spec, opts = {}) {
+  const rng = opts.rng || Math.random
+  if (spec.pack) return openOpening(spec.pack, { ...opts, forceJackpot: spec.pack === 'jackpot', noJackpot: spec.pack !== 'jackpot' && spec.pack !== 'wager' })
+  const subset = SETS[spec.subset]
+  if (!subset) throw new Error('Unknown subset')
+  const version = subset.versions.find((item) => item.id === spec.version) || subset.versions[0]
+  const card = makeCard(spec.subset, version, rng, { ...spec, ownedByPlayer: opts.ownedByPlayer })
+  return finalize('spawn', [[card]], opts.weights, opts.modifiers || {})
+}
+
+export function suddenCard(rng, persona, weights, modifiers) {
+  const pool = [
+    ...entriesFor('auto', 'hobby'),
+    ...entriesFor('relic', 'hobby'),
+    ...entriesFor('auto-relic', 'hobby'),
+    ...entriesFor('parallel', 'hobby'),
+  ].map((entry) => ({ ...entry, weight: entry.weight * luck(persona, entry.version, true) * (entry.version.serial && entry.version.serial <= 25 ? 1.8 : 1) }))
+  const hit = pickWeighted(pool, rng)
+  const card = makeCard(hit.subset, hit.version, rng)
+  card.score = scoreCard(card, weights, modifiers)
+  card.sudden = true
+  return card
+}
+
+export function fusionParallel(rng, weights) {
+  const entries = entriesFor('parallel', 'hobby')
+  const version = pickWeighted(entries, rng).version
+  const card = makeCard('base', version, rng)
+  card.score = scoreCard(card, weights, {})
+  card.fused = true
+  return card
+}
+
+export const SPAWN_PRESETS = [
+  { id: 'emerald-base', label: 'Base Emerald 1/1', subset: 'base', version: 'emerald' },
+  { id: 'grail', label: 'The Grail — Zlatan', subset: 'grail', version: 'grail' },
+  { id: 'script-book', label: 'Supreme Script 10-Auto Book', subset: 'supreme-script', version: 'base' },
+  { id: 'script-emerald', label: 'Supreme Script Book Emerald', subset: 'supreme-script', version: 'emerald' },
+  { id: 'script-relic', label: 'Supreme Script Relic Book', subset: 'supreme-script-relic', version: 'emerald' },
+  { id: 'materials', label: 'Supreme Materials Book Emerald', subset: 'supreme-materials', version: 'emerald' },
+  { id: 'kit', label: 'Kit Construction Book', subset: 'kit-book', version: 'base' },
+  { id: 'collar', label: 'Curated Collar 1/1', subset: 'curated-collar', version: 'base' },
+  { id: 'collar-auto', label: 'Collar Autograph 1/1', subset: 'collar-auto', version: 'base' },
+  { id: 'laces', label: 'Messi Legacy Laces 1/1', subset: 'legacy-laces', version: 'base', code: 'LL-LM' },
+  { id: 'foundation', label: 'UEFA Foundation Patch', subset: 'foundation', version: 'base' },
+  { id: 'patch', label: 'Framed Autograph Patch', subset: 'framed-patch', version: 'base' },
+  { id: 'honor', label: 'Roll of Honor Emerald', subset: 'roll', version: 'emerald' },
+  { id: 'marks', label: 'Marks of Excellence Black 1/1', subset: 'marks', version: 'black' },
+  { id: 'triple', label: 'Hat-Trick Triple Auto', subset: 'triple-auto', version: 'base' },
+  { id: 'nameplate', label: 'Nameplate letter', subset: 'nameplate', version: 'base' },
+  { id: 'hobby', label: 'Hobby Box', pack: 'hobby' },
+  { id: 'hattrick', label: 'Hat-Trick Pack', pack: 'hattrick' },
+  { id: 'hattrick-box', label: 'Hat-Trick Box', pack: 'hattrick-box' },
+  { id: 'jackpot', label: 'Museum Gold Jackpot', pack: 'jackpot' },
+]
+
+export function subsetCatalog() {
+  return Object.entries(SETS).map(([key, subset]) => ({
+    key,
+    name: subset.name,
+    category: subset.category,
+    count: checklist.subsets[key]?.length || 0,
+    versions: subset.versions.map((version) => ({ id: version.id, name: version.name, serial: version.serial })),
+  }))
+}
+
+export function checklistNames() {
+  const names = new Set()
+  for (const cards of Object.values(checklist.subsets)) {
+    for (const card of cards) for (const subject of card.subjects) names.add(subject.name)
+  }
+  return [...names]
+}
+
+export function nameplatePlayers() {
+  return (checklist.subsets.nameplate || []).map((card) => ({
+    code: card.code,
+    name: card.subjects[0].name,
+    club: card.subjects[0].club,
+    letters: uniqueLetters(card.subjects[0].name),
+  }))
+}
+
+export function makeForPlayer(subsetKey, versionId, player, rng, weights) {
+  const cards = checklist.subsets[subsetKey] || []
+  const needle = normName(player)
+  if (!cards.some((card) => card.subjects.some((subject) => normName(subject.name).includes(needle)))) return null
+  const subset = SETS[subsetKey]
+  const version = subset.versions.find((item) => item.id === versionId) || subset.versions[0]
+  const card = makeCard(subsetKey, version, rng, { player })
+  card.score = scoreCard(card, weights, {})
+  return card
+}
