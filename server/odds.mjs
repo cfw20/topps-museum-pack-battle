@@ -354,13 +354,13 @@ export function oddsReport() {
   return {
     product: '2025-26 Topps Museum Collection UEFA Club Competitions',
     structure: {
-      hobby: '8 cards: exactly 4 unnumbered base cards, exactly 1 numbered base parallel, 1 autograph, 1 relic, and 1 autograph relic. A Roll of Honor or The Grail (about 1 box in 10) replaces one plain base, leaving 3 base cards. A hobby box never contains a second numbered base parallel. Museum Gold can still upgrade a whole box.',
+      hobby: '8 cards with exactly 4 numbered cards: 4 unnumbered base cards, 1 numbered base parallel, and 3 serial-numbered hits (autograph, relic, autograph relic). An unnumbered base hit is upgraded to a numbered parallel of that same subset. Roll of Honor or The Grail (about 1 box in 10) replaces one plain base and is unnumbered in the hobby box, so the box still has exactly 4 numbered cards. Hat-Trick packs and the Museum Gold Jackpot are not normal hobby boxes and can carry more serials.',
       hattrick: '3 cards: 1 autograph, 1 relic, 1 autograph relic. Marbleized Autographs, Triple Autographs, and Hat-Trick Autograph Relics are exclusive to this format.',
       vault: 'Single Vault Pack, 4 cards: 2 base cards (one of them is sometimes the numbered parallel), 1 autograph, and 1 relic.',
       rookie: 'Rookie Spotlight, 6 cards: rookie base cards, a rookie numbered parallel, a Museum Rookie Autograph, a Museum Rookie Relic, and a Museum Rookie Autograph Relic.',
       relic: 'Relic Hunter, 6 cards: 1 base, 1 numbered parallel, 2 relics, 1 guaranteed special relic (nameplate, boot, collar, laces, foundation patch, or framed patch), and 1 autograph relic.',
       legends: 'Legends Vault, 5 cards: a Roll of Honor, a Legendary Ink autograph, a legend relic, a legend numbered parallel, and a legend autograph.',
-      'mini-case': '4 Hobby Boxes. Each box keeps the hobby recipe: 4 plain base, 1 numbered base, 3 hits.',
+      'mini-case': '4 Hobby Boxes. Each box keeps the hobby recipe: exactly 4 numbered cards (1 numbered base parallel and 3 numbered hits).',
       case: 'Full case break, 8 Hobby Boxes, with a case-hit tracker on the summary.',
       pyt: 'Pick-Your-Club break of 4 Hobby Boxes. Cards from your 1–3 clubs score ×2.',
       jackpot: 'Museum Gold Jackpot Box: 7 autographs numbered /7 and one Emerald 1/1. Natural hobby odds are 1:400. High-Roller wagers are 1:40. The store can force one in sandbox mode.',

@@ -1,0 +1,801 @@
+{
+  "counts": {
+    "players": 230,
+    "verifiedReal": 25,
+    "wikidata": 17,
+    "commons": 8,
+    "unavailable": 205
+  },
+  "players": {
+    "ousmane dembele": {
+      "file": "ousmane-dembele.png",
+      "kind": "wikidata",
+      "credit": "Vectorization: Bastruk",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_Signature.svg"
+    },
+    "konstantinos karetsas": {
+      "kind": "unavailable"
+    },
+    "desire doue": {
+      "kind": "unavailable"
+    },
+    "virgil van dijk": {
+      "kind": "unavailable"
+    },
+    "zinedine zidane": {
+      "kind": "unavailable"
+    },
+    "quentin ndjantou": {
+      "kind": "unavailable"
+    },
+    "bukayo saka": {
+      "kind": "unavailable"
+    },
+    "martin odegaard": {
+      "kind": "unavailable"
+    },
+    "erling haaland": {
+      "file": "erling-haaland.png",
+      "kind": "commons",
+      "credit": "Erling Braut Haaland",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_Signature.svg"
+    },
+    "lionel messi": {
+      "file": "lionel-messi.png",
+      "kind": "wikidata",
+      "credit": "Lionel Messi, extracto de su firma",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Firma_de_Lionel_Messi.svg"
+    },
+    "neymar jr": {
+      "file": "neymar-jr.png",
+      "kind": "wikidata",
+      "credit": "Cookieman1.1.1",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Neymar_da_Silva_Santos_J%C3%BAnior_signature.svg"
+    },
+    "karim adeyemi": {
+      "kind": "unavailable"
+    },
+    "joaquin panichelli": {
+      "kind": "unavailable"
+    },
+    "thierry henry": {
+      "file": "thierry-henry.png",
+      "kind": "commons",
+      "credit": "Thierry Henry",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Thierry_Henry_sig.svg"
+    },
+    "enzo fernandez": {
+      "kind": "unavailable"
+    },
+    "axel tape": {
+      "kind": "unavailable"
+    },
+    "kevin de bruyne": {
+      "kind": "unavailable"
+    },
+    "ronaldo": {
+      "file": "ronaldo.png",
+      "kind": "commons",
+      "credit": "Brgesto",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ronaldo_signature.png"
+    },
+    "lamine yamal": {
+      "file": "lamine-yamal.png",
+      "kind": "wikidata",
+      "credit": "Lamine Yamal",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_(Signature).svg"
+    },
+    "cole palmer": {
+      "kind": "unavailable"
+    },
+    "mathis amougou": {
+      "kind": "unavailable"
+    },
+    "kylian mbappe": {
+      "file": "kylian-mbappe.png",
+      "kind": "wikidata",
+      "credit": "Kylian Mbappé",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_sig.svg"
+    },
+    "diego maradona": {
+      "file": "diego-maradona.png",
+      "kind": "wikidata",
+      "credit": "Diego Maradona",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Maradona_firma.svg"
+    },
+    "lautaro martinez": {
+      "kind": "unavailable"
+    },
+    "victor froholdt": {
+      "kind": "unavailable"
+    },
+    "marcus thuram": {
+      "kind": "unavailable"
+    },
+    "alessandro del piero": {
+      "kind": "unavailable"
+    },
+    "rio ngumoha": {
+      "kind": "unavailable"
+    },
+    "jonathan david": {
+      "kind": "unavailable"
+    },
+    "franco mastantuono": {
+      "file": "franco-mastantuono.png",
+      "kind": "wikidata",
+      "credit": "Crispybeatle",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Franco_Mastantuono's_Signature.svg"
+    },
+    "kenan yildiz": {
+      "kind": "unavailable"
+    },
+    "gareth bale": {
+      "kind": "unavailable"
+    },
+    "malik tillman": {
+      "kind": "unavailable"
+    },
+    "khvicha kvaratskhelia": {
+      "file": "khvicha-kvaratskhelia.png",
+      "kind": "wikidata",
+      "credit": "https://www.mymarket.ge/en/search/?Keyword=ხვიჩა+კვარაცხელიას+ორიგინალური+ავტოგრაფი",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Khvicha_khelrtva.svg"
+    },
+    "lennart karl": {
+      "kind": "unavailable"
+    },
+    "fernando torres": {
+      "kind": "unavailable"
+    },
+    "luis diaz": {
+      "file": "luis-diaz.png",
+      "kind": "commons",
+      "credit": "Luis Díaz",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Luis_D%C3%ADaz_signature.svg"
+    },
+    "abdoul ouattara": {
+      "kind": "unavailable"
+    },
+    "joao pedro": {
+      "kind": "unavailable"
+    },
+    "alexander isak": {
+      "kind": "unavailable"
+    },
+    "declan rice": {
+      "kind": "unavailable"
+    },
+    "jamal musiala": {
+      "kind": "unavailable"
+    },
+    "hugo ekitike": {
+      "kind": "unavailable"
+    },
+    "roberto baggio": {
+      "kind": "unavailable"
+    },
+    "maghnes akliouche": {
+      "kind": "unavailable"
+    },
+    "harry kane": {
+      "kind": "unavailable"
+    },
+    "phil foden": {
+      "kind": "unavailable"
+    },
+    "zlatan ibrahimovic": {
+      "kind": "unavailable"
+    },
+    "robert lewandowski": {
+      "file": "robert-lewandowski.png",
+      "kind": "wikidata",
+      "credit": "Vectorization: Bastruk",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_Signature.svg"
+    },
+    "ronaldinho": {
+      "file": "ronaldinho.png",
+      "kind": "wikidata",
+      "credit": "Ronaldinho",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ronaldinho_Signature.png"
+    },
+    "takumi minamino": {
+      "kind": "unavailable"
+    },
+    "michael olise": {
+      "file": "michael-olise.png",
+      "kind": "wikidata",
+      "credit": "Michael Olise",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Olise_Signature.svg"
+    },
+    "julian alvarez": {
+      "kind": "unavailable"
+    },
+    "shumaira mheuka": {
+      "kind": "unavailable"
+    },
+    "eberechi eze": {
+      "kind": "unavailable"
+    },
+    "max dowman": {
+      "kind": "unavailable"
+    },
+    "serhou guirassy": {
+      "kind": "unavailable"
+    },
+    "aaron bouwman": {
+      "kind": "unavailable"
+    },
+    "xavi simons": {
+      "kind": "unavailable"
+    },
+    "micky van de ven": {
+      "kind": "unavailable"
+    },
+    "frank lampard": {
+      "kind": "unavailable"
+    },
+    "david beckham": {
+      "kind": "unavailable"
+    },
+    "antoine semenyo": {
+      "kind": "unavailable"
+    },
+    "deco": {
+      "kind": "unavailable"
+    },
+    "quim junyent": {
+      "kind": "unavailable"
+    },
+    "trent alexander arnold": {
+      "kind": "unavailable"
+    },
+    "antoine griezmann": {
+      "kind": "unavailable"
+    },
+    "emmanuel emegha": {
+      "kind": "unavailable"
+    },
+    "joshua kimmich": {
+      "kind": "unavailable"
+    },
+    "jarne steuckers": {
+      "kind": "unavailable"
+    },
+    "tijjani reijnders": {
+      "kind": "unavailable"
+    },
+    "noah adedeji sternberg": {
+      "kind": "unavailable"
+    },
+    "vini jr": {
+      "file": "vini-jr.png",
+      "kind": "wikidata",
+      "credit": "Vinícius José Paixão de Oliveira Júnior",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_JR_Signature.svg"
+    },
+    "jobe bellingham": {
+      "kind": "unavailable"
+    },
+    "vitinha": {
+      "kind": "unavailable"
+    },
+    "jude bellingham": {
+      "kind": "unavailable"
+    },
+    "estevao willian": {
+      "kind": "unavailable"
+    },
+    "sean steur": {
+      "kind": "unavailable"
+    },
+    "christian kofane": {
+      "kind": "unavailable"
+    },
+    "don angelo konadu": {
+      "kind": "unavailable"
+    },
+    "bradley barcola": {
+      "kind": "unavailable"
+    },
+    "guille fernandez": {
+      "kind": "unavailable"
+    },
+    "franck ribery": {
+      "kind": "unavailable"
+    },
+    "viktor gyokeres": {
+      "kind": "unavailable"
+    },
+    "omar marmoush": {
+      "kind": "unavailable"
+    },
+    "florian wirtz": {
+      "kind": "unavailable"
+    },
+    "joao neves": {
+      "kind": "unavailable"
+    },
+    "lucas michal": {
+      "kind": "unavailable"
+    },
+    "samu aghehowa": {
+      "kind": "unavailable"
+    },
+    "scott mctominay": {
+      "kind": "unavailable"
+    },
+    "raphinha": {
+      "kind": "unavailable"
+    },
+    "reigan heskey": {
+      "kind": "unavailable"
+    },
+    "mohammed kudus": {
+      "kind": "unavailable"
+    },
+    "pio esposito": {
+      "kind": "unavailable"
+    },
+    "robin mirisola": {
+      "kind": "unavailable"
+    },
+    "wisdom mike": {
+      "kind": "unavailable"
+    },
+    "nicolo barella": {
+      "kind": "unavailable"
+    },
+    "alejandro garnacho": {
+      "kind": "unavailable"
+    },
+    "mohamed salah": {
+      "kind": "unavailable"
+    },
+    "william saliba": {
+      "kind": "unavailable"
+    },
+    "arda guler": {
+      "kind": "unavailable"
+    },
+    "adam wharton": {
+      "kind": "unavailable"
+    },
+    "bruno guimaraes": {
+      "kind": "unavailable"
+    },
+    "brennan johnson": {
+      "kind": "unavailable"
+    },
+    "bernardo silva": {
+      "kind": "unavailable"
+    },
+    "dusan vlahovic": {
+      "kind": "unavailable"
+    },
+    "eduardo camavinga": {
+      "kind": "unavailable"
+    },
+    "emiliano martinez": {
+      "kind": "unavailable"
+    },
+    "ferran torres": {
+      "kind": "unavailable"
+    },
+    "federico valverde": {
+      "kind": "unavailable"
+    },
+    "gavi": {
+      "kind": "unavailable"
+    },
+    "gabriel martinelli": {
+      "kind": "unavailable"
+    },
+    "anthony gordon": {
+      "kind": "unavailable"
+    },
+    "jeremy doku": {
+      "kind": "unavailable"
+    },
+    "jeremie frimpong": {
+      "kind": "unavailable"
+    },
+    "morgan rogers": {
+      "kind": "unavailable"
+    },
+    "nico williams": {
+      "kind": "unavailable"
+    },
+    "ollie watkins": {
+      "kind": "unavailable"
+    },
+    "rasmus hojlund": {
+      "kind": "unavailable"
+    },
+    "rodrygo": {
+      "kind": "unavailable"
+    },
+    "reggie walsh": {
+      "kind": "unavailable"
+    },
+    "sandro tonali": {
+      "kind": "unavailable"
+    },
+    "savinho": {
+      "kind": "unavailable"
+    },
+    "trent kone doherty": {
+      "kind": "unavailable"
+    },
+    "nick woltemade": {
+      "kind": "unavailable"
+    },
+    "sergio aguero": {
+      "file": "sergio-aguero.png",
+      "kind": "wikidata",
+      "credit": "DonAnonimo512",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Kun_Aguero_signature.svg"
+    },
+    "giorgio chiellini": {
+      "kind": "unavailable"
+    },
+    "gianluigi buffon": {
+      "kind": "unavailable"
+    },
+    "gennaro gattuso": {
+      "kind": "unavailable"
+    },
+    "paolo maldini": {
+      "kind": "unavailable"
+    },
+    "kaka": {
+      "file": "kaka.png",
+      "kind": "wikidata",
+      "credit": "Ricardo Kaká",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ricardo_Kak%C3%A1_Signature.svg"
+    },
+    "andrea pirlo": {
+      "kind": "unavailable"
+    },
+    "franco baresi": {
+      "kind": "unavailable"
+    },
+    "hristo stoichkov": {
+      "kind": "unavailable"
+    },
+    "romario": {
+      "kind": "unavailable"
+    },
+    "philipp lahm": {
+      "kind": "unavailable"
+    },
+    "bastian schweinsteiger": {
+      "file": "bastian-schweinsteiger.png",
+      "kind": "wikidata",
+      "credit": "kaʁstn / Cat",
+      "license": "CC BY-SA 3.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Bastian_Schweinsteiger_Autogramm.svg"
+    },
+    "xabi alonso": {
+      "kind": "unavailable"
+    },
+    "steven gerrard": {
+      "kind": "unavailable"
+    },
+    "jamie carragher": {
+      "kind": "unavailable"
+    },
+    "marco van basten": {
+      "kind": "unavailable"
+    },
+    "francesco totti": {
+      "kind": "unavailable"
+    },
+    "toni kroos": {
+      "file": "toni-kroos.png",
+      "kind": "wikidata",
+      "credit": "Birkho",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Unterschrift_Toni_Kross_(Autogramm)_deutscher_Fu%C3%9Fballspieler.png"
+    },
+    "luis suarez": {
+      "file": "luis-suarez.png",
+      "kind": "commons",
+      "credit": "BugsMeanee",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Luis_Suarez_Signature.svg"
+    },
+    "gary neville": {
+      "kind": "unavailable"
+    },
+    "ryan giggs": {
+      "kind": "unavailable"
+    },
+    "paul scholes": {
+      "kind": "unavailable"
+    },
+    "luis figo": {
+      "kind": "unavailable"
+    },
+    "xavi hernandez": {
+      "kind": "unavailable"
+    },
+    "andres iniesta": {
+      "kind": "unavailable"
+    },
+    "sergio busquets": {
+      "kind": "unavailable"
+    },
+    "marcel desailly": {
+      "kind": "unavailable"
+    },
+    "didier drogba": {
+      "kind": "unavailable"
+    },
+    "kenny dalglish": {
+      "kind": "unavailable"
+    },
+    "ruud gullit": {
+      "kind": "unavailable"
+    },
+    "wayne rooney": {
+      "file": "wayne-rooney.png",
+      "kind": "commons",
+      "credit": "Vectorization: Bastruk",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Wayne_Rooney_Signature.svg"
+    },
+    "cafu": {
+      "kind": "unavailable"
+    },
+    "andriy shevchenko": {
+      "file": "andriy-shevchenko.png",
+      "kind": "commons",
+      "credit": "Taras Shevchenko",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Shevchenko_signature.svg"
+    },
+    "christian vieri": {
+      "kind": "unavailable"
+    },
+    "fernando morientes": {
+      "kind": "unavailable"
+    },
+    "kang in lee": {
+      "kind": "unavailable"
+    },
+    "nicky butt": {
+      "kind": "unavailable"
+    },
+    "marco reus": {
+      "kind": "unavailable"
+    },
+    "raul": {
+      "kind": "unavailable"
+    },
+    "samuel eto o": {
+      "kind": "unavailable"
+    },
+    "dennis bergkamp": {
+      "kind": "unavailable"
+    },
+    "karim benzema": {
+      "kind": "unavailable"
+    },
+    "pavel nedved": {
+      "kind": "unavailable"
+    },
+    "harrison murray campbell": {
+      "kind": "unavailable"
+    },
+    "pablo garcia": {
+      "kind": "unavailable"
+    },
+    "gianfranco zola": {
+      "file": "gianfranco-zola.png",
+      "kind": "commons",
+      "credit": "Notwist",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Zola_signature.svg"
+    },
+    "michael owen": {
+      "kind": "unavailable"
+    },
+    "roy keane": {
+      "kind": "unavailable"
+    },
+    "rudi voller": {
+      "kind": "unavailable"
+    },
+    "shinji kagawa": {
+      "kind": "unavailable"
+    },
+    "thomas muller": {
+      "kind": "unavailable"
+    },
+    "robin van persie": {
+      "kind": "unavailable"
+    },
+    "pierre emerick aubameyang": {
+      "kind": "unavailable"
+    },
+    "reece james": {
+      "kind": "unavailable"
+    },
+    "cody gakpo": {
+      "kind": "unavailable"
+    },
+    "clarence seedorf": {
+      "kind": "unavailable"
+    },
+    "emile heskey": {
+      "kind": "unavailable"
+    },
+    "hakan calhanoglu": {
+      "kind": "unavailable"
+    },
+    "paul gascoigne": {
+      "file": "paul-gascoigne.png",
+      "kind": "wikidata",
+      "credit": "Xmemorabilia",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paul_Gascoigne_Signature.png"
+    },
+    "patrick vieira": {
+      "kind": "unavailable"
+    },
+    "david raya": {
+      "kind": "unavailable"
+    },
+    "dominic solanke": {
+      "kind": "unavailable"
+    },
+    "fabian ruiz": {
+      "kind": "unavailable"
+    },
+    "eden hazard": {
+      "kind": "unavailable"
+    },
+    "kyle walker": {
+      "kind": "unavailable"
+    },
+    "lewis miley": {
+      "kind": "unavailable"
+    },
+    "marquinhos": {
+      "kind": "unavailable"
+    },
+    "michael ballack": {
+      "kind": "unavailable"
+    },
+    "matthias sammer": {
+      "kind": "unavailable"
+    },
+    "nick pope": {
+      "kind": "unavailable"
+    },
+    "tosin adarabioyo": {
+      "kind": "unavailable"
+    },
+    "willian pacho": {
+      "kind": "unavailable"
+    },
+    "alessandro bastoni": {
+      "kind": "unavailable"
+    },
+    "conor bradley": {
+      "kind": "unavailable"
+    },
+    "callum mcgregor": {
+      "kind": "unavailable"
+    },
+    "fabio miretti": {
+      "kind": "unavailable"
+    },
+    "heung min son": {
+      "kind": "unavailable"
+    },
+    "john stones": {
+      "kind": "unavailable"
+    },
+    "kingsley coman": {
+      "kind": "unavailable"
+    },
+    "lucas hernandez": {
+      "kind": "unavailable"
+    },
+    "mateo kovacic": {
+      "kind": "unavailable"
+    },
+    "moussa yeo": {
+      "kind": "unavailable"
+    },
+    "paulo dybala": {
+      "kind": "unavailable"
+    },
+    "reo hatate": {
+      "kind": "unavailable"
+    },
+    "sven botman": {
+      "kind": "unavailable"
+    },
+    "thiago alcantara": {
+      "kind": "unavailable"
+    },
+    "warren zaire emery": {
+      "kind": "unavailable"
+    },
+    "rodri": {
+      "kind": "unavailable"
+    },
+    "senny mayulu": {
+      "kind": "unavailable"
+    },
+    "pedri": {
+      "kind": "unavailable"
+    },
+    "alejandro balde": {
+      "kind": "unavailable"
+    },
+    "fermin lopez": {
+      "kind": "unavailable"
+    },
+    "jordan henderson": {
+      "kind": "unavailable"
+    },
+    "kasper schmeichel": {
+      "kind": "unavailable"
+    },
+    "john mcginn": {
+      "kind": "unavailable"
+    },
+    "malo gusto": {
+      "kind": "unavailable"
+    },
+    "marcel sabitzer": {
+      "kind": "unavailable"
+    },
+    "ruben dias": {
+      "kind": "unavailable"
+    },
+    "dani olmo": {
+      "kind": "unavailable"
+    },
+    "goncalo ramos": {
+      "kind": "unavailable"
+    },
+    "leonardo bonucci": {
+      "kind": "unavailable"
+    },
+    "matheus nunes": {
+      "kind": "unavailable"
+    },
+    "federico dimarco": {
+      "kind": "unavailable"
+    },
+    "roberto firmino": {
+      "kind": "unavailable"
+    },
+    "cristian romero": {
+      "kind": "unavailable"
+    }
+  }
+}

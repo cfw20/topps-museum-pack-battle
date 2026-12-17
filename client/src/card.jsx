@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { play } from './audio.js'
-import { clubLine, inkTone, initials, kitOf, portraitFor, signaturePath } from './visuals.js'
+import { clubLine, inkSheen, inkTone, initials, kitOf, portraitFor, signatureFor } from './visuals.js'
 
 export const TableContext = createContext({
   speed: 'dramatic',
@@ -140,35 +140,53 @@ function useTilt(enabled) {
 function PlayerArt({ name, club }) {
   const portrait = portraitFor(name)
   const [failed, setFailed] = useState(false)
-  if (!portrait || failed) return <FallbackArt name={name} club={club} />
-  return <img src={portrait.src} alt="" draggable="false" onError={() => setFailed(true)} />
+  const art = !portrait || failed
+    ? <FallbackArt name={name} club={club} />
+    : <img className="cutout" src={portrait.src} alt="" draggable="false" onError={() => setFailed(true)} />
+  return (
+    <div className="figure">
+      <span className="cutout-glow">{art}</span>
+    </div>
+  )
 }
 
 function FallbackArt({ name, club }) {
   const [primary, secondary] = kitOf(club)
   return (
-    <svg className="fallback-art" viewBox="0 0 360 450" aria-hidden="true">
-      <rect width="360" height="450" fill="#161311" />
-      <ellipse cx="180" cy="156" rx="58" ry="66" fill="#211912" />
-      <path d="M108 210 C130 268 230 268 252 210 L286 390 H74 Z" fill="#140f0c" />
-      <path d="M118 286 h124 v90 h-124z" fill={primary} />
-      <path d="M118 286 h124 v12 h-124z" fill={secondary} />
-      <text x="180" y="420" textAnchor="middle" fill="#f6f0e6" fontFamily="Georgia, serif" fontSize="46">{initials(name)}</text>
+    <svg className="fallback-art cutout" viewBox="0 0 360 540" aria-hidden="true">
+      <ellipse cx="180" cy="168" rx="62" ry="70" fill="#211912" />
+      <path d="M104 230 C128 308 232 308 256 230 L292 520 H68 Z" fill="#140f0c" />
+      <path d="M116 330 h128 v120 h-128z" fill={primary} />
+      <path d="M116 330 h128 v14 h-128z" fill={secondary} />
+      <text x="180" y="430" textAnchor="middle" fill="#f6f0e6" fontFamily="Georgia, serif" fontSize="46">{initials(name)}</text>
     </svg>
+  )
+}
+
+function InkMark({ name, tone }) {
+  const sig = signatureFor(name)
+  const sheen = inkSheen(tone)
+  if (!sig?.src || (sig.kind !== 'wikidata' && sig.kind !== 'commons')) return null
+  return (
+    <span
+      className="sig-mask"
+      style={{
+        backgroundImage: `linear-gradient(180deg, ${sheen[0]} 0%, ${sheen[1]} 46%, ${sheen[2]} 100%)`,
+        WebkitMaskImage: `url("${sig.src}")`,
+        maskImage: `url("${sig.src}")`,
+      }}
+    />
   )
 }
 
 function Signature({ card }) {
   if (!card.signatureCount || card.signatureCount > 3) return null
   const tone = inkTone(card)
-  const names = card.subjects.map((subject) => subject.name.split(' ').slice(-1)[0]).slice(0, 3)
+  const archival = !card.isBook
+  const names = (card.subjects || []).slice(0, 3).filter((subject) => signatureFor(subject.name)?.src)
   return (
-    <div className={`autograph ink-${tone}`} aria-hidden="true">
-      {names.map((name) => (
-        <svg key={name} viewBox="0 0 140 36">
-          <path d={signaturePath(name)} />
-        </svg>
-      ))}
+    <div className={`autograph ink-${tone}${archival ? ' is-archival' : ''} count-${Math.max(names.length, 1)}`} aria-hidden="true">
+      {names.length ? names.map((subject) => <InkMark key={subject.name} name={subject.name} tone={tone} />) : <span className="sig-missing">No public signature</span>}
     </div>
   )
 }
@@ -240,6 +258,8 @@ export function CardFace({ card, slam, vip, sleeve, onInspect, spread, compact }
   const [primary, secondary] = kitOf(card.subjects?.[0]?.club)
   const many = (card.subjects?.length || 0) > 3
   const faces = many ? card.subjects.slice(0, 1) : (card.subjects || []).slice(0, 3)
+  const canvas = card.presentation === 'canvas' || /canvas/i.test(card.subsetName || '') || Boolean(card.flags?.canvas)
+  const archival = (card.signatureCount || 0) > 0 && !card.isBook
   function open(event) {
     if (event.target.closest('button, a, input')) return
     const fn = onInspect || table.inspect
@@ -257,6 +277,7 @@ export function CardFace({ card, slam, vip, sleeve, onInspect, spread, compact }
         card.isRoll ? 'is-roll' : '',
         card.isBook ? 'is-book' : '',
         card.flags?.framed ? 'is-framed' : '',
+        archival ? 'is-archival' : '',
         card.flags?.museumGold ? 'is-goldbox' : '',
         `pres-${card.presentation}`,
       ].filter(Boolean).join(' ')}
@@ -295,7 +316,10 @@ export function CardFace({ card, slam, vip, sleeve, onInspect, spread, compact }
             {card.serial && <b className="serial-stamp">{card.serial}</b>}
             {card.isRoll && <b className="honor-plaque">Roll of Honor</b>}
             {card.isGrail && <b className="grail-plaque">The Grail</b>}
-            <div className={`photo-well faces-${faces.length}`}>
+            <div className={`photo-well faces-${faces.length}${canvas ? ' is-canvas' : ''}`}>
+              <span className="spot" />
+              <span className="grain" />
+              <span className="vignette" />
               {faces.map((subject) => <PlayerArt key={subject.name} name={subject.name} club={subject.club} />)}
               <div className="namebar">
                 {many ? <h3>{card.subsetName}</h3> : <h3>{card.title}</h3>}

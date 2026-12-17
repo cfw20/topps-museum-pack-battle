@@ -334,6 +334,28 @@ function rollSlot(slot, format, rng, persona, wager) {
   return pickWeighted(entries, rng)
 }
 
+function rollHobbyHit(slot, rng, persona, wager) {
+  const entries = entriesFor(slot, 'hobby').map((entry) => ({
+    ...entry,
+    weight: entry.weight * luck(persona, entry.version, wager),
+  }))
+  const picked = pickWeighted(entries, rng)
+  if (picked.version.serial != null) return picked
+  const same = entries.filter((entry) => entry.subset === picked.subset && entry.version.serial != null)
+  if (same.length) return pickWeighted(same, rng)
+  const any = entries.filter((entry) => entry.version.serial != null)
+  if (!any.length) throw new Error(`No numbered ${slot} versions for hobby`)
+  return pickWeighted(any, rng)
+}
+
+function unnumber(card) {
+  card.printRun = null
+  card.serial = null
+  card.walkout = walkoutTier(card)
+  card.rarity = rarityOf(card)
+  return card
+}
+
 const AUTO_MANIA = ['archival', 'rookie-auto', 'framed-auto', 'dual-auto', 'triple-auto']
 const FRAMED_KEYS = ['framed-auto', 'legendary-ink', 'framed-patch']
 const DUAL_KEYS = ['dual-auto', 'triple-auto', 'dual-relic', 'triple-relic', 'home-away-relic', 'home-away-auto', 'swatch-dual-auto']
@@ -348,9 +370,10 @@ function buildHobby(rng, persona, opts) {
   const baseCount = insert ? 3 : 4
   for (let i = 0; i < baseCount; i += 1) cards.push(makeCard('base', RAW_BASE, rng, spec))
   cards.push(makeCard('base', rollParallel(rng, persona, opts.wager), rng, spec))
-  if (insert) cards.push(makeCard(insert.subset, insert.version, rng, spec))
+  // Roll of Honor and The Grail replace a plain base and stay unnumbered, so the box stays at exactly 4 numbered cards.
+  if (insert) cards.push(unnumber(makeCard(insert.subset, insert.version, rng, spec)))
   for (const slot of ['auto', 'relic', 'auto-relic']) {
-    const hit = rollSlot(slot, 'hobby', rng, persona, opts.wager)
+    const hit = rollHobbyHit(slot, rng, persona, opts.wager)
     cards.push(makeCard(hit.subset, hit.version, rng, spec))
   }
   return { cards, jackpot: false }

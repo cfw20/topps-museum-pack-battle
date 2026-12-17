@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import portraits from '../client/src/data/portraits.json' with { type: 'json' }
+import signatures from '../client/src/data/signatures.json' with { type: 'json' }
 import { checklistNames, clubList, galleryDeck, openOpening, spawnOpening, suddenCard } from '../server/engine.mjs'
 import { applyHighs, presentHighs } from '../server/highs.mjs'
 import { known, normName, uniqueLetters, spellName } from '../server/players.mjs'
@@ -265,7 +266,36 @@ for (const name of names) {
 for (const name of photoStars) assert.equal(portraits.players[normName(name)].illustrated, false, `${name} should be a photo`)
 for (const row of Object.values(portraits.players)) assert.doesNotMatch(row.source || '', /Shildt|Cardinals|baseball/i)
 
-console.log(`self-check ok · inserts ${(inserts / samples * 100).toFixed(1)}% · wager inserts ${(chaseInserts / samples * 100).toFixed(1)}% · names ${names.length} · photos ${photos} · gallery ${deck.length}`)
+const unique = new Set([...names].map((name) => normName(name)))
+assert.equal(signatures.counts.players, unique.size, 'signature manifest covers every checklist player')
+assert.equal(signatures.counts.verifiedReal, signatures.counts.wikidata + signatures.counts.commons)
+assert.equal(signatures.counts.unavailable + signatures.counts.verifiedReal, signatures.counts.players)
+assert.equal(signatures.counts.inkFallback || 0, 0, 'generated ink signatures are not shipped')
+for (const name of names) {
+  const row = signatures.players[normName(name)]
+  assert.ok(row, `missing signature row ${name}`)
+  assert.equal(row.kind === 'ink' || Boolean(row.d), false, `${name} must not use a generated signature`)
+  if (row.kind === 'unavailable') {
+    assert.equal(row.file || '', '')
+  } else {
+    assert.ok(row.kind === 'wikidata' || row.kind === 'commons', `${name} signature kind`)
+    assert.match(row.file, /\.png$/)
+    assert.equal(existsSync(fileURLToPath(new URL(`../client/public/signatures/${row.file}`, import.meta.url))), true, row.file)
+  }
+}
+assert.equal(signatures.players[normName('Jude Bellingham')].kind, 'unavailable', 'no public Jude Bellingham signature')
+if (portraits.counts) {
+  const cutoutSum = portraits.counts.thesportsdb + portraits.counts.wikimedia + (portraits.counts.thesportsdbRembg || 0) + portraits.counts.illustrated
+  assert.equal(cutoutSum, portraits.counts.players, 'cutout counts')
+  assert.equal(portraits.counts.players, unique.size, 'cutout manifest covers every checklist player')
+  for (const name of photoStars) {
+    const row = portraits.players[normName(name)]
+    assert.equal(row.cutout, true, `${name} should be a transparent cutout`)
+    assert.notEqual(row.origin, 'silhouette', `${name} should not be a silhouette`)
+  }
+}
+
+console.log(`self-check ok · inserts ${(inserts / samples * 100).toFixed(1)}% · wager inserts ${(chaseInserts / samples * 100).toFixed(1)}% · numbered cards 4 · names ${names.length} · photos ${photos} · gallery ${deck.length} · signatures real ${signatures.counts.verifiedReal} unavailable ${signatures.counts.unavailable}`)
 
 function assertHobbyPack(cards, { forceInsert = false } = {}) {
   assert.equal(cards.length, 8)
@@ -275,10 +305,16 @@ function assertHobbyPack(cards, { forceInsert = false } = {}) {
   const insertCards = cards.filter((card) => card.slot === 'insert')
   const insertCount = insertCards.length
   const slots = count(cards, (card) => card.slot)
+  const numbered = cards.filter((card) => card.printRun)
+  const hits = cards.filter((card) => card.slot === 'auto' || card.slot === 'relic' || card.slot === 'auto-relic')
   assert.equal(parallels, 1)
   assert.equal(slots.auto, 1)
   assert.equal(slots.relic, 1)
   assert.equal(slots['auto-relic'], 1)
+  assert.equal(numbered.length, 4, `hobby box must have exactly 4 numbered cards, got ${numbered.map((card) => card.subsetName).join(', ')}`)
+  assert.equal(hits.length, 3, 'three hit slots')
+  assert.ok(hits.every((card) => card.printRun), 'every hobby hit is serial-numbered')
+  assert.ok(insertCards.every((card) => !card.printRun), 'hobby inserts stay unnumbered')
   if (forceInsert || insertCount) {
     assert.equal(insertCount, 1)
     assert.equal(bases, 3)
