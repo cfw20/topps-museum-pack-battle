@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450">
+  <rect width="360" height="450" fill="#161311"/>
+  <ellipse cx="173" cy="168" rx="54" ry="62" fill="#1b140f"/>
+  <path d="M111 214 C 123 250, 223 250, 235 214 L 261 360 L 85 360 Z" fill="#140f0c"/>
+  <path d="M119 292 h108 v78 h-108z" fill="#e30613"/>
+  <path d="M119 292 h108 v10 h-108z" fill="#ffffff"/>
+  <text x="180" y="424" text-anchor="middle" fill="#f6f0e6" font-family="Georgia, serif" font-size="42" letter-spacing="4">RP</text>
+</svg>

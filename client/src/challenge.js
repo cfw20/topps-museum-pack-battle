@@ -1,6 +1,6 @@
 import { suddenCard } from '../../server/engine.mjs'
 
-const FORMATS = new Set(['hobby', 'bo3', 'hattrick', 'wager'])
+const FORMATS = new Set(['hobby', 'bo3', 'hattrick', 'wager', 'showdown', 'mini-war', 'vault', 'rookie', 'relic', 'legends', 'pyt'])
 
 export function mulberry32(seed) {
   let a = seed >>> 0
@@ -51,5 +51,11 @@ export async function decodeChallenge(text) {
 
 export function seededSudden(code, round) {
   const rng = mulberry32((Number(code.seed) || 1) + round * 9973)
-  return suddenCard(rng, 'gallery', code.weights, { surge: Boolean(code.surge) })
+  return suddenCard(rng, 'gallery', code.weights, {
+    surge: Boolean(code.surge),
+    relicRampage: Boolean(code.relicRampage),
+    lowNumber: Boolean(code.lowNumber),
+    legendBoost: Boolean(code.legendBoost),
+    clubs: code.clubs || [],
+  })
 }

@@ -154,10 +154,86 @@ export function scoreCard(card, weights = DEFAULT_WEIGHTS, modifiers = {}) {
     points *= w.rookieSurge || 1.5
     lines.push({ label: 'Rookie Surge', value: `×${trim(w.rookieSurge || 1.5)}`, kind: 'mult' })
   }
+  const relicHit = card.category === 'relic' || card.category === 'auto-relic' || card.slot === 'relic' || card.slot === 'auto-relic'
+  if (modifiers.relicRampage && relicHit) {
+    points *= 2
+    lines.push({ label: 'Relic Rampage', value: '×2', kind: 'mult' })
+  }
+  if (modifiers.legendBoost && card.playerTier === 'legend') {
+    points *= 1.5
+    lines.push({ label: 'Legend Boost', value: '×1.5', kind: 'mult' })
+  }
+  const clubs = Array.isArray(modifiers.clubs) ? modifiers.clubs : []
+  const clubHit = clubs.find((club) => card.subjects?.some((subject) => subject.club === club))
+  if (clubHit) {
+    points *= 2
+    lines.push({ label: `Your club · ${clubHit}`, value: '×2', kind: 'mult' })
+  }
+  if (modifiers.lowNumber && card.printRun != null && card.printRun <= 25) {
+    points += 500
+    lines.push({ label: 'Low-Numbered Bounty', value: '+500', kind: 'add' })
+  }
 
   const total = Math.max(1, Math.round(points))
-  return { lines, total, modifiers: { surge } }
+  return {
+    lines,
+    total,
+    modifiers: {
+      surge,
+      relicRampage: Boolean(modifiers.relicRampage && relicHit),
+      legendBoost: Boolean(modifiers.legendBoost && card.playerTier === 'legend'),
+      lowNumber: Boolean(modifiers.lowNumber && card.printRun != null && card.printRun <= 25),
+      club: clubHit || null,
+    },
+  }
 }
+
+export function normalizeModifiers(input = {}) {
+  const clubs = Array.isArray(input.clubs) ? input.clubs.filter((club) => typeof club === 'string' && club.trim()).slice(0, 3) : []
+  return {
+    surge: Boolean(input.surge),
+    relicRampage: Boolean(input.relicRampage),
+    lowNumber: Boolean(input.lowNumber),
+    legendBoost: Boolean(input.legendBoost),
+    suddenAlways: Boolean(input.suddenAlways),
+    double: Boolean(input.double),
+    clubs,
+  }
+}
+
+function withBonus(base, patch) {
+  const next = cloneWeights(base)
+  for (const group of Object.keys(patch)) {
+    if (group === 'rookieSurge') next.rookieSurge = patch.rookieSurge
+    else Object.assign(next[group], patch[group])
+  }
+  return next
+}
+
+export const HIGH_ROLLER_WEIGHTS = withBonus(DEFAULT_WEIGHTS, {
+  serial: { 1: 48, 5: 20, 10: 14, 25: 8, 7: 16 },
+  bonus: { grail: 4200, chase11: 900, museumGold: 400, book: 420, roll: 280 },
+})
+
+export const ROOKIE_HUNTER_WEIGHTS = withBonus(DEFAULT_WEIGHTS, {
+  player: { rookie: 160, legend: 90 },
+  bonus: { rookieBadge: 90 },
+  rookieSurge: 2,
+})
+
+export function presetWeights(id) {
+  if (id === 'highroller' || id === 'high-roller') return cloneWeights(HIGH_ROLLER_WEIGHTS)
+  if (id === 'rookie' || id === 'rookie-hunter') return cloneWeights(ROOKIE_HUNTER_WEIGHTS)
+  if (id === 'standard' || id === 'default') return cloneWeights(DEFAULT_WEIGHTS)
+  return null
+}
+
+export const SCORING_MODES = [
+  { id: 'standard', name: 'Standard Museum' },
+  { id: 'highroller', name: 'High-Roller Chase' },
+  { id: 'rookie', name: 'Rookie Hunter' },
+  { id: 'custom', name: 'Custom' },
+]
 
 export function scorePack(cards) {
   return cards.reduce((sum, card) => sum + (card.score?.total || 0), 0)
@@ -244,7 +320,11 @@ export function guideSections(weights = DEFAULT_WEIGHTS) {
     },
     {
       title: 'Battle modifiers',
-      body: `Rookie Surge multiplies every rookie card by ×${w.rookieSurge}. Hot Streak adds ${Math.round((w.streak.perWin || 0) * 100)}% of your raw pack per win, capped at ${Math.round((w.streak.cap || 0) * 100)}%, and lands at the buzzer. Double-or-Nothing wagers 800 coins on top of the entry. Sudden Death rips one extra card each when the buzzer is tied, up to three times.`,
+      body: `Rookie Surge multiplies every rookie card by ×${w.rookieSurge}. Relic Rampage multiplies relic and autograph-relic cards by ×2. Legend Boost multiplies legend cards by ×1.5. Low-Numbered Bounty adds +500 when the print run is /25 or lower. Pick-Your-Club multiplies a hit from your chosen clubs by ×2. These modifiers are printed on the card. Hot Streak adds ${Math.round((w.streak.perWin || 0) * 100)}% of your raw pack per win, capped at ${Math.round((w.streak.cap || 0) * 100)}%, and lands at the buzzer. Double-or-Nothing wagers 800 coins on top of the entry. Sudden Death rips one extra card each when the buzzer is tied, up to three times. Sudden Death Always On rips that extra card even when the score is not tied.`,
+    },
+    {
+      title: 'Scoring modes',
+      body: 'Standard Museum is this sheet. High-Roller Chase raises 1/1s, The Grail, books, and low serials. Rookie Hunter raises rookie tier, the rookie badge, and Rookie Surge. Custom is whatever is saved in the Owner Lab. The next exact formula can replace Custom without touching the card renderer.',
     },
   ]
 }
