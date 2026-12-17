@@ -2,24 +2,26 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, isLive } from './api.js'
 import { Challenge, PassAndPlay } from './duel.jsx'
 import { isMuted, play, setMuted } from './audio.js'
-import { CardFace, TableContext, Walkout, bannerFor, burst, shake, useCount } from './card.jsx'
+import { CardFace, TableContext, burst } from './card.jsx'
 import { Gallery } from './gallery.jsx'
 import { Inspect } from './inspect.jsx'
-import { ClubPicker, EMPTY_MODS, Modifiers, modifierPills } from './options.jsx'
+import { ClubPicker } from './options.jsx'
+import { FastToggle, PackPicker } from './packs.jsx'
+import { ManualCard, OpeningTheater, PackSeal } from './reveal.jsx'
+import { HallOfFame, LeaderTables } from './scores.jsx'
 import { Tournament } from './tournament.jsx'
 
 const NAV = [
   ['studio', 'Studio'],
   ['gallery', 'Card Gallery'],
   ['battle', 'Battle'],
+  ['knockout', 'Knockouts'],
+  ['scores', 'High Scores'],
   ['rooms', 'Real People'],
   ['vault', 'Vault'],
   ['salon', 'Salon'],
   ['store', 'Store'],
 ]
-
-const PRODUCTS = ['hobby', 'vault', 'hattrick', 'hattrick-box', 'rookie', 'relic', 'legends', 'mini-case', 'case', 'pyt', 'jackpot']
-const BATTLES = ['hobby', 'bo3', 'showdown', 'hattrick', 'mini-war', 'pyt', 'wager', 'ko4', 'ko8']
 
 export default function App() {
   const [state, setState] = useState(null)
@@ -29,25 +31,19 @@ export default function App() {
   const [muted, setMuteState] = useState(isMuted())
   const [opening, setOpening] = useState(null)
   const [draftName, setDraftName] = useState('')
-  const [speed, setSpeed] = useState(() => localStorage.getItem('museum-speed') || (localStorage.getItem('museum-fast') === '1' ? 'fast' : 'dramatic'))
-  const [sleeve, setSleeve] = useState(() => localStorage.getItem('museum-sleeve') || 'obsidian')
+  const [banner, setBanner] = useState(null)
+  const [frozenUser, setFrozenUser] = useState(null)
   const [inspect, setInspect] = useState(null)
-
-  function chooseSpeed(next) {
-    setSpeed(next)
-    localStorage.setItem('museum-speed', next)
-  }
-  function chooseSleeve(next) {
-    setSleeve(next)
-    localStorage.setItem('museum-sleeve', next)
-  }
+  const userRef = useRef(null)
+  const pendingOpening = useRef(null)
+  const scoresReleased = useRef(false)
 
   function push(text) {
     const id = Math.random().toString(36).slice(2)
     setToasts((list) => [...list, { id, text }])
     setTimeout(() => setToasts((list) => list.filter((item) => item.id !== id)), 4200)
   }
-  function celebrate(payload) {
+  function applyCelebrate(payload) {
     if (!payload) return
     if (payload.user) setState((current) => ({ ...current, user: payload.user, nameplates: payload.nameplates || current?.nameplates }))
     for (const item of payload.unlocked || []) push(`${item.text} · +${item.coins} coins`)
@@ -58,11 +54,38 @@ export default function App() {
     }
     if (payload.payout?.coins) push(`+${payload.payout.coins} coins`)
     if (payload.item?.sandbox) push('Sandbox gems added. No charge.')
-    if (payload.item?.sleeve) chooseSleeve(payload.item.sleeve)
+    if (payload.records?.length) {
+      setBanner(payload.records)
+      play('win')
+    }
+  }
+  function celebrate(payload) {
+    if (!payload) return
     if (payload.opening) {
+      pendingOpening.current = payload
+      scoresReleased.current = false
+      setFrozenUser((current) => current || userRef.current)
       setOpening(payload.opening)
       setView('studio')
+      return
     }
+    applyCelebrate(payload)
+  }
+  function revealScores() {
+    if (scoresReleased.current) return
+    const payload = pendingOpening.current
+    if (!payload) return
+    scoresReleased.current = true
+    setFrozenUser(null)
+    applyCelebrate(payload)
+  }
+  function finishOpening() {
+    revealScores()
+    pendingOpening.current = null
+    scoresReleased.current = false
+    setFrozenUser(null)
+    setOpening(null)
+    refresh()
   }
   async function refresh() {
     const next = await api.state()
@@ -81,9 +104,11 @@ export default function App() {
   }
 
   const user = state.user
+  userRef.current = user
+  const shownUser = frozenUser || user
   return (
-    <TableContext.Provider value={{ speed, sleeve, vip: user.vip, inspect: setInspect }}>
-    <main className={`app sleeve-${sleeve}`}>
+    <TableContext.Provider value={{ speed: 'dramatic', sleeve: shownUser.sleeve || 'obsidian', vip: shownUser.vip, inspect: setInspect }}>
+    <main className="app">
       <header className="topbar">
         <div className="brand">
           <small>2025–26 UEFA Club Competitions</small>
@@ -102,28 +127,19 @@ export default function App() {
           </form>
         </div>
         <div className="balances">
-          <span className="pill">{user.coins.toLocaleString()} coins</span>
-          <span className="pill">{user.gems} gems</span>
-          <span className="pill">{user.vip ? 'Energy ∞' : `${user.energy}/${user.energyMax} energy`}</span>
-          <span className="pill">Streak {user.streak}</span>
-          {user.vip && <span className="pill">VIP</span>}
+          <button type="button" className="pill best-pill" onClick={() => { setView('scores'); setError('') }}>
+            Best {(shownUser.highs?.pack || shownUser.bestPack || 0).toLocaleString()}
+          </button>
+          <span className="pill">{shownUser.coins.toLocaleString()} coins</span>
+          <span className="pill">{shownUser.gems} gems</span>
+          <span className="pill">{shownUser.vip ? 'Energy ∞' : `${shownUser.energy}/${shownUser.energyMax} energy`}</span>
+          <span className="pill">Streak {shownUser.streak}</span>
+          {shownUser.vip && <span className="pill">VIP</span>}
           {(user.lab || !isLive()) && <span className="pill">Owner</span>}
           {!isLive() && <span className="pill">Saved in this browser</span>}
           <button type="button" className="mute pill" aria-pressed={muted} onClick={() => { const next = !muted; setMuted(next); setMuteState(next) }}>
             {muted ? 'Sound off' : 'Sound on'}
           </button>
-        </div>
-        <div className="table-settings">
-          <div className="seg" role="group" aria-label="Rip speed">
-            {['dramatic', 'fast', 'instant'].map((id) => (
-              <button key={id} type="button" className={`pill ${speed === id ? 'btn-gold' : ''}`} onClick={() => chooseSpeed(id)}>{id}</button>
-            ))}
-          </div>
-          <div className="seg" role="group" aria-label="Display case">
-            {(state.sleeves || []).map((item) => (
-              <button key={item.id} type="button" className={`pill ${sleeve === item.id ? 'btn-gold' : ''}`} onClick={() => chooseSleeve(item.id)}>{item.name}</button>
-            ))}
-          </div>
         </div>
       </header>
       <nav className="nav view">
@@ -132,14 +148,25 @@ export default function App() {
         ))}
         {(user.lab || !isLive()) && <button type="button" className={view === 'lab' ? 'active' : ''} onClick={() => setView('lab')}>Owner Lab</button>}
       </nav>
+      {banner?.length > 0 && (
+        <div className="high-banner" role="status">
+          <div>
+            <strong>NEW HIGH SCORE!</strong>
+            <div>{banner.map((record) => `${record.label} · ${Number(record.score || 0).toLocaleString()}`).join('  ·  ')}</div>
+          </div>
+          <button type="button" className="btn" onClick={() => setBanner(null)} aria-label="Dismiss high score">Close</button>
+        </div>
+      )}
       {error && <div className="view"><div className="error-bar">{error}</div></div>}
       <section className="view">
-        {view === 'studio' && <Studio state={state} setError={setError} celebrate={celebrate} refresh={refresh} opening={opening} setOpening={setOpening} speed={speed} />}
+        {view === 'studio' && <Studio state={{ ...state, user: shownUser }} setError={setError} celebrate={celebrate} refresh={refresh} opening={opening} onSummary={revealScores} onExit={finishOpening} />}
         {view === 'gallery' && <Gallery />}
-        {view === 'battle' && <Battle state={state} setError={setError} celebrate={celebrate} refresh={refresh} speed={speed} />}
+        {view === 'battle' && <Battle state={state} setError={setError} celebrate={celebrate} refresh={refresh} />}
+        {view === 'knockout' && <Tournament state={state} celebrate={celebrate} refresh={refresh} setError={setError} />}
+        {view === 'scores' && <Scores state={{ ...state, user: shownUser }} setError={setError} />}
         {view === 'rooms' && <Rooms state={state} live={isLive()} setError={setError} celebrate={celebrate} refresh={refresh} />}
         {view === 'vault' && <Vault user={user} celebrate={celebrate} refresh={refresh} />}
-        {view === 'salon' && <Salon user={user} celebrate={celebrate} refresh={refresh} setError={setError} />}
+        {view === 'salon' && <Salon user={shownUser} costs={state.costs} celebrate={celebrate} refresh={refresh} setError={setError} />}
         {view === 'store' && <Store state={state} setError={setError} celebrate={celebrate} refresh={refresh} />}
         {view === 'lab' && (user.lab || !isLive()) && <Lab setError={setError} celebrate={celebrate} refresh={refresh} push={push} />}
       </section>
@@ -151,18 +178,23 @@ export default function App() {
   )
 }
 
-function Studio({ state, setError, celebrate, refresh, opening, setOpening, speed }) {
+function Studio({ state, setError, celebrate, refresh, opening, onSummary, onExit }) {
   const [format, setFormat] = useState('hobby')
+  const [club, setClub] = useState(state.clubs?.[0] || '')
   const [clubs, setClubs] = useState([])
   const [busy, setBusy] = useState(false)
+  const [fast, setFast] = useState(localStorage.getItem('museum-fast') === '1')
+  const studioIds = Object.keys(state.costs).filter((id) => id !== 'ko4' && id !== 'ko8')
   const closest = [...(state.nameplates || [])].sort((a, b) => (b.have.length / b.letters.length) - (a.have.length / a.letters.length))[0]
   async function rip() {
     setBusy(true)
     setError('')
     try {
       if (format === 'pyt' && clubs.length < 1) throw new Error('Pick 1–3 clubs before the break')
-      play('tear')
-      celebrate(await api.rip(format, format === 'pyt' ? { clubs } : {}))
+      celebrate(await api.rip(format, {
+        club: format === 'club' ? club : undefined,
+        clubs: format === 'pyt' ? clubs : undefined,
+      }))
       await refresh()
     } catch (error) {
       setError(error.message)
@@ -175,20 +207,12 @@ function Studio({ state, setError, celebrate, refresh, opening, setOpening, spee
       <div className="panel theater">
         <div className="row">
           <h2>Break a case</h2>
-          <span className="muted">Rip speed: {speed}. A hobby box is 4 plain base, 1 numbered base, and 3 hits.</span>
+          <FastToggle fast={fast} setFast={setFast} />
         </div>
-        <div className="choices">
-          {PRODUCTS.map((id) => (
-            <button key={id} type="button" className={`choice ${format === id ? 'active' : ''}`} onClick={() => setFormat(id)}>
-              <b>{state.costs[id].label}</b>
-              <span className="muted">{state.costs[id].detail}</span>
-              <span className="muted">{priceOf(state.costs[id], state.user.vip, state.user.htTokens)}</span>
-            </button>
-          ))}
-        </div>
+        <PackPicker costs={state.costs} ids={studioIds} format={format} setFormat={setFormat} vip={state.user.vip} tokens={state.user.htTokens} clubs={state.clubs} club={club} setClub={setClub} />
         {format === 'pyt' && <ClubPicker clubs={state.clubs || []} selected={clubs} onChange={setClubs} />}
-        {!opening && <button className="btn btn-gold" type="button" disabled={busy} onClick={rip}>{busy ? 'Cutting the seal…' : 'Rip it'}</button>}
-        {opening && <Theater key={opening.id} opening={opening} speed={speed} vip={state.user.vip} onExit={() => setOpening(null)} />}
+        {!opening && <button className="btn btn-gold" type="button" disabled={busy} onClick={rip}>{busy ? 'Cutting the seal…' : 'Buy the pack'}</button>}
+        {opening && <OpeningTheater key={opening.id} opening={opening} fast={fast} vip={state.user.vip} onSummary={onSummary} onExit={onExit} />}
       </div>
       <aside className="stack">
         <div className="panel">
@@ -209,169 +233,43 @@ function Studio({ state, setError, celebrate, refresh, opening, setOpening, spee
   )
 }
 
-function Theater({ opening, speed, vip, onExit }) {
-  const [index, setIndex] = useState(-1)
-  const [walking, setWalking] = useState(false)
-  const [slam, setSlam] = useState(false)
-  const [settled, setSettled] = useState(false)
-  const card = opening.cards[index]
-  const revealed = opening.cards.slice(0, Math.max(0, index + (walking ? 0 : 1)))
-  const total = revealed.reduce((sum, item) => sum + (walking && item.uid === card?.uid ? 0 : item.score.total), 0)
-  const shownTotal = useCount(walking ? total : revealed.reduce((sum, item) => sum + item.score.total, 0))
-  const lastLanded = index >= opening.cards.length - 1 && index >= 0 && !walking
-  useEffect(() => {
-    if (speed !== 'instant') return undefined
-    setIndex(opening.cards.length - 1)
-    setWalking(false)
-    setSettled(true)
-    return undefined
-  }, [opening.id, speed])
-  function show(next) {
-    const upcoming = opening.cards[next]
-    setIndex(next)
-    setSlam(false)
-    if (upcoming.walkout && speed !== 'instant') setWalking(true)
-    else {
-      setWalking(false)
-      setSlam(true)
-      play('flip')
-    }
-  }
-  function landed() {
-    setWalking(false)
-    setSlam(true)
-    if (card.walkout === 'mythic') {
-      play(card.isGrail ? 'grail' : 'mythic')
-      burst(card.isGrail ? '#fff1b8' : '#79ffbf')
-      shake(true)
-    } else {
-      play('hit')
-      shake(false)
-    }
-  }
-  return (
-    <div className="stack">
-      <div className="row">
-        <strong>Pack total {shownTotal.toLocaleString()}</strong>
-        <span className="muted">{index < 0 ? 'Seal intact' : packLabel(opening, index)}</span>
-        {opening.jackpot && <span className="pill">Museum Gold</span>}
-        <span className="muted">Tap a card for the point sheet. Tap a walkout to slam it.</span>
-      </div>
-      {index < 0 && (
-        <button className="seal" type="button" onClick={() => { play('tear'); show(0) }}>
-          <div>
-            <small>2025–26 MUSEUM</small>
-            <strong>Break the seal</strong>
-            <span className="muted">{opening.cards.length} cards in the case</span>
-          </div>
-        </button>
-      )}
-      {index >= 0 && !settled && (
-        <div className="stage-row">
-          {walking && card ? <Walkout card={card} speed={speed} onDone={landed} /> : <CardFace card={card} slam={slam} vip={vip} />}
-          {slam && card?.walkout && <div className="hit-banner">{bannerFor(card)}</div>}
-        </div>
-      )}
-      {settled && (
-        <div className="stack">
-          <div className="summary">
-            <span className="muted">Case total</span>
-            <em>{opening.score.toLocaleString()}</em>
-            {opening.theme && <p>{opening.theme}</p>}
-            <p>Best hit {opening.cards.slice().sort((a, b) => b.score.total - a.score.total)[0].title}</p>
-          </div>
-          {opening.tracker && <HitTracker tracker={opening.tracker} />}
-          <div className="grid-cards">
-            {opening.cards.map((item) => <CardFace key={item.uid} card={item} vip={vip} compact />)}
-          </div>
-          <div className="case-sheet">
-            {opening.cards.map((item) => (
-              <div key={`${item.uid}-line`}>
-                <span>{item.title} · {item.subsetName}</span>
-                <b>{item.score.total.toLocaleString()}</b>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-      <div className="row">
-        {index >= 0 && !lastLanded && !walking && <button className="btn btn-gold" type="button" onClick={() => show(index + 1)}>Next card</button>}
-        {index >= 0 && !settled && <button className="btn" type="button" onClick={() => { setWalking(false); setSettled(true) }}>Skip to the case sheet</button>}
-        {lastLanded && !settled && <button className="btn btn-gold" type="button" onClick={() => setSettled(true)}>See the case total</button>}
-        {settled && <button className="btn btn-ghost" type="button" onClick={onExit}>Back to the case</button>}
-      </div>
-    </div>
-  )
-}
-
-function HitTracker({ tracker }) {
-  if (!tracker) return null
-  return (
-    <div className="hit-tracker">
-      <span className="pill">{tracker.boxes} {tracker.boxes === 1 ? 'box' : 'boxes'}</span>
-      <span className="pill">{tracker.plainBase} plain base</span>
-      <span className="pill">{tracker.numberedBase} numbered base</span>
-      <span className="pill">{tracker.autos} autos</span>
-      <span className="pill">{tracker.relics} relics</span>
-      <span className="pill">{tracker.oneOfOnes.length} one-of-ones</span>
-      {tracker.grails > 0 && <span className="pill">The Grail</span>}
-      {tracker.books > 0 && <span className="pill">{tracker.books} books</span>}
-    </div>
-  )
-}
-
-function Battle({ state, setError, celebrate, refresh, speed }) {
+function Battle({ state, setError, celebrate, refresh }) {
   const [persona, setPersona] = useState('gallery')
   const [format, setFormat] = useState('hobby')
-  const [mods, setMods] = useState(EMPTY_MODS)
+  const [club, setClub] = useState(state.clubs?.[0] || '')
   const [clubs, setClubs] = useState([])
+  const [surge, setSurge] = useState(false)
+  const [double, setDouble] = useState(false)
   const [battle, setBattle] = useState(null)
   const [yourCard, setYourCard] = useState(null)
   const [oppCard, setOppCard] = useState(null)
-  const [walking, setWalking] = useState(null)
+  const [yourShown, setYourShown] = useState(false)
+  const [oppShown, setOppShown] = useState(false)
+  const [sealed, setSealed] = useState(true)
+  const [gold, setGold] = useState(false)
   const [busy, setBusy] = useState(false)
   const [scores, setScores] = useState({ your: 0, opp: 0 })
   const [note, setNote] = useState('Pick a rival.')
+  const [fast, setFast] = useState(localStorage.getItem('museum-fast') === '1')
   const pending = useRef(null)
+  const battleIds = Object.keys(state.costs).filter((id) => state.costs[id].battle)
 
-  async function slam(id) {
-    let latest = null
-    for (let guard = 0; guard < 90; guard += 1) {
-      const current = latest?.battle
-      if (current?.phase === 'done') break
-      if (current && current.reveal >= current.total) {
-        latest = await api.close(id)
-        if (!latest.sudden) break
-        continue
-      }
-      latest = await api.next(id)
-    }
-    if (!latest?.battle) return
-    setBattle(latest.battle)
-    setYourCard(latest.yourCard || latest.battle.yourCards?.at(-1) || null)
-    setOppCard(latest.oppCard || latest.battle.oppCards?.at(-1) || null)
-    setScores({ your: latest.battle.yourScore, opp: latest.battle.oppScore })
-    setWalking(null)
-    setNote(latest.battle.result ? (latest.battle.result === 'win' ? 'The gallery is yours.' : latest.battle.result === 'draw' ? 'Split decision.' : 'They take the wall.') : latest.battle.reaction)
-    if (latest.battle.phase === 'done') {
-      play(latest.result === 'win' ? 'win' : 'lose')
-      celebrate(latest)
-      await refresh()
-    }
-  }
   async function start() {
     setError('')
     setBusy(true)
     try {
       if (format === 'pyt' && clubs.length < 1) throw new Error('Pick 1–3 clubs before the break')
-      const data = await api.ai({ persona, format, ...mods, clubs: format === 'pyt' ? clubs : [] })
+      const data = await api.ai({ persona, format, surge, double, club: format === 'club' ? club : undefined, clubs: format === 'pyt' ? clubs : [] })
       setBattle(data.battle)
       setYourCard(null)
       setOppCard(null)
+      setYourShown(false)
+      setOppShown(false)
+      setSealed(true)
+      setGold(false)
       setScores({ your: 0, opp: 0 })
-      setNote(`${data.battle.oppName} is across the table.`)
+      setNote(`${data.battle.oppName} is across the table. Slam the seal.`)
       if (data.user) await refresh()
-      if (speed === 'instant') await slam(data.battle.id)
     } catch (error) {
       setError(error.message)
     } finally {
@@ -383,33 +281,26 @@ function Battle({ state, setError, celebrate, refresh, speed }) {
     try {
       const data = await api.next(battle.id)
       pending.current = data
-      setNote(data.nextIsFinal ? 'Final card. This one can swing the gallery.' : data.battle.reaction)
       setYourCard(data.yourCard)
-      setOppCard(null)
-      if (data.yourCard.walkout) setWalking(data.yourCard)
-      else {
-        setWalking(null)
-        play('flip')
-        revealOpp(data)
-      }
+      setOppCard(data.oppCard)
+      setYourShown(false)
+      setOppShown(false)
+      setBattle(data.battle)
+      setNote(data.nextIsFinal ? 'Final card. Slam it when you are ready.' : 'Your card is face down.')
     } catch (error) {
       setError(error.message)
+      setSealed(true)
+    } finally {
       setBusy(false)
     }
   }
-  function revealOpp(data) {
-    const payload = data || pending.current
-    setTimeout(() => {
-      setOppCard(payload.oppCard)
-      setScores({ your: payload.battle.yourScore, opp: payload.battle.oppScore })
-      setBattle(payload.battle)
-      setNote(payload.battle.reaction)
-      if (payload.oppCard.walkout === 'mythic' || payload.oppCard.isGrail) {
-        play(payload.oppCard.isGrail ? 'grail' : 'mythic')
-        shake(true)
-      } else if (payload.oppCard.walkout) play('hit')
-      setBusy(false)
-    }, payload.yourCard.walkout ? 700 : 450)
+  function showOpp() {
+    const payload = pending.current
+    setOppShown(true)
+    if (payload?.oppCard?.flags?.museumGold) setGold(true)
+    if (!payload) return
+    setScores({ your: payload.battle.yourScore, opp: payload.battle.oppScore })
+    setNote(payload.battle.reaction)
   }
   async function close() {
     setBusy(true)
@@ -441,41 +332,21 @@ function Battle({ state, setError, celebrate, refresh, speed }) {
   const caughtUp = battle && battle.reveal >= battle.total && battle.phase !== 'done'
   return (
     <div className="stack">
-      {!battle && (format === 'ko4' || format === 'ko8') && (
-        <Tournament state={state} celebrate={celebrate} refresh={refresh} setError={setError} />
-      )}
-      {!battle && format !== 'ko4' && format !== 'ko8' && (
+      {!battle && (
         <div className="panel stack">
           <h2>Battle a rival</h2>
-          <div className="personas">
+          <div className="personas" style={{ gridTemplateColumns: 'repeat(4, minmax(0,1fr))' }}>
             {state.personas.map((item) => (
               <button key={item.id} className={`persona ${persona === item.id ? 'active' : ''}`} type="button" onClick={() => setPersona(item.id)}>
-                <span className="rival-mark">{item.mark}</span>
                 <b>{item.name}</b><span className="muted">{item.title}</span>
               </button>
             ))}
           </div>
-          <div className="choices">
-            {BATTLES.map((id) => (
-              <button key={id} className={`choice ${format === id ? 'active' : ''}`} type="button" onClick={() => setFormat(id)}>
-                <b>{state.costs[id].label}</b>
-                <span className="muted">{state.costs[id].detail}</span>
-                <span className="muted">{priceOf(state.costs[id], state.user.vip)}</span>
-              </button>
-            ))}
-          </div>
+          <PackPicker costs={state.costs} ids={battleIds} format={format} setFormat={setFormat} vip={state.user.vip} clubs={state.clubs} club={club} setClub={setClub} />
           {format === 'pyt' && <ClubPicker clubs={state.clubs || []} selected={clubs} onChange={setClubs} />}
-          <Modifiers value={mods} onChange={setMods} />
+          <label><input type="checkbox" checked={surge} onChange={(event) => setSurge(event.target.checked)} /> Rookie Surge · rookies score ×1.5</label>
+          <label><input type="checkbox" checked={double} onChange={(event) => setDouble(event.target.checked)} /> Double-or-Nothing · stake 800 coins</label>
           <button className="btn btn-gold" type="button" disabled={busy} onClick={start}>Open the battle</button>
-        </div>
-      )}
-      {!battle && (format === 'ko4' || format === 'ko8') && (
-        <div className="choices">
-          {BATTLES.map((id) => (
-            <button key={id} className={`choice ${format === id ? 'active' : ''}`} type="button" onClick={() => setFormat(id)}>
-              <b>{state.costs[id].label}</b>
-            </button>
-          ))}
         </div>
       )}
       {battle && (
@@ -483,16 +354,19 @@ function Battle({ state, setError, celebrate, refresh, speed }) {
           <div className="row">
             <h2>{battle.oppName}</h2>
             <span className="muted">{battle.oppTitle}</span>
-            {modifierPills(battle.modifier).map((pill) => <span className="pill" key={pill}>{pill}</span>)}
-            {(battle.yourClubs || []).length > 0 && <span className="pill">Your clubs: {battle.yourClubs.join(', ')}</span>}
-            {(battle.oppClubs || []).length > 0 && <span className="pill">{battle.oppName}: {battle.oppClubs.join(', ')}</span>}
+            {battle.modifier.surge && <span className="pill">Rookie Surge</span>}
+            {battle.modifier.double && <span className="pill">Double or nothing</span>}
             {battle.phase === 'sudden' && <span className="pill">Sudden death</span>}
             {battle.streak > 0 && <span className="pill">Hot streak ×{battle.streak} pays at the buzzer</span>}
+            <FastToggle fast={fast} setFast={setFast} />
           </div>
+          {gold && <div className="jackpot-banner" role="status">MUSEUM GOLD JACKPOT BOX! (8 AUTOS)</div>}
+          {sealed && <PackSeal title={`${battle.oppName} is waiting`} detail="Slam the seal, then slam each card" fast={fast} tearing={false} onSlam={() => { play('crinkle'); play('thud'); setSealed(false); rip() }} onTorn={() => {}} />}
+          {!sealed && (
           <div className="two">
             <div className="battle-side">
               <p>You · {scores.your.toLocaleString()}</p>
-              {walking ? <Walkout card={walking} speed={speed} onDone={() => { setWalking(null); play('hit'); shake(walking.walkout === 'mythic'); revealOpp() }} /> : <CardFace card={yourCard} vip={state.user.vip} slam />}
+              {yourCard ? <ManualCard key={yourCard.uid} card={yourCard} vip={state.user.vip} fast={fast} onShown={() => { setYourShown(true); setNote('Slam their card.'); if (yourCard.flags?.museumGold) setGold(true) }} /> : <p className="muted">Slam the seal to deal.</p>}
             </div>
             <div>
               <div className="tug" aria-label="Score tug of war"><span style={{ width: `${width}%` }} /></div>
@@ -500,14 +374,14 @@ function Battle({ state, setError, celebrate, refresh, speed }) {
             </div>
             <div className="battle-side">
               <p>{battle.oppName} · {scores.opp.toLocaleString()}</p>
-              <CardFace card={oppCard} slam />
+              {yourShown && oppCard ? <ManualCard key={oppCard.uid} card={oppCard} fast={fast} onShown={showOpp} /> : <p className="muted">Their card stays sealed.</p>}
             </div>
           </div>
+          )}
           <div className="float-emotes">{(battle.emotes || []).slice(-4).map((item, index) => <span key={`${item.at}${index}`}>{item.emoji}</span>)}</div>
           <div className="row">
-            {battle.phase !== 'done' && !caughtUp && <button className="btn btn-gold" type="button" disabled={busy} onClick={rip}>Rip next</button>}
-            {battle.phase !== 'done' && <button className="btn" type="button" disabled={busy} onClick={() => slam(battle.id)}>Slam the rest</button>}
-            {caughtUp && <button className="btn btn-gold" type="button" disabled={busy} onClick={close}>Call the buzzer</button>}
+            {battle.phase !== 'done' && !caughtUp && yourShown && oppShown && <button className="btn btn-gold" type="button" disabled={busy} onClick={rip}>Draw next card</button>}
+            {caughtUp && yourShown && oppShown && <button className="btn btn-gold" type="button" disabled={busy} onClick={close}>Call the buzzer</button>}
             {battle.phase !== 'done' && ['🔥', '😱', '💀', '👑'].map((emoji) => (
               <button key={emoji} className="btn emote-bar" type="button" onClick={() => emote(emoji)}>{emoji}</button>
             ))}
@@ -541,10 +415,12 @@ function LiveRooms({ state, setError, celebrate, refresh }) {
   const [room, setRoom] = useState(null)
   const [code, setCode] = useState('')
   const [format, setFormat] = useState('hobby')
-  const [mods, setMods] = useState(EMPTY_MODS)
-  const [spotlight, setSpotlight] = useState(null)
+  const [club, setClub] = useState(state.clubs?.[0] || '')
+  const [surge, setSurge] = useState(false)
+  const [doubleDown, setDoubleDown] = useState(false)
+  const [shownUid, setShownUid] = useState('')
   const [notice, setNotice] = useState('')
-  const seen = useRef('')
+  const battleIds = Object.keys(state.costs).filter((id) => state.costs[id].battle)
 
   async function load() {
     setRooms((await api.rooms()).rooms)
@@ -557,17 +433,6 @@ function LiveRooms({ state, setError, celebrate, refresh }) {
     }, 1000)
     return () => clearInterval(timer)
   }, [room?.id, room?.phase])
-  useEffect(() => {
-    const me = room?.players?.find((player) => player.you)
-    const last = me?.cards?.at(-1)
-    if (last && last.uid !== seen.current) {
-      seen.current = last.uid
-      setSpotlight(last)
-      if (last.walkout === 'mythic') { play(last.isGrail ? 'grail' : 'mythic'); burst(); shake(true) }
-      else if (last.walkout) play('hit')
-    }
-  }, [room])
-
   async function act(fn) {
     setError('')
     try {
@@ -593,13 +458,10 @@ function LiveRooms({ state, setError, celebrate, refresh }) {
         <div className="panel stack">
           <h2>Open a private room</h2>
           {notice && <p className="sandbox">{notice}</p>}
-          <div className="choices">
-            {['hobby', 'bo3', 'showdown', 'hattrick', 'mini-war', 'wager'].map((id) => (
-              <button key={id} className={`choice ${format === id ? 'active' : ''}`} type="button" onClick={() => setFormat(id)}><b>{state.costs[id].label}</b><span className="muted">{state.costs[id].detail}</span></button>
-            ))}
-          </div>
-          <Modifiers value={mods} onChange={setMods} />
-          <button className="btn btn-gold" type="button" onClick={() => act(() => api.createRoom({ format, ...mods, listed: true }))}>Create room</button>
+          <PackPicker costs={state.costs} ids={battleIds} format={format} setFormat={setFormat} vip={state.user.vip} clubs={state.clubs} club={club} setClub={setClub} />
+          <label><input type="checkbox" checked={surge} onChange={(event) => setSurge(event.target.checked)} /> Rookie Surge</label>
+          <label><input type="checkbox" checked={doubleDown} onChange={(event) => setDoubleDown(event.target.checked)} /> Double-or-Nothing</label>
+          <button className="btn btn-gold" type="button" onClick={() => act(() => api.createRoom({ format, surge, double: doubleDown, listed: true, club: format === 'club' ? club : undefined }))}>Create room</button>
           <div className="row">
             <input value={code} onChange={(event) => setCode(event.target.value.toUpperCase())} placeholder="Room code" maxLength={6} />
             <button className="btn" type="button" onClick={() => act(() => api.join(code))}>Join code</button>
@@ -621,7 +483,9 @@ function LiveRooms({ state, setError, celebrate, refresh }) {
 
   const me = room.players.find((player) => player.you)
   const others = room.players.filter((player) => !player.you)
-  const yourScore = me?.score || 0
+  const last = me?.cards?.at(-1)
+  const faceUp = Boolean(last && shownUid === last.uid)
+  const yourScore = faceUp || !last ? (me?.score || 0) : Math.max(0, (me?.score || 0) - (last.score?.total || 0))
   const oppScore = others.reduce((sum, player) => sum + player.score, 0)
   const width = yourScore + oppScore === 0 ? 50 : (yourScore / (yourScore + oppScore)) * 100
   return (
@@ -629,7 +493,8 @@ function LiveRooms({ state, setError, celebrate, refresh }) {
       <div className="row">
         <h2>Room {room.code}</h2>
         <span className="pill">{room.phase}</span>
-        {modifierPills(room.modifier).map((pill) => <span className="pill" key={pill}>{pill}</span>)}
+        {room.modifier?.surge && <span className="pill">Rookie Surge</span>}
+        {room.modifier?.double && <span className="pill">Double or nothing</span>}
         <button className="btn btn-ghost" type="button" onClick={async () => {
           if (room.phase === 'done' || me?.forfeit) {
             setRoom(null)
@@ -656,9 +521,12 @@ function LiveRooms({ state, setError, celebrate, refresh }) {
       <div className="two">
         <div>
           <p>{me?.name} · {yourScore.toLocaleString()}</p>
-          {spotlight?.walkout && spotlight.uid === me?.cards?.at(-1)?.uid ? <Walkout card={spotlight} fast onDone={() => setSpotlight({ ...spotlight, walkout: null })} /> : <CardFace card={me?.cards?.at(-1)} vip={state.user.vip} slam />}
-          {room.phase !== 'lobby' && room.phase !== 'done' && me && me.reveal < me.total && (
-            <button className="btn btn-gold" type="button" onClick={() => act(() => api.advance(room.id))}>Rip your next card</button>
+          {last && !faceUp && <ManualCard key={last.uid} card={last} vip={state.user.vip} fast={localStorage.getItem('museum-fast') === '1'} onShown={() => setShownUid(last.uid)} />}
+          {last && faceUp && <CardFace card={last} vip={state.user.vip} slam />}
+          {!last && room.phase !== 'lobby' && <p className="muted">Draw a card. It stays face down until you slam it.</p>}
+          {last?.flags?.museumGold && faceUp && <div className="jackpot-banner">MUSEUM GOLD JACKPOT BOX! (8 AUTOS)</div>}
+          {room.phase !== 'lobby' && room.phase !== 'done' && me && me.reveal < me.total && (faceUp || !last) && (
+            <button className="btn btn-gold" type="button" onClick={() => act(() => api.advance(room.id))}>Draw your next card</button>
           )}
         </div>
         <div className="float-emotes">
@@ -778,7 +646,7 @@ function Missions({ user, onClaim }) {
   )
 }
 
-function Salon({ user, celebrate, refresh, setError }) {
+function Salon({ user, costs, celebrate, refresh, setError }) {
   const [tab, setTab] = useState('guide')
   const [guide, setGuide] = useState(null)
   const [board, setBoard] = useState(null)
@@ -814,13 +682,9 @@ function Salon({ user, celebrate, refresh, setError }) {
         </div>
       )}
       {tab === 'board' && board && (
-        <div className="layout">
-          {[['packs', 'Best pack'], ['cards', 'Best card'], ['streaks', 'Win streak'], ['wins', 'Wins']].map(([key, label]) => (
-            <div className="panel" key={key}>
-              <h3>{label}</h3>
-              <table className="table"><thead><tr><th>Gallery</th><th>{label}</th></tr></thead><tbody>{board[key].length === 0 && <tr><td colSpan={2}>No scores yet</td></tr>}{board[key].map((row, index) => <tr key={row.id}><td>{index + 1}. {row.name}{row.seed ? ' · gallery' : ''}</td><td>{row[key === 'packs' ? 'bestPack' : key === 'cards' ? 'bestCard' : key === 'streaks' ? 'streak' : 'wins']}</td></tr>)}</tbody></table>
-            </div>
-          ))}
+        <div className="stack">
+          <HallOfFame user={user} costs={costs} />
+          <LeaderTables board={board} />
         </div>
       )}
       {tab === 'history' && (
@@ -852,7 +716,7 @@ function Store({ state, setError, celebrate, refresh }) {
           }}>
             <b>{item.name}</b>
             <span className="muted">{item.detail}</span>
-            <strong>{item.sandbox ? item.price : item.gems ? `${item.gems} gems` : item.coins ? `${item.coins} coins` : 'Equip'}</strong>
+            <strong>{item.sandbox ? item.price : item.gems ? `${item.gems} gems` : `${item.coins} coins`}</strong>
           </button>
         ))}
       </div>
@@ -911,7 +775,6 @@ function Lab({ setError, celebrate, refresh, push }) {
       </div>
       <div className="panel stack">
         <h3>Live scoring</h3>
-        <p className="muted">Standard Museum, High-Roller Chase, Rookie Hunter, and Custom. Apply a mode, or edit the sheet and save it as Custom.</p>
         {['type', 'serial', 'player', 'bonus', 'streak'].map((group) => (
           <div key={group}>
             <h3>{group}</h3>
@@ -950,9 +813,8 @@ function Odds() {
       <h3>Odds inspector</h3>
       <p className="muted">{report.structure[format] || report.structure.hobby}</p>
       <div className="row">
-        {Object.keys(report.structure).map((id) => (
-          <button key={id} className={`btn ${format === id ? 'btn-gold' : ''}`} type="button" onClick={() => setFormat(id)}>{id}</button>
-        ))}
+        <button className={`btn ${format === 'hobby' ? 'btn-gold' : ''}`} type="button" onClick={() => setFormat('hobby')}>Hobby</button>
+        <button className={`btn ${format === 'hattrick' ? 'btn-gold' : ''}`} type="button" onClick={() => setFormat('hattrick')}>Hat-Trick</button>
       </div>
       {groups.map((group) => (
         <div key={group.slot}>
@@ -986,23 +848,13 @@ const ACHIEVEMENTS = [
   ['packs25', '25 packs'],
 ]
 
-function priceOf(cost, vip, tokens = 0) {
-  if (!cost) return ''
-  if (cost.gems && !cost.energy) return `${cost.gems} gems`
-  if (vip && cost.energy) return cost.gems ? `${cost.gems} gems · VIP energy` : 'VIP energy'
-  if (tokens && cost.label?.includes('Pack')) return 'token or energy'
-  const parts = []
-  if (cost.gems) parts.push(`${cost.gems} gems`)
-  if (cost.energy) parts.push(`${cost.energy} energy`)
-  if (cost.coinAlt) parts.push(`or ${cost.coinAlt} coins`)
-  return parts.join(' ')
-}
-
-function packLabel(opening, index) {
-  let cursor = 0
-  for (let pack = 0; pack < opening.packs.length; pack += 1) {
-    cursor += opening.packs[pack].length
-    if (index < cursor) return `Pack ${pack + 1} of ${opening.packs.length} · card ${index + 1}`
-  }
-  return `Card ${index + 1}`
+function Scores({ state, setError }) {
+  const [board, setBoard] = useState(null)
+  useEffect(() => { api.board().then(setBoard).catch((error) => setError(error.message)) }, [])
+  return (
+    <div className="stack">
+      <HallOfFame user={state.user} costs={state.costs} />
+      <LeaderTables board={board} />
+    </div>
+  )
 }

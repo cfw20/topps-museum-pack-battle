@@ -1,6 +1,7 @@
 import { suddenCard } from '../../server/engine.mjs'
+import { COSTS } from '../../server/game.mjs'
 
-const FORMATS = new Set(['hobby', 'bo3', 'hattrick', 'wager', 'showdown', 'mini-war', 'vault', 'rookie', 'relic', 'legends', 'pyt'])
+const FORMATS = new Set(Object.entries(COSTS).filter(([, cost]) => cost.battle).map(([id]) => id))
 
 export function mulberry32(seed) {
   let a = seed >>> 0

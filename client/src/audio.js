@@ -56,6 +56,15 @@ export function play(kind) {
   if (muted) return
   try {
     if (kind === 'tear') noise(0.28, 0.18)
+    if (kind === 'crinkle') noise(0.36, 0.24)
+    if (kind === 'thud') {
+      tone(68, 0.16, 'sine', 0.09)
+      tone(140, 0.08, 'triangle', 0.04, 0.04)
+    }
+    if (kind === 'heartbeat') {
+      tone(92, 0.12, 'sine', 0.07)
+      tone(64, 0.18, 'sine', 0.06, 0.16)
+    }
     if (kind === 'flip') tone(520, 0.08, 'triangle', 0.04)
     if (kind === 'charge') {
       tone(196, 0.4, 'sine', 0.05)

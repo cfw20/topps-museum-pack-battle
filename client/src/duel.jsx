@@ -1,51 +1,31 @@
-import { useContext, useState } from 'react'
+import { useState } from 'react'
 import { api } from './api.js'
 import { play } from './audio.js'
-import { CardFace, TableContext, Walkout, bannerFor } from './card.jsx'
+import { CardFace } from './card.jsx'
 import { decodeChallenge, encodeChallenge, seededSudden } from './challenge.js'
-import { EMPTY_MODS, Modifiers, modifierPills } from './options.jsx'
+import { PackPicker } from './packs.jsx'
+import { ManualCard } from './reveal.jsx'
 import { streakBonus } from '../../server/scoring.mjs'
-
-const FORMATS = ['hobby', 'bo3', 'hattrick', 'showdown', 'wager', 'mini-war']
 
 function sum(cards) {
   return (cards || []).reduce((total, card) => total + (card.score?.total || 0), 0)
 }
 
-function Formats({ costs, format, setFormat, vip }) {
-  return (
-    <div className="choices">
-      {FORMATS.map((id) => (
-        <button key={id} type="button" className={`choice ${format === id ? 'active' : ''}`} onClick={() => setFormat(id)}>
-          <b>{costs[id].label}</b>
-          <span className="muted">{costs[id].detail}</span>
-          <span className="muted">{costText(costs[id], vip)}</span>
-        </button>
-      ))}
-    </div>
-  )
-}
-
-function costText(cost, vip) {
-  if (cost.gems && !cost.energy) return `${cost.gems} gems`
-  if (vip && cost.energy) return cost.gems ? `${cost.gems} gems · VIP energy` : 'VIP energy'
-  const parts = []
-  if (cost.gems) parts.push(`${cost.gems} gems`)
-  if (cost.energy) parts.push(`${cost.energy} energy`)
-  return parts.join(' ')
+function Formats({ costs, format, setFormat, vip, clubs, club, setClub }) {
+  const ids = Object.keys(costs).filter((id) => costs[id].battle)
+  return <PackPicker costs={costs} ids={ids} format={format} setFormat={setFormat} vip={vip} clubs={clubs} club={club} setClub={setClub} />
 }
 
 function Stage({ card, vip, action, onAction, busy }) {
-  const [walking, setWalking] = useState(Boolean(card?.walkout))
+  const [shown, setShown] = useState(false)
   if (!card) return null
-  const { speed } = useContext(TableContext)
+  const fast = localStorage.getItem('museum-fast') === '1'
   return (
     <div className="stack">
       <div className="stage-row">
-        {walking ? <Walkout card={card} speed={speed} onDone={() => { setWalking(false); play(card.walkout === 'mythic' ? (card.isGrail ? 'grail' : 'mythic') : 'hit') }} /> : <CardFace card={card} vip={vip} slam />}
-        {!walking && card.walkout && <div className="hit-banner">{bannerFor(card)}</div>}
+        {shown ? <CardFace card={card} vip={vip} slam /> : <ManualCard card={card} vip={vip} fast={fast} onShown={() => setShown(true)} />}
       </div>
-      {!walking && <button className="btn btn-gold" type="button" disabled={busy} onClick={onAction}>{action}</button>}
+      {shown && <button className="btn btn-gold" type="button" disabled={busy} onClick={onAction}>{action}</button>}
     </div>
   )
 }
@@ -62,7 +42,9 @@ function Emotes({ onSend }) {
 
 export function PassAndPlay({ state, celebrate, refresh, setError }) {
   const [format, setFormat] = useState('hattrick')
-  const [mods, setMods] = useState(EMPTY_MODS)
+  const [club, setClub] = useState(state.clubs?.[0] || '')
+  const [surge, setSurge] = useState(false)
+  const [doubleDown, setDoubleDown] = useState(false)
   const [guest, setGuest] = useState('Night Guest')
   const [busy, setBusy] = useState(false)
   const [table, setTable] = useState(null)
@@ -71,13 +53,15 @@ export function PassAndPlay({ state, celebrate, refresh, setError }) {
     setBusy(true)
     setError('')
     try {
-      const entered = await api.enterDuel(format, mods.double)
-      const yours = await api.freshOpening(format, { ...mods, neutral: false })
-      const theirs = await api.freshOpening(format, { ...mods, neutral: true })
+      const entered = await api.enterDuel(format, doubleDown)
+      const picked = format === 'club' ? club : undefined
+      const yours = await api.freshOpening(format, { surge, neutral: false, club: picked })
+      const theirs = await api.freshOpening(format, { surge, neutral: true, club: picked })
       const size = Math.min(yours.opening.cards.length, theirs.opening.cards.length)
       setTable({
         format,
-        mods,
+        surge,
+        doubleDown,
         you: yours.opening.cards.slice(0, size),
         opp: theirs.opening.cards.slice(0, size),
         names: [state.user.name || 'You', guest.trim() || 'Night Guest'],
@@ -109,9 +93,9 @@ export function PassAndPlay({ state, celebrate, refresh, setError }) {
       const bonus = table.bonus || streakBonus(sum(table.you.slice(0, table.main)), state.user.streak, guide.weights)
       const your = sum(table.you) + bonus
       const opp = sum(table.opp)
-      if ((table.mods.suddenAlways && table.sudden < 1) || (your === opp && table.sudden < 3)) {
-        const extraYou = (await api.sudden(table.mods)).card
-        const extraOpp = (await api.sudden(table.mods)).card
+      if (your === opp && table.sudden < 3) {
+        const extraYou = (await api.sudden(table.surge)).card
+        const extraOpp = (await api.sudden(table.surge)).card
         patch({
           you: [...table.you, extraYou],
           opp: [...table.opp, extraOpp],
@@ -128,7 +112,7 @@ export function PassAndPlay({ state, celebrate, refresh, setError }) {
         cards: table.you,
         result,
         format: table.format,
-        modifier: table.mods,
+        modifier: { surge: table.surge, double: table.doubleDown },
         score: your,
         oppScore: opp,
         oppName: table.names[1],
@@ -151,8 +135,9 @@ export function PassAndPlay({ state, celebrate, refresh, setError }) {
         <h2>Pass-and-play</h2>
         <p className="muted">Two players, one device. Rip a card, hand it over, then rip the answer. The gallery on this browser pays the entry and keeps its cards.</p>
         <label className="row">Rival name <input value={guest} maxLength={18} onChange={(event) => setGuest(event.target.value)} /></label>
-        <Formats costs={state.costs} format={format} setFormat={setFormat} vip={state.user.vip} />
-        <Modifiers value={mods} onChange={setMods} />
+        <Formats costs={state.costs} format={format} setFormat={setFormat} vip={state.user.vip} clubs={state.clubs} club={club} setClub={setClub} />
+        <label><input type="checkbox" checked={surge} onChange={(event) => setSurge(event.target.checked)} /> Rookie Surge · rookies score ×1.5</label>
+        <label><input type="checkbox" checked={doubleDown} onChange={(event) => setDoubleDown(event.target.checked)} /> Double-or-Nothing · stake 800 coins</label>
         <button className="btn btn-gold" type="button" disabled={busy} onClick={start}>Deal the packs</button>
       </div>
     )
@@ -166,7 +151,8 @@ export function PassAndPlay({ state, celebrate, refresh, setError }) {
     <div className="panel stack">
       <div className="row">
         <h2>{table.names[0]} vs {table.names[1]}</h2>
-        {modifierPills(table.mods).map((pill) => <span className="pill" key={pill}>{pill}</span>)}
+        {table.surge && <span className="pill">Rookie Surge</span>}
+        {table.doubleDown && <span className="pill">Double or nothing</span>}
         {table.sudden > 0 && <span className="pill">Sudden death {table.sudden}</span>}
         <button className="btn btn-ghost" type="button" onClick={() => { setTable(null); refresh() }}>Leave the table</button>
       </div>
@@ -202,7 +188,9 @@ export function PassAndPlay({ state, celebrate, refresh, setError }) {
 export function Challenge({ state, celebrate, refresh, setError }) {
   const [side, setSide] = useState('issue')
   const [format, setFormat] = useState('hattrick')
-  const [mods, setMods] = useState(EMPTY_MODS)
+  const [club, setClub] = useState(state.clubs?.[0] || '')
+  const [surge, setSurge] = useState(false)
+  const [doubleDown, setDoubleDown] = useState(false)
   const [busy, setBusy] = useState(false)
   const [pack, setPack] = useState(null)
   const [code, setCode] = useState(sessionStorage.getItem('museum-last-challenge') || '')
@@ -215,19 +203,17 @@ export function Challenge({ state, celebrate, refresh, setError }) {
     setError('')
     try {
       const entered = await api.enterDuel(format, false)
-      const opened = await api.freshOpening(format, { ...mods, double: false, neutral: false })
+      const picked = format === 'club' ? club : undefined
+      const opened = await api.freshOpening(format, { surge, neutral: false, club: picked })
       const bank = await api.bankOpening(opened.opening.cards, format)
       const guide = await api.guide()
       const seed = crypto.getRandomValues(new Uint32Array(1))[0]
       const next = await encodeChallenge({
         v: 1,
         format,
-        surge: mods.surge,
-        relicRampage: mods.relicRampage,
-        lowNumber: mods.lowNumber,
-        legendBoost: mods.legendBoost,
-        suddenAlways: mods.suddenAlways,
-        double: mods.double,
+        surge,
+        double: doubleDown,
+        club: picked,
         name: state.user.name || 'Curator',
         streak: state.user.streak,
         seed,
@@ -261,14 +247,7 @@ export function Challenge({ state, celebrate, refresh, setError }) {
     try {
       const decoded = await decodeChallenge(paste || code)
       const entered = await api.enterDuel(decoded.format, Boolean(decoded.double))
-      const opened = await api.freshOpening(decoded.format, {
-        surge: Boolean(decoded.surge),
-        relicRampage: Boolean(decoded.relicRampage),
-        lowNumber: Boolean(decoded.lowNumber),
-        legendBoost: Boolean(decoded.legendBoost),
-        suddenAlways: Boolean(decoded.suddenAlways),
-        neutral: false,
-      })
+      const opened = await api.freshOpening(decoded.format, { surge: Boolean(decoded.surge), neutral: false, club: decoded.club })
       const size = Math.min(decoded.cards.length, opened.opening.cards.length)
       setFight({
         code: { ...decoded, cards: decoded.cards.slice(0, size) },
@@ -298,14 +277,8 @@ export function Challenge({ state, celebrate, refresh, setError }) {
       const theirBonus = fight.theirBonus || streakBonus(theirMain, fight.code.streak || 0, fight.code.weights || guide.weights)
       const mine = sum(fight.mine) + myBonus
       const theirs = sum(fight.code.cards) + theirBonus
-      const modsNow = {
-        surge: Boolean(fight.code.surge),
-        relicRampage: Boolean(fight.code.relicRampage),
-        lowNumber: Boolean(fight.code.lowNumber),
-        legendBoost: Boolean(fight.code.legendBoost),
-      }
-      if ((fight.code.suddenAlways && fight.sudden < 1) || (mine === theirs && fight.sudden < 3)) {
-        const extraYou = (await api.sudden(modsNow)).card
+      if (mine === theirs && fight.sudden < 3) {
+        const extraYou = (await api.sudden(Boolean(fight.code.surge))).card
         const extraThem = seededSudden(fight.code, fight.sudden + 1)
         setFight({
           ...fight,
@@ -325,14 +298,7 @@ export function Challenge({ state, celebrate, refresh, setError }) {
         cards: fight.mine,
         result,
         format: fight.code.format,
-        modifier: {
-          surge: Boolean(fight.code.surge),
-          double: Boolean(fight.code.double),
-          relicRampage: Boolean(fight.code.relicRampage),
-          lowNumber: Boolean(fight.code.lowNumber),
-          legendBoost: Boolean(fight.code.legendBoost),
-          suddenAlways: Boolean(fight.code.suddenAlways),
-        },
+        modifier: { surge: Boolean(fight.code.surge), double: Boolean(fight.code.double) },
         score: mine,
         oppScore: theirs,
         oppName: fight.code.name,
@@ -359,8 +325,9 @@ export function Challenge({ state, celebrate, refresh, setError }) {
         <div className="panel stack">
           <h2>Challenge code</h2>
           <p className="muted">Rip your pack, then send the code. A friend pastes it on their own phone and rips against your locked cards.</p>
-          <Formats costs={state.costs} format={format} setFormat={setFormat} vip={state.user.vip} />
-          <Modifiers value={mods} onChange={setMods} />
+          <Formats costs={state.costs} format={format} setFormat={setFormat} vip={state.user.vip} clubs={state.clubs} club={club} setClub={setClub} />
+          <label><input type="checkbox" checked={surge} onChange={(event) => setSurge(event.target.checked)} /> Rookie Surge</label>
+          <label><input type="checkbox" checked={doubleDown} onChange={(event) => setDoubleDown(event.target.checked)} /> Friend stakes Double-or-Nothing</label>
           <button className="btn btn-gold" type="button" disabled={busy} onClick={issue}>Rip and lock a code</button>
           {code && <p className="muted">A previous code is still in this tab. Open Answer a code to use it, or issue a new one.</p>}
         </div>
@@ -401,19 +368,20 @@ export function Challenge({ state, celebrate, refresh, setError }) {
         <div className="panel stack">
           <div className="row">
             <h2>You vs {fight.code.name}</h2>
-            {modifierPills(fight.code).map((pill) => <span className="pill" key={pill}>{pill}</span>)}
+            {fight.code.surge && <span className="pill">Rookie Surge</span>}
+            {fight.code.double && <span className="pill">Double or nothing</span>}
             {fight.sudden > 0 && <span className="pill">Sudden death {fight.sudden}</span>}
             <button className="btn btn-ghost" type="button" onClick={() => { setFight(null); refresh() }}>Leave</button>
           </div>
           <div className="two">
             <div className="battle-side">
               <p>You · {(fight.mineScore ?? sum(fight.mine.slice(0, fight.phase === 'you' ? fight.n : fight.n + 1))).toLocaleString()}</p>
-              {fight.phase === 'you' ? <Stage key={fight.mine[fight.n].uid} card={fight.mine[fight.n]} vip={state.user.vip} busy={busy} action="Reveal their card" onAction={() => setFight({ ...fight, phase: 'both' })} /> : <CardFace card={fight.mine[fight.n]} vip={state.user.vip} slam />}
+              {fight.phase === 'you' ? <Stage key={fight.mine[fight.n].uid} card={fight.mine[fight.n]} vip={state.user.vip} busy={busy} action="Their card is sealed" onAction={() => setFight({ ...fight, phase: 'theirs' })} /> : <CardFace card={fight.mine[fight.n]} vip={state.user.vip} slam />}
             </div>
-            <p className="muted">{fight.phase === 'you' ? 'Your card first.' : 'Their locked card answers.'}</p>
+            <p className="muted">{fight.phase === 'you' ? 'Slam your card first.' : fight.phase === 'theirs' ? 'Slam their locked card.' : 'Both cards are on the table.'}</p>
             <div className="battle-side">
               <p>{fight.code.name} · {(fight.theirScore ?? sum(fight.code.cards.slice(0, fight.phase === 'both' || fight.phase === 'done' ? fight.n + 1 : fight.n))).toLocaleString()}</p>
-              {(fight.phase === 'both' || fight.phase === 'done') && <CardFace card={fight.code.cards[fight.n]} slam />}
+              {fight.phase === 'theirs' ? <Stage key={fight.code.cards[fight.n].uid} card={fight.code.cards[fight.n]} busy={busy} action="Put it on the table" onAction={() => setFight({ ...fight, phase: 'both' })} /> : (fight.phase === 'both' || fight.phase === 'done') ? <CardFace card={fight.code.cards[fight.n]} slam /> : <p className="muted">Still sealed.</p>}
             </div>
           </div>
           {fight.phase === 'both' && fight.n < fight.mine.length - 1 && <button className="btn btn-gold" type="button" onClick={() => setFight({ ...fight, n: fight.n + 1, phase: 'you' })}>Next card</button>}

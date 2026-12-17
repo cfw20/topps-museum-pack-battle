@@ -24,7 +24,7 @@ const remote = {
   rename: (name) => request('/api/profile', { method: 'POST', body: { name } }),
   daily: () => request('/api/daily', { method: 'POST', body: {} }),
   claim: (id) => request(`/api/missions/${id}/claim`, { method: 'POST', body: {} }),
-  rip: (format, opts) => request('/api/rip', { method: 'POST', body: { format, ...(opts || {}) } }),
+  rip: (format, opts = {}) => request('/api/rip', { method: 'POST', body: { format, ...(opts || {}) } }),
   buy: (id) => request(`/api/store/${id}`, { method: 'POST', body: {} }),
   fuse: (mode) => request('/api/fuse', { method: 'POST', body: { mode } }),
   vault: () => request('/api/vault'),

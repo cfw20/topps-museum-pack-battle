@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { api } from './api.js'
 import { play } from './audio.js'
-import { CardFace } from './card.jsx'
 import { EMPTY_MODS, Modifiers } from './options.jsx'
+import { OpeningTheater } from './reveal.jsx'
 
 const RIVALS = [
   ['prodigy', 'The Prodigy'],
@@ -19,7 +19,9 @@ export function Tournament({ state, celebrate, refresh, setError }) {
   const [size, setSize] = useState(4)
   const [mods, setMods] = useState(EMPTY_MODS)
   const [bracket, setBracket] = useState(null)
+  const [rip, setRip] = useState(null)
   const [busy, setBusy] = useState(false)
+  const settled = useRef(false)
 
   async function start() {
     setBusy(true)
@@ -58,15 +60,35 @@ export function Tournament({ state, celebrate, refresh, setError }) {
     try {
       const yours = await api.freshOpening('hobby', { ...bracket.mods, neutral: false })
       const opp = await api.freshOpening('hobby', { ...bracket.mods, neutral: true, persona: match.persona })
-      await api.bankOpening(yours.opening.cards, 'hobby')
-      const yourScore = yours.opening.score
-      const oppScore = opp.opening.score
+      settled.current = false
+      setRip({
+        opening: yours.opening,
+        oppScore: opp.opening.score,
+        oppBest: best(opp.opening.cards),
+        match,
+      })
+    } catch (error) {
+      setError(error.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function settleRip() {
+    if (settled.current || !rip || !bracket) return
+    settled.current = true
+    const { opening, oppScore, oppBest, match } = rip
+    const round = bracket.rounds[bracket.roundIndex]
+    try {
+      const banked = await api.bankOpening(opening.cards, 'hobby')
+      celebrate(banked)
+      const yourScore = opening.score
       const win = yourScore >= oppScore
-      const nextRounds = bracket.rounds.map((items, index) => (index === bracket.roundIndex ? items.map((item) => (item === match ? { ...item, played: true, yourScore, oppScore, win, yourBest: best(yours.opening.cards), oppBest: best(opp.opening.cards), cards: yours.opening.cards } : item)) : items))
-      const userCards = [...bracket.userCards, ...yours.opening.cards]
+      const nextRounds = bracket.rounds.map((items, index) => (index === bracket.roundIndex ? items.map((item) => (item === match ? { ...item, played: true, yourScore, oppScore, win, yourBest: best(opening.cards), oppBest, cards: opening.cards } : item)) : items))
+      const userCards = [...bracket.userCards, ...opening.cards]
       const reached = bracket.reached + (win ? 1 : 0)
       let rounds = nextRounds
-      let done = !win || round.length === 1
+      const done = !win || round.length === 1
       if (win && round.length > 1) {
         const winners = nextRounds[bracket.roundIndex].map(winnerOf)
         rounds = [...nextRounds, await fillSpectators(pair(winners), bracket.mods)]
@@ -74,9 +96,8 @@ export function Tournament({ state, celebrate, refresh, setError }) {
       setBracket({ ...bracket, rounds, roundIndex: win && round.length > 1 ? bracket.roundIndex + 1 : bracket.roundIndex, userCards, reached, champion: win && round.length === 1, done })
       play(win ? 'hit' : 'lose')
     } catch (error) {
+      settled.current = false
       setError(error.message)
-    } finally {
-      setBusy(false)
     }
   }
 
@@ -144,15 +165,23 @@ export function Tournament({ state, celebrate, refresh, setError }) {
           </div>
         ))}
       </div>
-      {mine && !mine.played && (
+      {rip && (
+        <OpeningTheater
+          key={rip.opening.id}
+          opening={rip.opening}
+          fast={false}
+          vip={state.user.vip}
+          onSummary={settleRip}
+          onExit={() => setRip(null)}
+        />
+      )}
+      {!rip && mine && !mine.played && (
         <button className="btn btn-gold" type="button" disabled={busy} onClick={playMatch}>Rip your {roundName(bracket.size, bracket.roundIndex, round.length)} box</button>
       )}
-      {mine?.played && (
+      {!rip && mine?.played && (
         <div className="stack">
           <p>{mine.win ? 'You advance.' : 'You are out of the bracket.'} {mine.yourScore.toLocaleString()} – {mine.oppScore.toLocaleString()} vs {mine.away.name}</p>
-          <div className="grid-cards gallery-grid">
-            {(mine.cards || []).slice(0, 8).map((card) => <CardFace key={card.uid} card={card} compact />)}
-          </div>
+          <p className="muted">Those cards stayed sealed until you slammed them.</p>
         </div>
       )}
       {bracket.done && <button className="btn btn-gold" type="button" disabled={busy} onClick={finish}>{bracket.champion ? 'Lift the prize' : 'Take the consolation'}</button>}
