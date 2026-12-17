@@ -59,7 +59,7 @@ export function Inspect({ card, onClose }) {
                 {credit.illustrated
                   ? `${credit.name}: illustrated museum portrait`
                   : <>{credit.name}: {credit.credit} · {credit.license} · <CreditLink credit={credit} /></>}
-                {credit.signature && credit.signature.kind !== 'ink' ? <> · signature: {credit.signature.credit || 'Wikimedia Commons'}</> : null}
+                {credit.signature?.src ? <> · signature: {credit.signature.credit || 'Wikimedia Commons'}</> : <> · signature: no public signature</>}
               </p>
             ))}
           </div>

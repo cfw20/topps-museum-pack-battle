@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { play } from './audio.js'
 import { clubLine, inkSheen, inkTone, initials, kitOf, portraitFor, signatureFor } from './visuals.js'
 
@@ -164,24 +164,9 @@ function FallbackArt({ name, club }) {
 }
 
 function InkMark({ name, tone }) {
-  const gid = useId().replace(/:/g, '')
   const sig = signatureFor(name)
   const sheen = inkSheen(tone)
-  if (sig?.kind === 'ink' && sig.d) {
-    return (
-      <svg className="ink-svg" viewBox={sig.viewBox} aria-hidden="true">
-        <defs>
-          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={sheen[0]} />
-            <stop offset="46%" stopColor={sheen[1]} />
-            <stop offset="100%" stopColor={sheen[2]} />
-          </linearGradient>
-        </defs>
-        <path d={sig.d} fill={`url(#${gid})`} />
-      </svg>
-    )
-  }
-  if (!sig?.src) return null
+  if (!sig?.src || (sig.kind !== 'wikidata' && sig.kind !== 'commons')) return null
   return (
     <span
       className="sig-mask"
@@ -198,10 +183,10 @@ function Signature({ card }) {
   if (!card.signatureCount || card.signatureCount > 3) return null
   const tone = inkTone(card)
   const archival = !card.isBook
-  const names = (card.subjects || []).slice(0, 3)
+  const names = (card.subjects || []).slice(0, 3).filter((subject) => signatureFor(subject.name)?.src)
   return (
-    <div className={`autograph ink-${tone}${archival ? ' is-archival' : ''} count-${names.length}`} aria-hidden="true">
-      {names.map((subject) => <InkMark key={subject.name} name={subject.name} tone={tone} />)}
+    <div className={`autograph ink-${tone}${archival ? ' is-archival' : ''} count-${Math.max(names.length, 1)}`} aria-hidden="true">
+      {names.length ? names.map((subject) => <InkMark key={subject.name} name={subject.name} tone={tone} />) : <span className="sig-missing">No public signature</span>}
     </div>
   )
 }

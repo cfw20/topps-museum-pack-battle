@@ -67,12 +67,10 @@ export function portraitFor(name) {
 
 export function signatureFor(name) {
   const row = signatures.players?.[normName(name)]
-  if (!row?.file) return null
+  if (!row || (row.kind !== 'wikidata' && row.kind !== 'commons') || !row.file) return { kind: 'unavailable', src: '' }
   return {
     src: `${import.meta.env.BASE_URL}signatures/${row.file}`,
-    kind: row.kind || 'ink',
-    d: row.d || '',
-    viewBox: row.viewBox || '0 0 200 80',
+    kind: row.kind,
     credit: row.credit || '',
     license: row.license || '',
     source: row.source || '',

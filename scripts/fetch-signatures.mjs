@@ -2,7 +2,6 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildSignature, jerseyFor, signatureSvg } from './ink-signature.mjs'
 import { checklistPeople, slugOf } from './people.mjs'
 import { normName } from '../server/players.mjs'
 import { TITLE, licenseOk, strip, wiki } from './wiki-meta.mjs'
@@ -13,7 +12,6 @@ const cacheDir = join(root, 'data/cache')
 const rawDir = join(cacheDir, 'sig-raw')
 const titleCachePath = join(cacheDir, 'wiki-titles-sigs.json')
 const manifestPath = join(root, 'client/src/data/signatures.json')
-const sportsPath = join(cacheDir, 'sportsdb.json')
 const only = argValue('--only')
 const force = process.argv.includes('--force')
 
@@ -168,7 +166,6 @@ const people = checklistPeople().filter((person) => {
 })
 
 const titleCache = readJson(titleCachePath, {})
-const sports = readJson(sportsPath, {})
 const titles = []
 for (const person of people) {
   let title = TITLE[person.name] || person.name
@@ -211,7 +208,7 @@ for (const person of people) {
     }
   }
   if (!info) {
-    console.log(`sig ${person.name} ink`)
+    console.log(`sig ${person.name} unavailable`)
     continue
   }
   console.log(`sig ${person.name} ${kind} ${info.fileName}`)
@@ -239,11 +236,7 @@ for (const person of people) {
     }
     continue
   }
-  const jersey = jerseyFor(person.key, sports[person.key]?.number)
-  const sig = buildSignature(person.name, jersey)
-  const file = `${slugOf(person.name)}.svg`
-  writeFileSync(join(outDir, file), signatureSvg(sig))
-  players[person.key] = { file, kind: 'ink', viewBox: sig.viewBox, d: sig.d, jersey }
+  players[person.key] = { kind: 'unavailable' }
 }
 
 if (!only) {
@@ -262,7 +255,7 @@ const counts = {
   verifiedReal: Object.values(players).filter((row) => row.kind === 'wikidata' || row.kind === 'commons').length,
   wikidata: Object.values(players).filter((row) => row.kind === 'wikidata').length,
   commons: Object.values(players).filter((row) => row.kind === 'commons').length,
-  inkFallback: Object.values(players).filter((row) => row.kind === 'ink').length,
+  unavailable: Object.values(players).filter((row) => row.kind === 'unavailable').length,
 }
 writeFileSync(manifestPath, `${JSON.stringify({ counts, players }, null, 2)}\n`)
 console.log(`signatures ${JSON.stringify(counts)}`)

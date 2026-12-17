@@ -269,19 +269,21 @@ for (const row of Object.values(portraits.players)) assert.doesNotMatch(row.sour
 const unique = new Set([...names].map((name) => normName(name)))
 assert.equal(signatures.counts.players, unique.size, 'signature manifest covers every checklist player')
 assert.equal(signatures.counts.verifiedReal, signatures.counts.wikidata + signatures.counts.commons)
-assert.equal(signatures.counts.inkFallback + signatures.counts.verifiedReal, signatures.counts.players)
+assert.equal(signatures.counts.unavailable + signatures.counts.verifiedReal, signatures.counts.players)
+assert.equal(signatures.counts.inkFallback || 0, 0, 'generated ink signatures are not shipped')
 for (const name of names) {
   const row = signatures.players[normName(name)]
-  assert.ok(row, `missing signature ${name}`)
-  assert.equal(existsSync(fileURLToPath(new URL(`../client/public/signatures/${row.file}`, import.meta.url))), true, row.file)
-  if (row.kind === 'ink') {
-    assert.ok(row.d && row.viewBox, `${name} ink path`)
-    assert.match(row.file, /\.svg$/)
+  assert.ok(row, `missing signature row ${name}`)
+  assert.equal(row.kind === 'ink' || Boolean(row.d), false, `${name} must not use a generated signature`)
+  if (row.kind === 'unavailable') {
+    assert.equal(row.file || '', '')
   } else {
     assert.ok(row.kind === 'wikidata' || row.kind === 'commons', `${name} signature kind`)
     assert.match(row.file, /\.png$/)
+    assert.equal(existsSync(fileURLToPath(new URL(`../client/public/signatures/${row.file}`, import.meta.url))), true, row.file)
   }
 }
+assert.equal(signatures.players[normName('Jude Bellingham')].kind, 'unavailable', 'no public Jude Bellingham signature')
 if (portraits.counts) {
   const cutoutSum = portraits.counts.thesportsdb + portraits.counts.wikimedia + (portraits.counts.thesportsdbRembg || 0) + portraits.counts.illustrated
   assert.equal(cutoutSum, portraits.counts.players, 'cutout counts')
@@ -293,7 +295,7 @@ if (portraits.counts) {
   }
 }
 
-console.log(`self-check ok · inserts ${(inserts / samples * 100).toFixed(1)}% · wager inserts ${(chaseInserts / samples * 100).toFixed(1)}% · numbered cards 4 · names ${names.length} · photos ${photos} · gallery ${deck.length} · signatures real ${signatures.counts.verifiedReal} ink ${signatures.counts.inkFallback}`)
+console.log(`self-check ok · inserts ${(inserts / samples * 100).toFixed(1)}% · wager inserts ${(chaseInserts / samples * 100).toFixed(1)}% · numbered cards 4 · names ${names.length} · photos ${photos} · gallery ${deck.length} · signatures real ${signatures.counts.verifiedReal} unavailable ${signatures.counts.unavailable}`)
 
 function assertHobbyPack(cards, { forceInsert = false } = {}) {
   assert.equal(cards.length, 8)
