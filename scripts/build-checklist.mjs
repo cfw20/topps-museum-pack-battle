@@ -197,6 +197,24 @@ subsets.grail = [
 ]
 console.log('grail: 1')
 
+// Active players whose 2025–26 club (after the January 2026 window) differs from the printed checklist.
+const CLUB_2025_26 = {
+  'Heung-Min Son': 'Los Angeles FC',
+  'Kingsley Coman': 'Al-Nassr FC',
+  'Jordan Henderson': 'Brentford FC',
+  'Kyle Walker': 'Burnley FC',
+  'Harry Kane': 'FC Bayern München',
+  'Robert Lewandowski': 'FC Barcelona',
+}
+for (const cards of Object.values(subsets)) {
+  for (const card of cards) {
+    for (const subject of card.subjects) {
+      const club = CLUB_2025_26[subject.name]
+      if (club) subject.club = club
+    }
+  }
+}
+
 const rookies = subsets.base.filter((c) => c.subjects[0].rookie).map((c) => c.subjects[0].name)
 console.log(`base rookies: ${rookies.length}`)
 if (rookies.length !== 26) throw new Error(`Expected 26 base rookies, got ${rookies.length}`)

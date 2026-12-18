@@ -1,8 +1,8 @@
 {
   "counts": {
     "players": 230,
-    "thesportsdb": 195,
-    "wikimedia": 32,
+    "thesportsdb": 188,
+    "wikimedia": 39,
     "thesportsdbRembg": 0,
     "illustrated": 3
   },
@@ -812,10 +812,10 @@
       "file": "bruno-guimaraes.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/kd16421793611636.png"
+      "origin": "wikimedia",
+      "credit": "Clubhouse TV",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bruno_Guimar%C3%A3es.png"
     },
     "brennan johnson": {
       "file": "brennan-johnson.webp",
@@ -830,10 +830,10 @@
       "file": "bernardo-silva.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/zfv07e1788114024.png"
+      "origin": "wikimedia",
+      "credit": "Equipos de fútbol",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Manchester_City_2025_06_26_Juventus_(Bernardo_Silva).jpg"
     },
     "dusan vlahovic": {
       "file": "dusan-vlahovic.webp",
@@ -857,19 +857,19 @@
       "file": "emiliano-martinez.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/8434nm1793651449.png"
+      "origin": "wikimedia",
+      "credit": "u/reepers_hellcat",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:St._Louis_City_vs_Aston_Villa_(Jul_2025)_14_(Emiliano_Mart%C3%ADnez).jpg"
     },
     "ferran torres": {
       "file": "ferran-torres.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/zk8mws1797106303.png"
+      "origin": "wikimedia",
+      "credit": "Junta de Andalucía",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_04_26_Final_de_la_Copa_del_Rey_(Ferr%C3%A1n_Torres).jpg"
     },
     "federico valverde": {
       "file": "federico-valverde.webp",
@@ -929,10 +929,10 @@
       "file": "morgan-rogers.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/rlyedx1787689763.png"
+      "origin": "wikimedia",
+      "credit": "MintyGel",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Morgan_Rogers_April_2026_(cropped).jpg"
     },
     "nico williams": {
       "file": "nico-williams.webp",
@@ -983,10 +983,10 @@
       "file": "sandro-tonali.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/v6r6dh1789397617.png"
+      "origin": "wikimedia",
+      "credit": "Timmy96",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sandro_Tonali_24052026_(1).jpg"
     },
     "savinho": {
       "file": "savinho.webp",
@@ -1001,10 +1001,10 @@
       "file": "nick-woltemade.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/v8igd21795364513.png"
+      "origin": "wikimedia",
+      "credit": "Timmy96",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nick_Woltemade_24052026_(2).jpg"
     },
     "sergio aguero": {
       "file": "sergio-aguero.webp",
@@ -1866,9 +1866,9 @@
       "illustrated": false,
       "cutout": true,
       "origin": "wikimedia",
-      "credit": "Bryan Berlin",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg"
+      "credit": "Timmy96",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_06042025_(2).jpg"
     },
     "gennaro gattuso": {
       "file": "gennaro-gattuso.webp",

@@ -334,6 +334,10 @@ export const SHORT_CLUB = {
   'AC Milan': 'Milan',
   'Rangers F.C.': 'Rangers',
   'KRC Genk': 'Genk',
+  'Los Angeles FC': 'LAFC',
+  'Al-Nassr FC': 'Al-Nassr',
+  'Brentford FC': 'Brentford',
+  'Burnley FC': 'Burnley',
 }
 
 export function shortClub(club) {
