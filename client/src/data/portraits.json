@@ -1,8 +1,8 @@
 {
   "counts": {
     "players": 230,
-    "thesportsdb": 195,
-    "wikimedia": 32,
+    "thesportsdb": 193,
+    "wikimedia": 34,
     "thesportsdbRembg": 0,
     "illustrated": 3
   },
@@ -812,10 +812,10 @@
       "file": "bruno-guimaraes.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/kd16421793611636.png"
+      "origin": "wikimedia",
+      "credit": "Clubhouse TV",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bruno_Guimar%C3%A3es.png"
     },
     "brennan johnson": {
       "file": "brennan-johnson.webp",
@@ -1001,10 +1001,10 @@
       "file": "nick-woltemade.webp",
       "illustrated": false,
       "cutout": true,
-      "origin": "thesportsdb",
-      "credit": "TheSportsDB",
-      "license": "TheSportsDB player cutout",
-      "source": "https://r2.thesportsdb.com/images/media/player/cutout/v8igd21795364513.png"
+      "origin": "wikimedia",
+      "credit": "Timmy96",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nick_Woltemade_24052026_(2).jpg"
     },
     "sergio aguero": {
       "file": "sergio-aguero.webp",

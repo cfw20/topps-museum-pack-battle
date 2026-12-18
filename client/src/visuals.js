@@ -35,6 +35,10 @@ const KITS = {
   'FC Salzburg': ['#e10600', '#ffffff'],
   'Rangers F.C.': ['#1b458f', '#ffffff'],
   'KRC Genk': ['#1b4f9c', '#ffffff'],
+  'Los Angeles FC': ['#c39e6d', '#000000'],
+  'Al-Nassr FC': ['#ffd200', '#0033a0'],
+  'Brentford FC': ['#e30613', '#ffffff'],
+  'Burnley FC': ['#6c1d45', '#99d6ea'],
 }
 
 export function kitOf(club = '') {
